@@ -17,7 +17,7 @@ export default function BrandSections() {
           </div>
 
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-navy">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand">
               About Midnight Surprise
             </span>
             <h2 className="mt-2 text-2xl md:text-3xl font-bold text-[#1e1e1e]">
@@ -41,7 +41,7 @@ export default function BrandSections() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-2 rounded-[4px] bg-navy px-5 text-xs font-bold uppercase tracking-wide text-white hover:bg-black transition-colors"
+                className="inline-flex h-10 items-center gap-2 rounded-[4px] bg-brand px-5 text-xs font-bold uppercase tracking-wide text-white hover:bg-rich transition-colors"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Customize on WhatsApp</span>
@@ -55,7 +55,7 @@ export default function BrandSections() {
       <section id="policies" className="border-t border-borderLight bg-surfaceSoft py-12 md:py-16">
         <div className="mx-auto max-w-container px-4">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="text-xs font-bold uppercase tracking-widest text-navy">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand">
               Customer Promise
             </span>
             <h2 className="mt-1.5 text-2xl md:text-3xl font-bold text-[#1e1e1e]">
@@ -65,7 +65,7 @@ export default function BrandSections() {
 
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
             <div className="border border-borderLight bg-white p-6">
-              <Clock className="h-7 w-7 text-navy" />
+              <Clock className="h-7 w-7 text-brand" />
               <h3 className="mt-3 text-base font-bold text-[#1e1e1e]">
                 12:01 AM Midnight Guarantee
               </h3>
@@ -76,7 +76,7 @@ export default function BrandSections() {
             </div>
 
             <div className="border border-borderLight bg-white p-6">
-              <ShieldCheck className="h-7 w-7 text-navy" />
+              <ShieldCheck className="h-7 w-7 text-brand" />
               <h3 className="mt-3 text-base font-bold text-[#1e1e1e]">
                 Customized Orders
               </h3>
@@ -87,7 +87,7 @@ export default function BrandSections() {
             </div>
 
             <div className="border border-borderLight bg-white p-6">
-              <RefreshCw className="h-7 w-7 text-navy" />
+              <RefreshCw className="h-7 w-7 text-brand" />
               <h3 className="mt-3 text-base font-bold text-[#1e1e1e]">
                 7-Day Return &amp; Refund
               </h3>
@@ -105,7 +105,7 @@ export default function BrandSections() {
       <section id="contact" className="border-t border-borderLight bg-white py-12 md:py-16">
         <div className="mx-auto grid max-w-container grid-cols-1 items-center gap-8 px-4 md:grid-cols-2">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-navy">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand">
               Get In Touch
             </span>
             <h2 className="mt-2 text-2xl md:text-3xl font-bold text-[#1e1e1e]">
@@ -118,7 +118,7 @@ export default function BrandSections() {
 
             <div className="mt-6 space-y-4 text-sm text-[#333333]">
               <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-navy" />
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
                 <div>
                   <strong className="block text-black">Store Address</strong>
                   <span>Shop 02, Concord Tower, Kataban, Dhaka, Bangladesh</span>
@@ -126,14 +126,14 @@ export default function BrandSections() {
               </div>
 
               <div className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-5 w-5 shrink-0 text-navy" />
+                <Phone className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
                 <div>
                   <strong className="block text-black">Phone &amp; WhatsApp</strong>
                   <a
                     href={buildWhatsAppLink('Hello Midnight Surprise!')}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-navy hover:underline"
+                    className="font-semibold text-brand hover:underline"
                   >
                     {WHATSAPP_DISPLAY} (01814790752)
                   </a>
@@ -155,7 +155,7 @@ export default function BrandSections() {
                 href={FACEBOOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-2 rounded-[4px] bg-navy px-5 text-xs font-bold uppercase tracking-wide text-white hover:bg-black transition-colors"
+                className="inline-flex h-10 items-center gap-2 rounded-[4px] bg-brand px-5 text-xs font-bold uppercase tracking-wide text-white hover:bg-rich transition-colors"
               >
                 <span>Facebook Page</span>
               </a>
@@ -173,8 +173,8 @@ export default function BrandSections() {
         </div>
       </section>
 
-      {/* Pre-Footer Navy Band */}
-      <div className="bg-navy py-6 text-white">
+      {/* Pre-Footer Crimson Band */}
+      <div className="bg-brand py-6 text-white">
         <div className="mx-auto flex max-w-container flex-col sm:flex-row items-center justify-between gap-4 px-4 text-center sm:text-left">
           <div>
             <p className="text-base font-bold">Need a custom surprise tonight at 12:01 AM?</p>
@@ -186,7 +186,7 @@ export default function BrandSections() {
             href={buildWhatsAppLink('Hello! I need a 12:01 AM midnight surprise delivery in Dhaka.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[4px] bg-white px-5 text-xs font-bold uppercase tracking-wide text-navy hover:bg-black hover:text-white transition-colors"
+            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[4px] bg-white px-5 text-xs font-bold uppercase tracking-wide text-brand hover:bg-rich hover:text-white transition-colors"
           >
             <MessageCircle className="h-4 w-4" />
             <span>Message on WhatsApp</span>

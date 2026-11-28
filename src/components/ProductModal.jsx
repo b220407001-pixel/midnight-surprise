@@ -36,7 +36,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
               className="h-full w-full object-cover"
             />
             {discount && (
-              <span className="absolute left-3 top-3 rounded-[12px] bg-navy px-3 py-1 text-xs font-semibold uppercase text-white">
+              <span className="absolute left-3 top-3 rounded-[12px] bg-brand px-3 py-1 text-xs font-semibold uppercase text-white">
                 -{discount}% OFF
               </span>
             )}
@@ -53,7 +53,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
 
             <div className="mt-3 flex items-baseline gap-2.5">
               {isCustomPrice ? (
-                <span className="text-lg font-bold text-navy">Contact for price</span>
+                <span className="text-lg font-bold text-brand">Contact for price</span>
               ) : (
                 <>
                   {product.originalPrice && product.originalPrice > product.price && (
@@ -121,7 +121,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                   onAddToCart(product, qty);
                   onClose();
                 }}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-navy text-sm font-bold uppercase tracking-wide text-white hover:bg-black transition-colors"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-brand text-sm font-bold uppercase tracking-wide text-white hover:bg-rich transition-colors"
               >
                 <ShoppingBag className="h-4 w-4" />
                 <span>{isCustomPrice ? 'Add to Order Request' : 'Add to Cart'}</span>
@@ -131,7 +131,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                 href={buildWhatsAppLink(buildProductInquiryMessage(product))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-full items-center justify-center gap-2 rounded-[4px] border border-navy bg-white text-xs font-bold uppercase tracking-wide text-navy hover:bg-navy hover:text-white transition-colors"
+                className="flex h-10 w-full items-center justify-center gap-2 rounded-[4px] border border-brand bg-white text-xs font-bold uppercase tracking-wide text-brand hover:bg-brand hover:text-white transition-colors"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Order Directly via WhatsApp</span>

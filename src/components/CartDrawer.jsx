@@ -21,7 +21,7 @@ export default function CartDrawer({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-borderLight px-5 py-4">
           <div className="flex items-center gap-2">
-            <ShoppingBag className="h-5 w-5 text-navy" />
+            <ShoppingBag className="h-5 w-5 text-brand" />
             <h2 className="text-base font-bold uppercase tracking-wide text-black">
               Your Cart ({items.reduce((s, i) => s + i.qty, 0)})
             </h2>
@@ -29,7 +29,7 @@ export default function CartDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="p-1 text-black hover:text-navy"
+            className="p-1 text-rich hover:text-brand"
             aria-label="Close cart"
           >
             <X className="h-5 w-5" />
@@ -48,7 +48,7 @@ export default function CartDrawer({
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-5 rounded-[4px] bg-navy px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-white hover:bg-black transition-colors"
+                className="mt-5 rounded-[4px] bg-brand px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-white hover:bg-rich transition-colors"
               >
                 Continue Shopping
               </button>
@@ -118,7 +118,7 @@ export default function CartDrawer({
               <span className="text-lg font-bold text-black">{formatBDT(subtotal)}</span>
             </div>
             {hasCustomPriceItems && (
-              <p className="mt-1 text-[11px] text-navy">
+              <p className="mt-1 text-[11px] text-brand">
                 * Includes custom-priced item(s) — final quote will be confirmed on WhatsApp/call.
               </p>
             )}
@@ -126,7 +126,7 @@ export default function CartDrawer({
             <button
               type="button"
               onClick={onCheckout}
-              className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-navy text-sm font-bold uppercase tracking-wide text-white hover:bg-black transition-colors"
+              className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-brand text-sm font-bold uppercase tracking-wide text-white hover:bg-rich transition-colors"
             >
               <span>Proceed to Checkout</span>
               <ArrowRight className="h-4 w-4" />

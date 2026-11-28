@@ -130,13 +130,13 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
       <div className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto bg-white shadow-2xl border border-borderLight">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-borderLight bg-white px-6 py-4">
-          <h2 className="text-lg font-bold uppercase tracking-wide text-navy">
+          <h2 className="text-lg font-bold uppercase tracking-wide text-brand">
             {orderResult ? 'Order Confirmed' : 'Midnight Surprise Checkout'}
           </h2>
           <button
             type="button"
             onClick={handleResetAndClose}
-            className="p-1 text-black hover:text-navy"
+            className="p-1 text-rich hover:text-brand"
             aria-label="Close checkout"
           >
             <X className="h-5 w-5" />
@@ -168,7 +168,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
               <button
                 type="button"
                 onClick={handleResetAndClose}
-                className="inline-flex h-11 items-center justify-center rounded-[4px] bg-navy px-6 text-sm font-bold uppercase tracking-wide text-white hover:bg-black"
+                className="inline-flex h-11 items-center justify-center rounded-[4px] bg-brand px-6 text-sm font-bold uppercase tracking-wide text-white hover:bg-rich"
               >
                 Back to Store
               </button>
@@ -215,7 +215,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
                   onChange={handleChange}
                   placeholder="Your full name"
                   required
-                  className="h-10 w-full border border-borderLight px-3 text-sm focus:border-navy focus:outline-none"
+                  className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none"
                 />
               </div>
 
@@ -230,7 +230,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
                   onChange={handleChange}
                   placeholder="01XXXXXXXXX"
                   required
-                  className="h-10 w-full border border-borderLight px-3 text-sm focus:border-navy focus:outline-none"
+                  className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none"
                 />
               </div>
 
@@ -242,7 +242,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
                   name="area"
                   value={form.area}
                   onChange={handleChange}
-                  className="h-10 w-full border border-borderLight bg-white px-3 text-sm focus:border-navy focus:outline-none"
+                  className="h-10 w-full border border-borderLight bg-white px-3 text-sm focus:border-brand focus:outline-none"
                 >
                   {DHAKA_AREAS.map((area) => (
                     <option key={area} value={area}>
@@ -262,7 +262,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
                   value={form.deliveryDate}
                   onChange={handleChange}
                   required
-                  className="h-10 w-full border border-borderLight px-3 text-sm focus:border-navy focus:outline-none"
+                  className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none"
                 />
               </div>
             </div>
@@ -278,7 +278,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
                 onChange={handleChange}
                 placeholder="House #, Road #, Block/Sector, Recipient name & phone if different"
                 required
-                className="w-full border border-borderLight p-3 text-sm focus:border-navy focus:outline-none"
+                className="w-full border border-borderLight p-3 text-sm focus:border-brand focus:outline-none"
               />
             </div>
 
@@ -291,7 +291,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
                   name="deliverySlot"
                   value={form.deliverySlot}
                   onChange={handleChange}
-                  className="h-10 w-full border border-borderLight bg-white px-3 text-sm focus:border-navy focus:outline-none"
+                  className="h-10 w-full border border-borderLight bg-white px-3 text-sm focus:border-brand focus:outline-none"
                 >
                   {DELIVERY_SLOTS.map((slot) => (
                     <option key={slot} value={slot}>
@@ -311,8 +311,8 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
                       key={pm.id}
                       className={`flex h-10 cursor-pointer items-center justify-center border text-xs font-bold transition-colors ${
                         form.paymentMethod === pm.id
-                          ? 'border-navy bg-navy text-white'
-                          : 'border-borderLight bg-white text-black hover:border-navy'
+                          ? 'border-brand bg-brand text-white'
+                          : 'border-borderLight bg-white text-rich hover:border-brand'
                       }`}
                     >
                       <input
@@ -340,7 +340,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
                 value={form.message}
                 onChange={handleChange}
                 placeholder='e.g. "Happy Birthday! Wishing you endless joy."'
-                className="h-10 w-full border border-borderLight px-3 text-sm focus:border-navy focus:outline-none"
+                className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none"
               />
             </div>
 
@@ -348,7 +348,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[4px] bg-navy text-sm font-bold uppercase tracking-wide text-white hover:bg-black disabled:opacity-60 transition-colors"
+                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[4px] bg-brand text-sm font-bold uppercase tracking-wide text-white hover:bg-rich disabled:opacity-60 transition-colors"
               >
                 <Send className="h-4 w-4" />
                 <span>{submitting ? 'Submitting Order...' : 'Place Order'}</span>

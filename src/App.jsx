@@ -130,7 +130,7 @@ export default function App() {
                     onClick={() => setActiveCategory(cat)}
                     className={`rounded-[4px] px-2.5 py-1 text-xs font-bold uppercase ${
                       activeCategory === cat
-                        ? 'bg-navy text-white'
+                        ? 'bg-brand text-white'
                         : 'bg-surfaceSoft text-black'
                     }`}
                   >
@@ -143,7 +143,7 @@ export default function App() {
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
                 aria-label="Sort products"
-                className="h-9 border border-borderLight bg-white px-3 text-xs font-semibold text-black focus:border-navy focus:outline-none"
+                className="h-9 border border-borderLight bg-white px-3 text-xs font-semibold text-rich focus:border-brand focus:outline-none"
               >
                 <option value="featured">Sort: Featured</option>
                 <option value="discount">Sort: Best Discounts</option>
@@ -165,7 +165,7 @@ export default function App() {
                   setSearchQuery('');
                   setActiveCategory('All');
                 }}
-                className="mt-4 rounded-[4px] bg-navy px-5 py-2 text-xs font-bold uppercase text-white hover:bg-black"
+                className="mt-4 rounded-[4px] bg-brand px-5 py-2 text-xs font-bold uppercase text-white hover:bg-rich"
               >
                 Reset Filters
               </button>

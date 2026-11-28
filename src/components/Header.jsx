@@ -39,7 +39,7 @@ export default function Header({
               <button
                 type="button"
                 onClick={() => setDrawerOpen(true)}
-                className="md:hidden p-1.5 text-black hover:text-navy"
+                className="md:hidden p-1.5 text-rich hover:text-brand"
                 aria-label="Open menu"
               >
                 <Menu className="h-6 w-6" />
@@ -51,7 +51,7 @@ export default function Header({
                   className="h-10 w-10 rounded-full object-cover border border-borderLight"
                 />
                 <div className="leading-tight">
-                  <span className="block text-base md:text-lg font-bold tracking-tight text-navy">
+                  <span className="block text-base md:text-lg font-bold tracking-tight text-rich">
                     Midnight Surprise
                   </span>
                   <span className="hidden sm:block text-[11px] text-muted">
@@ -72,12 +72,12 @@ export default function Header({
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
                   placeholder="Search cakes, flowers, chocolate hampers..."
-                  className="h-10 w-full rounded-[35px] border-2 border-navy pl-4 pr-12 text-sm text-black placeholder:text-muted focus:outline-none"
+                  className="h-10 w-full rounded-[35px] border-2 border-brand pl-4 pr-12 text-sm text-rich placeholder:text-muted focus:outline-none focus:border-brand-hover"
                 />
                 <button
                   type="submit"
                   aria-label="Search products"
-                  className="absolute right-1 flex h-8 w-8 items-center justify-center rounded-full bg-navy text-white hover:bg-black transition-colors"
+                  className="absolute right-1 flex h-8 w-8 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-hover transition-colors"
                 >
                   <Search className="h-4 w-4" />
                 </button>
@@ -90,7 +90,7 @@ export default function Header({
                 href={buildWhatsAppLink('Hello Midnight Surprise! I would like to place an order.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden lg:flex items-center gap-1.5 text-xs font-semibold text-navy hover:text-black transition-colors"
+                className="hidden lg:flex items-center gap-1.5 text-xs font-semibold text-brand hover:text-rich transition-colors"
               >
                 <PhoneCall className="h-4 w-4" />
                 <span>{WHATSAPP_DISPLAY}</span>
@@ -98,12 +98,12 @@ export default function Header({
               <button
                 type="button"
                 onClick={onOpenCart}
-                className="relative flex items-center gap-1.5 rounded-[4px] border border-borderLight px-3 py-1.5 text-sm font-semibold text-black hover:border-navy hover:text-navy transition-colors"
+                className="relative flex items-center gap-1.5 rounded-[4px] border border-borderLight px-3 py-1.5 text-sm font-semibold text-rich hover:border-brand hover:text-brand transition-colors"
                 aria-label="Open cart"
               >
                 <ShoppingBag className="h-5 w-5" />
                 <span className="hidden sm:inline">Cart</span>
-                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-navy px-1.5 text-[11px] font-bold text-white">
+                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-brand px-1.5 text-[11px] font-bold text-white">
                   {cartCount}
                 </span>
               </button>
@@ -118,12 +118,12 @@ export default function Header({
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search gifts, bouquets, combos..."
-                className="h-9 w-full rounded-[35px] border-2 border-navy pl-3.5 pr-10 text-sm text-black placeholder:text-muted focus:outline-none"
+                className="h-9 w-full rounded-[35px] border-2 border-brand pl-3.5 pr-10 text-sm text-rich placeholder:text-muted focus:outline-none"
               />
               <button
                 type="submit"
                 aria-label="Search products"
-                className="absolute right-1 flex h-7 w-7 items-center justify-center rounded-full bg-navy text-white"
+                className="absolute right-1 flex h-7 w-7 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-hover transition-colors"
               >
                 <Search className="h-3.5 w-3.5" />
               </button>
@@ -131,8 +131,8 @@ export default function Header({
           </div>
         </div>
 
-        {/* Desktop Secondary Navy Navigation Bar */}
-        <nav className="hidden md:block bg-navy text-white">
+        {/* Desktop Secondary Crimson Navigation Bar */}
+        <nav className="hidden md:block bg-brand text-white">
           <div className="mx-auto flex max-w-container items-center justify-between px-4">
             <div className="flex items-center">
               {CATEGORIES.map((cat) => {
@@ -182,7 +182,7 @@ export default function Header({
           />
           <div className="relative z-10 flex h-full w-[min(340px,100vw)] flex-col bg-white shadow-xl">
             <div className="flex items-center justify-between border-b border-borderLight px-4 py-3">
-              <span className="font-bold text-navy">Midnight Surprise</span>
+              <span className="font-bold text-brand">Midnight Surprise</span>
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
@@ -202,7 +202,7 @@ export default function Header({
                   onClick={() => setDrawerTab(tab)}
                   className={`py-3 text-center transition-colors ${
                     drawerTab === tab
-                      ? 'border-b-2 border-navy bg-white text-navy'
+                      ? 'border-b-2 border-brand bg-white text-brand'
                       : 'text-muted'
                   }`}
                 >
@@ -220,7 +220,7 @@ export default function Header({
                         type="button"
                         onClick={() => handleCatClick(cat)}
                         className={`flex w-full items-center justify-between py-3 text-left text-sm font-semibold uppercase ${
-                          activeCategory === cat ? 'text-navy' : 'text-black'
+                          activeCategory === cat ? 'text-brand' : 'text-rich'
                         }`}
                       >
                         <span>
@@ -242,7 +242,7 @@ export default function Header({
                     <a
                       href="#shop"
                       onClick={() => setDrawerOpen(false)}
-                      className="block py-3 text-black hover:text-navy"
+                      className="block py-3 text-rich hover:text-brand"
                     >
                       Shop All Gifts
                     </a>
@@ -251,7 +251,7 @@ export default function Header({
                     <a
                       href="#about"
                       onClick={() => setDrawerOpen(false)}
-                      className="block py-3 text-black hover:text-navy"
+                      className="block py-3 text-rich hover:text-brand"
                     >
                       About Us
                     </a>
@@ -260,7 +260,7 @@ export default function Header({
                     <a
                       href="#policies"
                       onClick={() => setDrawerOpen(false)}
-                      className="block py-3 text-black hover:text-navy"
+                      className="block py-3 text-rich hover:text-brand"
                     >
                       Midnight Delivery & Return Policy
                     </a>
@@ -269,7 +269,7 @@ export default function Header({
                     <a
                       href="#contact"
                       onClick={() => setDrawerOpen(false)}
-                      className="block py-3 text-black hover:text-navy"
+                      className="block py-3 text-rich hover:text-brand"
                     >
                       Contact (Kataban, Dhaka)
                     </a>

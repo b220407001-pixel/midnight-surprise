@@ -7,13 +7,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: {
-          DEFAULT: '#0b2345',
-          dark: '#071830',
+        // ── NEW brand palette (Crimson Red + Rich Black + White) ──
+        brand: {
+          DEFAULT: '#C8102E',   // Crimson Red — primary CTA, nav bar, badges
+          hover:   '#A00D25',   // Deeper crimson on hover
+          dark:    '#7A0820',   // Extra-deep accent (rarely needed)
         },
-        muted: '#7A7A7A',
-        borderLight: '#E9E9E9',
-        surfaceSoft: '#f7f7f7',
+        rich: '#111111',         // Rich Black — headings, footer, secondary
+        muted: '#7A7A7A',        // Muted gray — subtext, placeholders
+        borderLight: '#E9E9E9', // Thin hairline borders
+        surfaceSoft: '#FFF5F6', // Blush-white — card backs, section bg
+        surfaceGray: '#F8F8F8', // Neutral light surface alternative
+        // keep 'navy' as an alias so old non-updated spots stay safe
+        navy: {
+          DEFAULT: '#C8102E',
+          dark:    '#A00D25',
+        },
       },
       fontFamily: {
         sans: ['"Cabin"', 'Arial', 'Helvetica', 'sans-serif'],
