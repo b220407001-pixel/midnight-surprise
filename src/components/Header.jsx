@@ -56,7 +56,7 @@ export default function Header({
       <header className="sticky top-0 z-40 bg-white shadow-sm">
         {/* Main Utility Row */}
         <div className="border-b border-borderLight">
-          <div className="mx-auto flex h-[60px] md:h-[65px] max-w-container items-center justify-between gap-3 px-4">
+          <div className="mx-auto flex h-[68px] md:h-[76px] max-w-container items-center justify-between gap-3 px-4">
             {/* Left: Mobile Menu + Brand Logo */}
             <div className="flex items-center gap-2.5 shrink-0">
               <button
@@ -71,15 +71,13 @@ export default function Header({
                 <img
                   src="assets/brand/logo.jpg"
                   alt="Midnight Surprise Logo"
-                  className="h-10 w-10 rounded-full object-cover border border-borderLight"
+                  className="h-12 w-12 md:h-14 md:w-14 rounded-full object-cover border border-brand/20 shadow-sm"
                 />
                 <div className="leading-tight">
-                  <span className="block text-base md:text-lg font-bold tracking-tight text-rich">
+                  <span className="block text-lg md:text-2xl font-extrabold tracking-tight text-rich">
                     Midnight Surprise
                   </span>
-                  <span className="hidden sm:block text-[11px] text-muted">
-                    Bangladesh delivery · 2 PM–10 PM
-                  </span>
+                  <span className="hidden sm:block text-[11px] md:text-xs font-medium tracking-wide text-brand/85">We deliver pure happiness</span>
                 </div>
               </a>
             </div>
