@@ -6,6 +6,7 @@ import Hero from './components/Hero';
 import TrustBar from './components/TrustBar';
 import FacebookFeed from './components/FacebookFeed';
 import ProductCard from './components/ProductCard';
+import CatalogShelfGrid from './components/CatalogShelfGrid';
 import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
@@ -258,6 +259,7 @@ export default function App() {
                 ))}
               </div>
 
+              <label className="relative inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border border-brand/30 bg-surfaceSoft px-3.5 text-xs font-bold text-brand transition-colors hover:border-brand hover:bg-[#FFECEF]"><span>Choose a Date</span><input type="date" aria-label="Choose a delivery date" min={new Date().toISOString().split("T")[0]} onChange={(e) => { try { window.localStorage.setItem("preferred-delivery-date", e.target.value); } catch {} }} className="w-[105px] cursor-pointer bg-transparent text-[11px] font-semibold text-rich focus:outline-none" /></label>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
@@ -286,16 +288,7 @@ export default function App() {
               </button>
             </div>
           ) : (
-            <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-              {filteredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onSelect={handleSelectProduct}
-                  onAddToCart={handleAddToCart}
-                />
-              ))}
-            </div>
+            <CatalogShelfGrid products={filteredProducts} categories={CATEGORIES} activeCategory={activeCategory} searchQuery={searchQuery} activeBudget={activeBudget} onCategorySelect={setActiveCategory} onSelectProduct={handleSelectProduct} onAddToCart={handleAddToCart} />
           )}
         </section>
 

@@ -22,7 +22,7 @@ function FeedCard({ post }) {
       rel="noopener noreferrer"
       className="group flex flex-col overflow-hidden rounded-xl border border-borderLight bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-md"
     >
-      <div className="relative h-44 w-full overflow-hidden bg-neutral-100">
+      <div className="relative aspect-square w-full overflow-hidden bg-neutral-100">
         {post.imageUrl ? (
           <img
             src={post.imageUrl}
@@ -41,11 +41,11 @@ function FeedCard({ post }) {
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-3.5 text-left">
+      <div className="flex flex-1 flex-col p-4 text-left">
         <time dateTime={post.createdTime || undefined} className="text-[11px] font-semibold text-muted">
           {formatDate(post.createdTime)}
         </time>
-        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-rich">
+        <p className="mt-2 max-h-40 overflow-y-auto whitespace-pre-line text-xs leading-relaxed text-rich pr-1">
           {post.message || 'See this latest update from Midnight Surprise.'}
         </p>
         <span className="mt-auto pt-2.5 text-[11px] font-bold text-[#1877F2] group-hover:underline">
