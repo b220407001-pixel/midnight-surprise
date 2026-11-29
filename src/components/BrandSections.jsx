@@ -14,7 +14,7 @@ export default function BrandSections() {
               </p>
             </div>
             <a
-              href={buildWhatsAppLink('Hi Midnight Surprise, I need a custom/urgent delivery for someone in Bangladesh (Lunch/Dinner/Grocery/Emergency health-aid essentials). Delivery location: [district/area].')}
+              href={buildWhatsAppLink('Hi Midnight Surprise, I need an urgent or custom delivery in Bangladesh (Lunch/Dinner/Grocery/Essentials).')}
               onClick={() => window.fbq?.('track', 'Contact')}
               target="_blank"
               rel="noopener noreferrer"
@@ -146,27 +146,6 @@ export default function BrandSections() {
           </div>
         </div>
       </section>
-
-      {/* Pre-Footer Crimson Band */}
-      <div className="bg-brand py-6 text-white">
-        <div className="mx-auto flex max-w-container flex-col sm:flex-row items-center justify-between gap-4 px-4 text-center sm:text-left">
-          <div>
-            <p className="text-base font-bold">ব্যক্তিগত উপলক্ষ হোক বা corporate event—গিফটিংয়ের দায়িত্ব আমাদের দিন</p>
-            <p className="text-xs text-white/80">
-              দুপুর ২টা–রাত ১২টা ডেলিভারি · দেশ-বিদেশ থেকে অর্ডার · পছন্দমতো কাস্টমাইজেশন
-            </p>
-          </div>
-          <a
-            href={buildWhatsAppLink('Hello Midnight Surprise! I would like to discuss a custom gift delivery in Bangladesh. Occasion: [occasion]. Delivery location: [district/area].')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[4px] bg-white px-5 text-xs font-bold uppercase tracking-wide text-brand hover:bg-rich hover:text-white transition-colors"
-          >
-            <MessageCircle className="h-4 w-4" />
-            <span>Message on WhatsApp</span>
-          </a>
-        </div>
-      </div>
 
       {/* Black Footer (matching giftrosesbd.com structure) */}
       <footer className="bg-black text-white py-10">

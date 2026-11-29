@@ -28,9 +28,6 @@ export default function Hero({ productCount = 0 }) {
               <p className="mt-4 max-w-md text-sm leading-relaxed text-muted sm:text-[15px]">
                 Cakes, fresh flowers, thoughtful hampers, and urgent assistance delivered to the people who matter most—via our Dhaka, Chattogram & Sylhet branches and nationwide delivery.
               </p>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-[15px]">
-                Dhaka delivery: <strong className="text-rich">2:00 PM – 10:00 PM (৳250)</strong> · <strong className="text-rich">At the stroke of the midnight hour (৳400)</strong>. Nationwide &amp; branch delivery details confirmed on order.
-              </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a href="#shop" className="inline-flex h-11 items-center gap-2 rounded-[4px] bg-brand px-6 text-sm font-bold uppercase tracking-wide text-white shadow-sm transition-colors hover:bg-brand-hover">
@@ -38,7 +35,7 @@ export default function Hero({ productCount = 0 }) {
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
-                  href={buildWhatsAppLink('Hello Midnight Surprise! I would like to order a gift for delivery in Bangladesh. I am messaging from: [country]. Occasion: [occasion].')}
+                  href={buildWhatsAppLink('Hello Midnight Surprise! I would like to order a gift for delivery in Bangladesh.')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-11 items-center gap-2 rounded-[4px] border-2 border-rich bg-white px-5 text-sm font-bold uppercase tracking-wide text-rich transition-colors hover:bg-rich hover:text-white"
