@@ -38,14 +38,6 @@ export default function AbroadFaqSection() {
               Sending Gifts to Bangladesh From Overseas?
             </h2>
           </div>
-          <a
-            href="https://wa.me/8801814790752?text=Hi%20Midnight%20Surprise%2C%20I%20would%20like%20to%20send%20a%20gift%20to%20Bangladesh%20from%20abroad."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-brand px-4 text-xs font-bold text-white transition hover:bg-brand-hover"
-          >
-            Chat on WhatsApp &rarr;
-          </a>
         </div>
 
         <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-2">

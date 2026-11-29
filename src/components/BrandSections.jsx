@@ -157,26 +157,6 @@ export default function BrandSections() {
             <a href="#contact" className="hover:text-white transition-colors">Contact</a>
           </div>
 
-          {/* Centered Social Links */}
-          <div className="mt-7 flex items-center justify-center gap-3">
-            <a
-              href={FACEBOOK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-9 items-center justify-center rounded-[4px] bg-[#1877F2] px-4 text-xs font-bold uppercase tracking-wide text-white hover:opacity-90"
-            >
-              Facebook
-            </a>
-            <a
-              href={buildWhatsAppLink('Hello Midnight Surprise!')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-9 items-center justify-center rounded-[4px] bg-[#25D366] px-4 text-xs font-bold uppercase tracking-wide text-white hover:opacity-90"
-            >
-              WhatsApp
-            </a>
-          </div>
-
           {/* Bottom Copyright Bar */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-white/15 pt-5 text-xs text-white/70">
             <span>&copy; {new Date().getFullYear()} Midnight Surprise. All rights reserved.</span>
@@ -185,16 +165,31 @@ export default function BrandSections() {
         </div>
       </footer>
 
-      {/* Floating Bottom-Right WhatsApp Button */}
-      <a
-        href={buildWhatsAppLink('Hello Midnight Surprise! I would like to order a gift.')}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-        className="fixed bottom-5 right-5 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg hover:scale-105 transition-transform"
-      >
-        <MessageCircle className="h-7 w-7" />
-      </a>
+      {/* Floating Bottom-Right Messenger & WhatsApp Dock */}
+      <div className="fixed bottom-5 right-5 z-30 flex flex-col items-center gap-2.5">
+        <a
+          href="https://m.me/surprise.midnight"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on Messenger"
+          title="Chat on Messenger"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#0084FF] text-white shadow-lg transition-transform hover:scale-105"
+        >
+          <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.145 2 11.243c0 2.912 1.447 5.512 3.713 7.213V22l3.385-1.858c.903.25 1.86.385 2.902.385 5.523 0 10-4.145 10-9.284C22 6.145 17.523 2 12 2zm1.003 12.495l-2.546-2.715-4.968 2.715 5.465-5.8 2.608 2.715 4.906-2.715-5.465 5.8z"/>
+          </svg>
+        </a>
+        <a
+          href={buildWhatsAppLink('Hello Midnight Surprise! I would like to order a gift.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+          title="Chat on WhatsApp"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105"
+        >
+          <MessageCircle className="h-6 w-6" />
+        </a>
+      </div>
     </>
   );
 }
