@@ -2,7 +2,7 @@ export const WHATSAPP_NUMBER = '8801814790752';
 export const WHATSAPP_DISPLAY = '+880 1814-790752';
 export const FACEBOOK_URL = 'https://www.facebook.com/surprise.midnight';
 
-export const CATEGORIES = ['All', 'Gifts', 'Combos', 'Flowers', 'Cakes', 'Sorry Gifts', 'Art & Crafts'];
+export const CATEGORIES = ['All', 'Gifts', 'Combos', 'Flowers', 'Cakes', 'Sorry Gifts', 'Art & Crafts', 'Books'];
 
 export const PRODUCT_ADDONS = [
   { id: 'red-roses', name: 'Red Roses (6 pcs)', price: 350 },
