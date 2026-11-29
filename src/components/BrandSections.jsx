@@ -4,39 +4,9 @@ import { FACEBOOK_URL, WHATSAPP_DISPLAY, buildWhatsAppLink } from '../utils/what
 export default function BrandSections() {
   return (
     <>
-      <section id="delivery-charges" className="border-t border-borderLight bg-white py-12 md:py-16">
+      <section id="delivery-charges" className="border-t border-borderLight bg-white py-8 md:py-10">
         <div className="mx-auto max-w-container px-4">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand">Dhaka &amp; Bangladesh-wide</span>
-            <h2 className="mt-1.5 text-2xl font-bold text-[#1e1e1e] md:text-3xl">Delivery Times, Charges &amp; Express Services</h2>
-            <p className="mt-2 text-sm text-muted">ঢাকায় প্রতিদিন দুপুর ২টা–রাত ১২টা ডেলিভারি। দেশের অন্য জায়গায় পাঠানোর ঠিকানা ও চার্জ অর্ডারের আগে নিশ্চিত করুন।</p>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-            <article className="border border-borderLight bg-surfaceSoft p-5 sm:p-6">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-brand text-white"><Moon className="h-5 w-5" /></span>
-                <div>
-                  <h3 className="text-sm font-bold text-rich sm:text-base">12:01 AM Midnight Surprise</h3>
-                  <p className="text-xs text-muted">Dhaka · scheduled slot on request</p>
-                </div>
-                <strong className="ml-auto whitespace-nowrap text-lg font-bold text-brand">৳400</strong>
-              </div>
-            </article>
-
-            <article className="border border-borderLight bg-surfaceSoft p-5 sm:p-6">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-brand text-white"><Truck className="h-5 w-5" /></span>
-                <div>
-                  <h3 className="text-sm font-bold text-rich sm:text-base">Afternoon, Evening &amp; Night</h3>
-                  <p className="text-xs text-muted">2:00 PM – 12:00 midnight · Dhaka</p>
-                </div>
-                <strong className="ml-auto whitespace-nowrap text-lg font-bold text-brand">৳250</strong>
-              </div>
-            </article>
-          </div>
-
-          <div className="mt-4 flex flex-col gap-5 border border-brand/20 bg-surfaceSoft p-5 sm:p-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-5 border border-brand/20 bg-surfaceSoft p-5 sm:p-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
               <h3 className="text-base font-bold text-rich">On-Demand &amp; Emergency Delivery Services</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#333333]">
@@ -201,36 +171,8 @@ export default function BrandSections() {
       {/* Black Footer (matching giftrosesbd.com structure) */}
       <footer className="bg-black text-white py-10">
         <div className="mx-auto max-w-container px-4">
-          {/* 3-Column Bordered Info Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="rounded-[4px] border border-white/20 p-5 text-center">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-white">
-                Delivery, 2 PM–12 Midnight
-              </h3>
-              <p className="mt-1.5 text-xs text-white/80">
-                Afternoon to late-night delivery in Dhaka; 12:01 AM slots by request. Nationwide delivery—confirm location and charges.
-              </p>
-            </div>
-            <div className="rounded-[4px] border border-white/20 p-5 text-center">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-white">
-                Flexible Payments
-              </h3>
-              <p className="mt-1.5 text-xs text-white/80">
-                Order for loved ones in Bangladesh, even from abroad. Ask us about payment and delivery options.
-              </p>
-            </div>
-            <div className="rounded-[4px] border border-white/20 p-5 text-center">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-white">
-                Kataban Storefront
-              </h3>
-              <p className="mt-1.5 text-xs text-white/80">
-                Shop 02, Concord Tower, Kataban, Dhaka • {WHATSAPP_DISPLAY}
-              </p>
-            </div>
-          </div>
-
           {/* Quick Links */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-6 text-xs font-bold uppercase tracking-wider text-white/80">
+          <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-bold uppercase tracking-wider text-white/80">
             <a href="#about" className="hover:text-white transition-colors">About Us</a>
             <a href="#policies" className="hover:text-white transition-colors">Delivery Policy</a>
             <a href="#contact" className="hover:text-white transition-colors">Contact</a>

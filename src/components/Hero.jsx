@@ -11,7 +11,7 @@ export default function Hero({ productCount = 0 }) {
         </div>
       </div>
 
-      <div className="border-b border-borderLight bg-white">
+      <div className="border-b border-borderLight bg-transparent">
         <div className="mx-auto max-w-container px-4 py-8 lg:py-12">
           <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-12">
             <div className="order-2 flex flex-col justify-center md:order-1">
@@ -29,7 +29,7 @@ export default function Hero({ productCount = 0 }) {
                 Cakes, fresh flowers, thoughtful hampers, and urgent assistance delivered to the people who matter most—via our Dhaka, Chattogram & Sylhet branches and nationwide delivery.
               </p>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-[15px]">
-                Dhaka delivery: <strong className="text-rich">2:00 PM – 10:00 PM (৳250)</strong> · Sharp <strong className="text-rich">12:01 AM Midnight Surprise (৳400)</strong>. Nationwide &amp; branch delivery details confirmed on order.
+                Dhaka delivery: <strong className="text-rich">2:00 PM – 10:00 PM (৳250)</strong> · <strong className="text-rich">At the stroke of the midnight hour (৳400)</strong>. Nationwide &amp; branch delivery details confirmed on order.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -55,34 +55,6 @@ export default function Hero({ productCount = 0 }) {
                 alt="Midnight Surprise gift delivery and celebration banner"
                 className="block h-auto w-full"
               />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="border-b border-borderLight bg-white">
-        <div className="mx-auto max-w-container px-4">
-          <div className="grid grid-cols-1 divide-y divide-borderLight sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            <div className="flex items-center gap-3 px-4 py-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-brand text-white"><Clock className="h-5 w-5" /></div>
-              <div>
-                <h2 className="text-sm font-bold text-rich">2:00 PM – 10:00 PM</h2>
-                <p className="text-xs text-muted">Daily delivery across Dhaka</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 px-4 py-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-brand text-white"><Sparkles className="h-5 w-5" /></div>
-              <div>
-                <h2 className="text-sm font-bold text-rich">Made for Your Moment</h2>
-                <p className="text-xs text-muted">Custom packages for your occasion</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 px-4 py-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-brand text-white"><MessageCircle className="h-5 w-5" /></div>
-              <div>
-                <h2 className="text-sm font-bold text-rich">From Anywhere to Bangladesh</h2>
-                <p className="text-xs text-muted">Order from anywhere in the world</p>
-              </div>
             </div>
           </div>
         </div>
