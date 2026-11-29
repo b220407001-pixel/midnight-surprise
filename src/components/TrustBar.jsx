@@ -1,7 +1,7 @@
 const TRUST_ITEMS = [
-  ['Serving Dhaka Since 2020', 'Trusted local gift partner'],
-  ['Sharp 12:01 AM Delivery', 'Midnight & daytime slots'],
-  ['bKash & Order From Abroad', 'Easy global payments'],
+  ['Serving Bangladesh Since 2020', 'Dhaka, Chattogram & Sylhet branches'],
+  ['Sharp 12:01 AM Delivery', 'Midnight & daytime surprise slots'],
+  ['Nationwide & Abroad Orders', 'Courier & dedicated team delivery'],
   ['Photo Before Delivery', 'Quality confirmed on WhatsApp'],
 ];
 
