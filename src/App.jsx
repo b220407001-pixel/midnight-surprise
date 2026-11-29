@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import productsData from './data/products.json';
+import FoodCartView from './components/FoodCartView';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import TrustBar from './components/TrustBar';
@@ -51,7 +52,9 @@ function matchesOccasion(product, occasion) {
 }
 
 export default function App() {
+  const [activeView, setActiveView] = useState('catalog');
   const [searchQuery, setSearchQuery] = useState('');
+  const [foodSearchQuery, setFoodSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeOccasion, setActiveOccasion] = useState('All');
   const [activeBudget, setActiveBudget] = useState('All Budgets');
@@ -175,10 +178,13 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-black">
       <Header
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
+        searchQuery={activeView === 'food-cart' ? foodSearchQuery : searchQuery}
+        onSearchChange={activeView === 'food-cart' ? setFoodSearchQuery : setSearchQuery}
         activeCategory={activeCategory}
         onCategorySelect={setActiveCategory}
+        activeView={activeView}
+        onCatalogSelect={() => setActiveView('catalog')}
+        onFoodCartSelect={() => setActiveView('food-cart')}
         cartCount={cartCount}
         onOpenCart={() => setCartOpen(true)}
         categoryCounts={categoryCounts}
@@ -187,6 +193,14 @@ export default function App() {
       <WelcomePopup productCount={productsData.length} />
 
       <main className="flex-1">
+        {activeView === 'food-cart' ? (
+          <FoodCartView
+            searchQuery={foodSearchQuery}
+            onSelectProduct={handleSelectProduct}
+            onAddToCart={handleAddToCart}
+          />
+        ) : (
+          <>
         <Hero productCount={productsData.length} />
 
         <TrustBar />
@@ -313,8 +327,10 @@ export default function App() {
         </section>
 
         <FacebookFeed />
-        <BrandSections />
         <AbroadFaqSection />
+        <BrandSections />
+          </>
+        )}
       </main>
 
       <ErrorBoundary onReset={() => setSelectedProduct(null)}>
