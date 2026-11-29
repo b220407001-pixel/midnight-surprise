@@ -12,7 +12,11 @@ import FounderSection from './components/FounderSection';
 import ErrorBoundary from './components/ErrorBoundary';
 import { CATEGORIES } from './utils/whatsapp';
 
-const OCCASION_FILTERS = ['All', 'Birthday', 'Anniversary', 'Cake', 'Flowers', 'Gift Box / Combo'];
+const OCCASION_FILTERS = [
+  'All', 'Birthday', 'Anniversary', 'Cake', 'Flowers', 'Gift Box / Combo',
+  'Chocolates', 'Luxurious Gifts', 'Gift for Her', 'Gift for Him',
+  'Sorry Gifts', 'Event Decoration', 'Same Day Delivery',
+];
 const BUDGET_FILTERS = ['All Budgets', 'Under ৳1,000', '৳1,000 – ৳2,000', '৳2,000+'];
 
 function getNumericPrice(price) {
@@ -33,6 +37,13 @@ function matchesOccasion(product, occasion) {
   if (occasion === 'Cake') return category.includes('cake') || /\bcakes?\b/.test(text);
   if (occasion === 'Flowers') return category.includes('flower') || /\bflowers?\b|\brose(?:s)?\b|\bbouquets?\b|\blilies\b|\blily\b/.test(text);
   if (occasion === 'Gift Box / Combo') return category.includes('combo') || /gift box|gift hamper|hamper|gift combo|gift set|\bcombos?\b/.test(text);
+  if (occasion === 'Chocolates') return /\b(chocolates?|choco|kitkat)\b/.test(text);
+  if (occasion === 'Luxurious Gifts') return /\b(luxury|luxurious|premium|vip|exclusive)\b/.test(text);
+  if (occasion === 'Gift for Her') return /\b(for her|women|woman|saree|sharee|girlfriend|wife|lady|ladies|girl|mother|mom)\b/.test(text);
+  if (occasion === 'Gift for Him') return /\b(for him|men|man|grooming|boyfriend|husband|gentleman|male)\b/.test(text);
+  if (occasion === 'Sorry Gifts') return /\b(sorry|apology|apologize)\b/.test(name);
+  if (occasion === 'Event Decoration') return category.includes('balloon') || /\bdecor(?:ation)?\b/.test(name);
+  if (occasion === 'Same Day Delivery') return /\b(express|same[- ]day)\b/.test(`${name} ${description}`);
   return true;
 }
 
@@ -189,8 +200,8 @@ export default function App() {
               />
             </label>
 
-            <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter by occasion or category">
-              <div className="flex w-max min-w-full gap-2 pb-1">
+            <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:overflow-visible md:px-0" aria-label="Browse by occasion and gift type">
+              <div className="flex w-max min-w-full flex-nowrap gap-2 pb-1 md:w-full md:flex-wrap">
                 {OCCASION_FILTERS.map((occasion) => (
                   <button
                     key={occasion}
