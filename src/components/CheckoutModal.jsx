@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import { X, MessageCircle, CheckCircle2, Send, AlertCircle, Copy, Check, Upload, Tag } from 'lucide-react';
 import {
   DELIVERY_SLOTS,
@@ -171,6 +171,8 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
   }, []);
 
   // ── Early return after ALL hooks — safe per Rules of Hooks ───────────────
+  useEffect(() => { if (!isOpen || items.length === 0) return; const est = items.reduce((s, i) => s + (i.price || 0) * i.qty, 0); window.fbq?.('track', 'InitiateCheckout', { content_ids: items.map((i) => String(i.id)), content_type: 'product', num_items: items.reduce((s, i) => s + i.qty, 0), value: est, currency: 'BDT' }); }, [isOpen]);
+
   if (!isOpen) return null;
 
   const subtotal = items.reduce((sum, item) => sum + (item.price || 0) * item.qty, 0);
@@ -224,6 +226,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
     setError('');
     setSubmitting(true);
     const orderId = `MS-${Date.now().toString().slice(-6)}`;
+    window.fbq?.('track', 'Purchase', { content_ids: items.map((i) => String(i.id)), content_type: 'product', num_items: items.reduce((s, i) => s + i.qty, 0), value: payableSubtotal, currency: 'BDT' });
 
     const payload = {
       orderId,
@@ -285,6 +288,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
     if (validationError) { setError(validationError); return; }
     setError('');
     const orderId = `MS-${Date.now().toString().slice(-6)}`;
+    window.fbq?.('track', 'Purchase', { content_ids: items.map((i) => String(i.id)), content_type: 'product', num_items: items.reduce((s, i) => s + i.qty, 0), value: payableSubtotal, currency: 'BDT' });
     const orderForm = appliedCoupon ? { ...form, message: [form.message, `Promo: ${appliedCoupon} (-${formatBDT(discountAmount)})`].filter(Boolean).join(' | ') } : form; window.open(buildWhatsAppLink(buildOrderWhatsAppMessage({ items, subtotal: payableSubtotal, hasCustomPriceItems, form: orderForm, orderId })), '_blank', 'noopener,noreferrer');
   };
 

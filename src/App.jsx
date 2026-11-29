@@ -175,6 +175,34 @@ export default function App() {
   };
 
   const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
+  useEffect(() => {
+    try {
+      const id = new URLSearchParams(window.location.search).get('product');
+      if (!id) return;
+      const found = productsData.find((p) => String(p.id) === String(id));
+      if (found) setSelectedProduct(found);
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    try {
+      const url = new URL(window.location.href);
+      if (selectedProduct?.id) {
+        url.searchParams.set('product', String(selectedProduct.id));
+        window.fbq?.('track', 'ViewContent', {
+          content_ids: [String(selectedProduct.id)],
+          content_name: selectedProduct.name,
+          content_type: 'product',
+          value: Number(selectedProduct.price) || 0,
+          currency: 'BDT',
+        });
+      } else {
+        url.searchParams.delete('product');
+      }
+      window.history.replaceState({}, '', url.toString());
+    } catch {}
+  }, [selectedProduct]);
+
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-black">
