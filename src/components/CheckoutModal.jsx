@@ -1,9 +1,8 @@
-import { useState } from 'react';
-import { X, MessageCircle, CheckCircle2, Send, AlertCircle } from 'lucide-react';
+import { useState, useRef, useCallback } from 'react';
+import { X, MessageCircle, CheckCircle2, Send, AlertCircle, Copy, Check, Upload, Image as ImageIcon } from 'lucide-react';
 import {
   DHAKA_AREAS,
   DELIVERY_SLOTS,
-  PAYMENT_METHODS,
   formatBDT,
   buildWhatsAppLink,
   buildOrderWhatsAppMessage,
@@ -11,10 +10,119 @@ import {
 
 const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL || '';
 
+// ── Payment method definitions ────────────────────────────────────────────────
+const PAYMENT_OPTS = [
+  {
+    id: 'bKash',
+    label: 'bKash',
+    emoji: '🩷',
+    color: 'bg-[#E2136E]',
+    type: 'Send Money (Personal)',
+    number: '01814790752',
+    holder: 'Mst. Sayda Akter',
+    fields: [
+      { label: 'Send Money To', value: '01814790752', copyable: true },
+      { label: 'Account Holder', value: 'Mst. Sayda Akter', copyable: false },
+      { label: 'Method', value: 'Send Money (Personal)', copyable: false },
+    ],
+  },
+  {
+    id: 'Nagad',
+    label: 'Nagad',
+    emoji: '🟠',
+    color: 'bg-[#F05A28]',
+    type: 'Send Money (Personal)',
+    number: '01814790752',
+    holder: 'Salman Saad',
+    fields: [
+      { label: 'Send Money To', value: '01814790752', copyable: true },
+      { label: 'Account Holder', value: 'Salman Saad', copyable: false },
+      { label: 'Method', value: 'Send Money (Personal)', copyable: false },
+    ],
+  },
+  {
+    id: 'Bank',
+    label: 'Bank Transfer',
+    emoji: '🏦',
+    color: 'bg-[#1a3a6b]',
+    type: 'Eastern Bank PLC',
+    holder: 'Salman Saad',
+    fields: [
+      { label: 'Account Name', value: 'Salman Saad', copyable: false },
+      { label: 'Account Number', value: '1171440013588', copyable: true },
+      { label: 'Bank', value: 'Eastern Bank PLC', copyable: false },
+      { label: 'Branch', value: 'Moghbazar Branch', copyable: false },
+      { label: 'Routing Number', value: '095274188', copyable: true },
+    ],
+  },
+];
+
 function getDefaultDate() {
   const d = new Date();
   d.setDate(d.getDate() + 1);
   return d.toISOString().split('T')[0];
+}
+
+// Compress image via canvas → base64 JPEG
+function compressImage(file, maxWidth = 1200, quality = 0.75) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new window.Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+        const base64 = dataUrl.split(',')[1];
+        resolve({ base64, mimeType: 'image/jpeg', name: file.name.replace(/\.[^.]+$/, '.jpg') });
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// Copy-to-clipboard button
+function CopyBtn({ text }) {
+  const [copied, setCopied] = useState(false);
+  const copy = () => {
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    });
+  };
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      className="ml-2 inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide border border-brand text-brand hover:bg-brand hover:text-white transition-colors"
+    >
+      {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+      {copied ? 'Copied!' : 'Copy'}
+    </button>
+  );
+}
+
+// Payment details panel
+function PaymentDetails({ opt }) {
+  return (
+    <div className="mt-3 rounded-lg border border-borderLight bg-[#FAFAFA] px-4 py-3 space-y-2">
+      {opt.fields.map((f) => (
+        <div key={f.label} className="flex items-center justify-between gap-2 text-sm">
+          <span className="text-xs text-muted shrink-0 w-32">{f.label}</span>
+          <span className="font-semibold text-rich flex-1">{f.value}</span>
+          {f.copyable && <CopyBtn text={f.value} />}
+        </div>
+      ))}
+    </div>
+  );
 }
 
 export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete }) {
@@ -27,36 +135,46 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
     deliverySlot: DELIVERY_SLOTS[0],
     message: '',
     paymentMethod: 'bKash',
+    trxId: '',
   });
+  const [screenshot, setScreenshot] = useState(null); // { base64, mimeType, name, previewUrl }
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [orderResult, setOrderResult] = useState(null);
+  const fileInputRef = useRef(null);
 
   if (!isOpen) return null;
 
   const subtotal = items.reduce((sum, item) => sum + (item.price || 0) * item.qty, 0);
   const hasCustomPriceItems = items.some((item) => item.price === null || item.price === undefined);
+  const selectedOpt = PAYMENT_OPTS.find((p) => p.id === form.paymentMethod) || PAYMENT_OPTS[0];
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
+  const handleFileChange = useCallback(async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const previewUrl = URL.createObjectURL(file);
+    const { base64, mimeType, name } = await compressImage(file);
+    setScreenshot({ base64, mimeType, name, previewUrl });
+  }, []);
+
   const validateForm = () => {
     if (!form.name.trim()) return 'Please enter your full name.';
     if (!form.phone.trim()) return 'Please enter your phone / WhatsApp number.';
     if (!form.address.trim()) return 'Please enter your full Dhaka delivery address.';
     if (!form.deliveryDate) return 'Please select a delivery date.';
+    if (!screenshot) return 'Please upload a payment screenshot to confirm your order.';
     return '';
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const validationError = validateForm();
-    if (validationError) {
-      setError(validationError);
-      return;
-    }
+    if (validationError) { setError(validationError); return; }
 
     setError('');
     setSubmitting(true);
@@ -64,14 +182,19 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
 
     const payload = {
       orderId,
-      ...form,
-      items: items.map((i) => ({
-        id: i.id,
-        name: i.name,
-        qty: i.qty,
-        price: i.price,
-        category: i.category,
-      })),
+      name: form.name,
+      phone: form.phone,
+      area: form.area,
+      address: form.address,
+      deliveryDate: form.deliveryDate,
+      deliverySlot: form.deliverySlot,
+      message: form.message,
+      paymentMethod: form.paymentMethod,
+      trxId: form.trxId,
+      screenshotBase64: screenshot?.base64 || '',
+      screenshotMimeType: screenshot?.mimeType || '',
+      screenshotName: screenshot?.name || '',
+      items: items.map((i) => ({ id: i.id, name: i.name, qty: i.qty, price: i.price, category: i.category })),
       subtotal,
       hasCustomPriceItems,
     };
@@ -98,7 +221,6 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
         setSubmitting(false);
       }
     } else {
-      // Graceful fallback to WhatsApp if VITE_GOOGLE_SCRIPT_URL is not configured yet
       setOrderResult({ mode: 'whatsapp-fallback', orderId, whatsappUrl });
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       setSubmitting(false);
@@ -107,42 +229,41 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
   };
 
   const handleDirectWhatsApp = () => {
-    const validationError = validateForm();
-    if (validationError) {
-      setError(validationError);
-      return;
-    }
+    const validationError = (() => {
+      if (!form.name.trim()) return 'Please enter your full name.';
+      if (!form.phone.trim()) return 'Please enter your phone / WhatsApp number.';
+      if (!form.address.trim()) return 'Please enter your full Dhaka delivery address.';
+      if (!form.deliveryDate) return 'Please select a delivery date.';
+      return '';
+    })();
+    if (validationError) { setError(validationError); return; }
     setError('');
     const orderId = `MS-${Date.now().toString().slice(-6)}`;
-    const url = buildWhatsAppLink(
-      buildOrderWhatsAppMessage({ items, subtotal, hasCustomPriceItems, form, orderId })
-    );
-    window.open(url, '_blank', 'noopener,noreferrer');
+    window.open(buildWhatsAppLink(buildOrderWhatsAppMessage({ items, subtotal, hasCustomPriceItems, form, orderId })), '_blank', 'noopener,noreferrer');
   };
 
   const handleResetAndClose = () => {
     setOrderResult(null);
     setError('');
+    setScreenshot(null);
     onClose();
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
       <div className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto bg-white shadow-2xl border border-borderLight">
+
+        {/* Header */}
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-borderLight bg-white px-6 py-4">
           <h2 className="text-lg font-bold uppercase tracking-wide text-brand">
             {orderResult ? 'Order Confirmed' : 'Midnight Surprise Checkout'}
           </h2>
-          <button
-            type="button"
-            onClick={handleResetAndClose}
-            className="p-1 text-rich hover:text-brand"
-            aria-label="Close checkout"
-          >
+          <button type="button" onClick={handleResetAndClose} className="p-1 text-rich hover:text-brand" aria-label="Close checkout">
             <X className="h-5 w-5" />
           </button>
         </div>
 
+        {/* ── Success Screen ── */}
         {orderResult ? (
           <div className="p-6 sm:p-8 text-center">
             <CheckCircle2 className="mx-auto h-14 w-14 text-[#459647]" />
@@ -151,32 +272,26 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
             </h3>
             <p className="mt-2 text-sm text-[#333333] max-w-md mx-auto">
               {orderResult.mode === 'sheets'
-                ? 'Your order has been logged and our team has been notified. You can also send a quick confirmation on WhatsApp below.'
-                : 'WhatsApp has been opened with your pre-filled order summary. Click below if the WhatsApp window did not open automatically.'}
+                ? 'Your order and payment screenshot have been logged. Our team will verify and confirm shortly. You can also send a quick WhatsApp message below.'
+                : 'WhatsApp has been opened with your pre-filled order. Click below if it did not open automatically.'}
             </p>
-
             <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
-              <a
-                href={orderResult.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] bg-[#25D366] px-6 text-sm font-bold uppercase tracking-wide text-white hover:opacity-90"
-              >
+              <a href={orderResult.whatsappUrl} target="_blank" rel="noopener noreferrer"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] bg-[#25D366] px-6 text-sm font-bold uppercase tracking-wide text-white hover:opacity-90">
                 <MessageCircle className="h-4 w-4" />
                 <span>Send on WhatsApp</span>
               </a>
-              <button
-                type="button"
-                onClick={handleResetAndClose}
-                className="inline-flex h-11 items-center justify-center rounded-[4px] bg-brand px-6 text-sm font-bold uppercase tracking-wide text-white hover:bg-rich"
-              >
+              <button type="button" onClick={handleResetAndClose}
+                className="inline-flex h-11 items-center justify-center rounded-[4px] bg-brand px-6 text-sm font-bold uppercase tracking-wide text-white hover:bg-rich">
                 Back to Store
               </button>
             </div>
           </div>
+
         ) : (
           <form onSubmit={handleSubmit} className="p-6 space-y-5">
-            {/* Order Summary Box */}
+
+            {/* Order Summary */}
             <div className="border border-borderLight bg-surfaceSoft p-4">
               <div className="flex items-center justify-between text-sm font-bold text-black">
                 <span>Order Summary ({items.reduce((s, i) => s + i.qty, 0)} items)</span>
@@ -185,17 +300,14 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
               <ul className="mt-2 space-y-1 text-xs text-[#333333]">
                 {items.map((i) => (
                   <li key={i.id} className="flex justify-between gap-2">
-                    <span className="truncate">
-                      {i.name} × {i.qty}
-                    </span>
-                    <span className="shrink-0 font-semibold">
-                      {i.price ? formatBDT(i.price * i.qty) : 'Custom Quote'}
-                    </span>
+                    <span className="truncate">{i.name} × {i.qty}</span>
+                    <span className="shrink-0 font-semibold">{i.price ? formatBDT(i.price * i.qty) : 'Custom Quote'}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
+            {/* Error */}
             {error && (
               <div className="flex items-center gap-2 border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
                 <AlertCircle className="h-4 w-4 shrink-0" />
@@ -203,166 +315,141 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
               </div>
             )}
 
+            {/* Customer Info */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase text-[#333333] mb-1">
-                  Customer Name *
-                </label>
-                <input
-                  type="text"
-                  name="name"
-                  value={form.name}
-                  onChange={handleChange}
-                  placeholder="Your full name"
-                  required
-                  className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none"
-                />
+                <label className="block text-xs font-bold uppercase text-[#333333] mb-1">Customer Name *</label>
+                <input type="text" name="name" value={form.name} onChange={handleChange}
+                  placeholder="Your full name" required
+                  className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none" />
               </div>
-
               <div>
-                <label className="block text-xs font-bold uppercase text-[#333333] mb-1">
-                  Phone / WhatsApp Number *
-                </label>
-                <input
-                  type="tel"
-                  name="phone"
-                  value={form.phone}
-                  onChange={handleChange}
-                  placeholder="01XXXXXXXXX"
-                  required
-                  className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none"
-                />
+                <label className="block text-xs font-bold uppercase text-[#333333] mb-1">Phone / WhatsApp *</label>
+                <input type="tel" name="phone" value={form.phone} onChange={handleChange}
+                  placeholder="01XXXXXXXXX" required
+                  className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none" />
               </div>
-
               <div>
-                <label className="block text-xs font-bold uppercase text-[#333333] mb-1">
-                  Dhaka Delivery Area *
-                </label>
-                <select
-                  name="area"
-                  value={form.area}
-                  onChange={handleChange}
-                  className="h-10 w-full border border-borderLight bg-white px-3 text-sm focus:border-brand focus:outline-none"
-                >
-                  {DHAKA_AREAS.map((area) => (
-                    <option key={area} value={area}>
-                      {area}
-                    </option>
-                  ))}
+                <label className="block text-xs font-bold uppercase text-[#333333] mb-1">Dhaka Delivery Area *</label>
+                <select name="area" value={form.area} onChange={handleChange}
+                  className="h-10 w-full border border-borderLight bg-white px-3 text-sm focus:border-brand focus:outline-none">
+                  {DHAKA_AREAS.map((area) => <option key={area} value={area}>{area}</option>)}
                 </select>
               </div>
-
               <div>
-                <label className="block text-xs font-bold uppercase text-[#333333] mb-1">
-                  Delivery Date *
-                </label>
-                <input
-                  type="date"
-                  name="deliveryDate"
-                  value={form.deliveryDate}
-                  onChange={handleChange}
-                  required
-                  className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none"
-                />
+                <label className="block text-xs font-bold uppercase text-[#333333] mb-1">Delivery Date *</label>
+                <input type="date" name="deliveryDate" value={form.deliveryDate} onChange={handleChange} required
+                  className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none" />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase text-[#333333] mb-1">
-                Full Delivery Address (House, Road, Flat, Landmark) *
-              </label>
-              <textarea
-                name="address"
-                rows={2}
-                value={form.address}
-                onChange={handleChange}
-                placeholder="House #, Road #, Block/Sector, Recipient name & phone if different"
-                required
-                className="w-full border border-borderLight p-3 text-sm focus:border-brand focus:outline-none"
-              />
+              <label className="block text-xs font-bold uppercase text-[#333333] mb-1">Full Delivery Address *</label>
+              <textarea name="address" rows={2} value={form.address} onChange={handleChange}
+                placeholder="House #, Road #, Block/Sector, Recipient name & phone if different" required
+                className="w-full border border-borderLight p-3 text-sm focus:border-brand focus:outline-none" />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase text-[#333333] mb-1">
-                  Delivery Time Slot
-                </label>
-                <select
-                  name="deliverySlot"
-                  value={form.deliverySlot}
-                  onChange={handleChange}
-                  className="h-10 w-full border border-borderLight bg-white px-3 text-sm focus:border-brand focus:outline-none"
-                >
-                  {DELIVERY_SLOTS.map((slot) => (
-                    <option key={slot} value={slot}>
-                      {slot}
-                    </option>
-                  ))}
+                <label className="block text-xs font-bold uppercase text-[#333333] mb-1">Delivery Time Slot</label>
+                <select name="deliverySlot" value={form.deliverySlot} onChange={handleChange}
+                  className="h-10 w-full border border-borderLight bg-white px-3 text-sm focus:border-brand focus:outline-none">
+                  {DELIVERY_SLOTS.map((slot) => <option key={slot} value={slot}>{slot}</option>)}
                 </select>
               </div>
-
               <div>
-                <label className="block text-xs font-bold uppercase text-[#333333] mb-1">
-                  Payment Method
-                </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {PAYMENT_METHODS.map((pm) => (
-                    <label
-                      key={pm.id}
-                      className={`flex h-10 cursor-pointer items-center justify-center border text-xs font-bold transition-colors ${
-                        form.paymentMethod === pm.id
-                          ? 'border-brand bg-brand text-white'
-                          : 'border-borderLight bg-white text-rich hover:border-brand'
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="paymentMethod"
-                        value={pm.id}
-                        checked={form.paymentMethod === pm.id}
-                        onChange={handleChange}
-                        className="sr-only"
-                      />
-                      <span>{pm.label}</span>
-                    </label>
-                  ))}
-                </div>
+                <label className="block text-xs font-bold uppercase text-[#333333] mb-1">Cake / Card Message</label>
+                <input type="text" name="message" value={form.message} onChange={handleChange}
+                  placeholder='"Happy Birthday! Wishing you endless joy."'
+                  className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none" />
               </div>
             </div>
 
+            {/* ── Payment Method Selector ── */}
             <div>
-              <label className="block text-xs font-bold uppercase text-[#333333] mb-1">
-                Custom Cake / Card Message (Optional)
-              </label>
-              <input
-                type="text"
-                name="message"
-                value={form.message}
-                onChange={handleChange}
-                placeholder='e.g. "Happy Birthday! Wishing you endless joy."'
-                className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none"
-              />
+              <label className="block text-xs font-bold uppercase text-[#333333] mb-2">Payment Method *</label>
+              <div className="grid grid-cols-3 gap-2">
+                {PAYMENT_OPTS.map((opt) => (
+                  <label key={opt.id}
+                    className={`flex flex-col items-center justify-center gap-1 cursor-pointer border-2 rounded-lg py-3 px-2 text-center transition-all ${
+                      form.paymentMethod === opt.id
+                        ? 'border-brand bg-[#FFF5F6]'
+                        : 'border-borderLight bg-white hover:border-brand/50'
+                    }`}>
+                    <input type="radio" name="paymentMethod" value={opt.id}
+                      checked={form.paymentMethod === opt.id} onChange={handleChange} className="sr-only" />
+                    <span className="text-xl">{opt.emoji}</span>
+                    <span className={`text-xs font-bold ${form.paymentMethod === opt.id ? 'text-brand' : 'text-rich'}`}>
+                      {opt.label}
+                    </span>
+                  </label>
+                ))}
+              </div>
+
+              {/* Payment details for selected method */}
+              <PaymentDetails opt={selectedOpt} />
+
+              <p className="mt-2 text-[11px] text-muted">
+                ⚠️ Please send the exact amount first, then upload your payment screenshot below.
+              </p>
             </div>
 
+            {/* TrxID / Sender Number */}
+            <div>
+              <label className="block text-xs font-bold uppercase text-[#333333] mb-1">
+                TrxID / Sender Number <span className="text-muted normal-case font-normal">(optional — helps verify faster)</span>
+              </label>
+              <input type="text" name="trxId" value={form.trxId} onChange={handleChange}
+                placeholder="e.g. 8K3D9F2A or 01XXXXXXXXX"
+                className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none" />
+            </div>
+
+            {/* ── Screenshot Upload ── */}
+            <div>
+              <label className="block text-xs font-bold uppercase text-[#333333] mb-1">
+                Payment Screenshot <span className="text-brand">*</span>{' '}
+                <span className="text-muted normal-case font-normal">(required to confirm order)</span>
+              </label>
+
+              <div
+                onClick={() => fileInputRef.current?.click()}
+                className={`relative flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed p-5 transition-colors ${
+                  screenshot ? 'border-brand bg-[#FFF5F6]' : 'border-borderLight bg-[#FAFAFA] hover:border-brand/50'
+                }`}
+              >
+                {screenshot ? (
+                  <div className="flex flex-col items-center gap-2 w-full">
+                    <img src={screenshot.previewUrl} alt="Payment proof"
+                      className="max-h-40 max-w-full rounded-md object-contain shadow" />
+                    <span className="text-xs text-brand font-semibold">✓ Screenshot ready — click to change</span>
+                  </div>
+                ) : (
+                  <>
+                    <Upload className="h-8 w-8 text-muted" />
+                    <span className="text-sm font-semibold text-rich">Click to upload screenshot</span>
+                    <span className="text-xs text-muted">JPG, PNG, WEBP — auto-compressed before sending</span>
+                  </>
+                )}
+                <input ref={fileInputRef} type="file" accept="image/*" className="hidden"
+                  onChange={handleFileChange} />
+              </div>
+            </div>
+
+            {/* ── Action Buttons ── */}
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <button
-                type="submit"
-                disabled={submitting}
-                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[4px] bg-brand text-sm font-bold uppercase tracking-wide text-white hover:bg-rich disabled:opacity-60 transition-colors"
-              >
+              <button type="submit" disabled={submitting}
+                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[4px] bg-brand text-sm font-bold uppercase tracking-wide text-white hover:bg-brand-hover disabled:opacity-60 transition-colors">
                 <Send className="h-4 w-4" />
-                <span>{submitting ? 'Submitting Order...' : 'Place Order'}</span>
+                <span>{submitting ? 'Submitting Order…' : 'Place Order & Send Proof'}</span>
               </button>
-
-              <button
-                type="button"
-                onClick={handleDirectWhatsApp}
-                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[4px] bg-[#25D366] text-sm font-bold uppercase tracking-wide text-white hover:opacity-90 transition-opacity"
-              >
+              <button type="button" onClick={handleDirectWhatsApp}
+                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[4px] bg-[#25D366] text-sm font-bold uppercase tracking-wide text-white hover:opacity-90 transition-opacity">
                 <MessageCircle className="h-4 w-4" />
                 <span>Order via WhatsApp</span>
               </button>
             </div>
+
           </form>
         )}
       </div>
