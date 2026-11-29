@@ -192,17 +192,6 @@ export default function Header({
                 Food Cart
               </button>
             </div>
-            <div className="flex items-center gap-5 font-nav text-[12px] font-bold uppercase tracking-wider">
-              <a href="#about" className="text-white/90 hover:text-white">
-                About Us
-              </a>
-              <a href="#policies" className="text-white/90 hover:text-white">
-                Delivery Policy
-              </a>
-              <a href="#contact" className="text-white/90 hover:text-white">
-                Contact
-              </a>
-            </div>
           </div>
         </nav>
       </header>
