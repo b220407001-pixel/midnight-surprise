@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import productsData from './data/products.json';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import FacebookFeed from './components/FacebookFeed';
 import ProductCard from './components/ProductCard';
 import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
@@ -293,6 +294,7 @@ export default function App() {
           )}
         </section>
 
+        <FacebookFeed />
         <BrandSections />
       </main>
 
