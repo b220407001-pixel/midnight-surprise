@@ -12,6 +12,7 @@ import BrandSections from './components/BrandSections';
 import FounderSection from './components/FounderSection';
 import ErrorBoundary from './components/ErrorBoundary';
 import { CATEGORIES } from './utils/whatsapp';
+import AbroadFaqSection from './components/AbroadFaqSection';
 
 const OCCASION_FILTERS = [
   'All', 'Birthday', 'Anniversary', 'Cake', 'Flowers', 'Gift Box / Combo',
@@ -188,6 +189,7 @@ export default function App() {
         <TrustBar />
 
         <FounderSection productCount={productsData.length} />
+      <AbroadFaqSection />
 
         {/* Shop / Catalog Section */}
         <section id="shop" className="mx-auto max-w-container px-4 py-12 md:py-16">
