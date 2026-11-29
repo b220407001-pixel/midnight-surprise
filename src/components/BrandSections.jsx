@@ -254,7 +254,7 @@ export default function BrandSections() {
           {/* Bottom Copyright Bar */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-white/15 pt-5 text-xs text-white/70">
             <span>&copy; {new Date().getFullYear()} Midnight Surprise. All rights reserved.</span>
-            <span>Kataban, Dhaka • midnightsurprise.me</span>
+            <span>Proudly operated by students of Jagannath University</span>
           </div>
         </div>
       </footer>
