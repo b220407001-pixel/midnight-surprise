@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, Search, ShoppingBag, X, PhoneCall, ChevronRight } from 'lucide-react';
 import { CATEGORIES, WHATSAPP_DISPLAY, buildWhatsAppLink } from '../utils/whatsapp';
+import DeliveryLocationSelector from './DeliveryLocationSelector';
 
 export default function Header({
   searchQuery,
@@ -82,6 +83,8 @@ export default function Header({
                 </div>
               </a>
             </div>
+
+            <DeliveryLocationSelector />
 
             {/* Center: Pill Search Bar (Desktop & Tablet) */}
             <form
