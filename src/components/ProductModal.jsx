@@ -241,51 +241,53 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                 </div>
               </fieldset>
 
-              <div className="space-y-1.5 rounded-[4px] bg-surfaceSoft p-3 text-xs">
-                <div className="flex justify-between gap-3 text-rich"><span>Product{qty > 1 ? ` × ${qty}` : ''}</span><span>{isCustomPrice ? 'Contact for price' : formatBDT(productSubtotal)}</span></div>
-                <div className="flex justify-between gap-3 text-rich"><span>Add-ons{selectedAddOns.length && qty > 1 ? ` × ${qty}` : ''}</span><span>{formatBDT(addonsSubtotal)}</span></div>
-                <div className="flex justify-between gap-3 text-rich"><span>Delivery Charge</span><span>{formatBDT(selectedDelivery.charge)}</span></div>
-                <div className="flex justify-between gap-3 border-t border-borderLight pt-2 text-sm font-bold text-brand">
-                  <span>Grand Total</span>
-                  <span aria-live="polite">{isCustomPrice ? `${formatBDT(addonsSubtotal + selectedDelivery.charge)} + product price` : formatBDT(totalPrice)}</span>
+              <div className="sticky bottom-0 z-10 border-t border-neutral-200 bg-white px-4 py-3">
+                <div className="space-y-1.5 rounded-[4px] bg-surfaceSoft p-3 text-xs">
+                  <div className="flex justify-between gap-3 text-rich"><span>Product{qty > 1 ? ` × ${qty}` : ''}</span><span>{isCustomPrice ? 'Contact for price' : formatBDT(productSubtotal)}</span></div>
+                  <div className="flex justify-between gap-3 text-rich"><span>Add-ons{selectedAddOns.length && qty > 1 ? ` × ${qty}` : ''}</span><span>{formatBDT(addonsSubtotal)}</span></div>
+                  <div className="flex justify-between gap-3 text-rich"><span>Delivery Charge</span><span>{formatBDT(selectedDelivery.charge)}</span></div>
+                  <div className="flex justify-between gap-3 border-t border-borderLight pt-2 text-sm font-bold text-brand">
+                    <span>Grand Total</span>
+                    <span aria-live="polite">{isCustomPrice ? `${formatBDT(addonsSubtotal + selectedDelivery.charge)} + product price` : formatBDT(totalPrice)}</span>
+                  </div>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    onAddToCart(product, qty, selectedAddOns);
+                    onClose();
+                  }}
+                  className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-brand text-sm font-bold uppercase tracking-wide text-white hover:bg-rich transition-colors"
+                >
+                  <ShoppingBag className="h-4 w-4" />
+                  <span>{isCustomPrice ? 'Add to Order Request' : 'Add to Cart'}</span>
+                </button>
+
+                <a
+                  href={buildWhatsAppLink(buildProductInquiryMessage(product, {
+                    addOns: selectedAddOns,
+                    quantity: qty,
+                    totalPrice,
+                    message: cakeCardMessage,
+                    deliveryDate,
+                    deliveryTime: `${selectedDelivery.label} — ${formatBDT(selectedDelivery.charge)}`,
+                    deliveryArea,
+                    deliveryCharge: selectedDelivery.charge,
+                  }))}
+                  onClick={() => window.fbq?.('track', 'Contact', {
+                    content_name: product.name,
+                    value: totalPrice,
+                    currency: 'BDT',
+                  })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-[4px] border border-brand bg-white text-xs font-bold uppercase tracking-wide text-brand hover:bg-brand hover:text-white transition-colors"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>Order Directly via WhatsApp</span>
+                </a>
               </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  onAddToCart(product, qty, selectedAddOns);
-                  onClose();
-                }}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-brand text-sm font-bold uppercase tracking-wide text-white hover:bg-rich transition-colors"
-              >
-                <ShoppingBag className="h-4 w-4" />
-                <span>{isCustomPrice ? 'Add to Order Request' : 'Add to Cart'}</span>
-              </button>
-
-              <a
-                href={buildWhatsAppLink(buildProductInquiryMessage(product, {
-                  addOns: selectedAddOns,
-                  quantity: qty,
-                  totalPrice,
-                  message: cakeCardMessage,
-                  deliveryDate,
-                  deliveryTime: `${selectedDelivery.label} — ${formatBDT(selectedDelivery.charge)}`,
-                  deliveryArea,
-                  deliveryCharge: selectedDelivery.charge,
-                }))}
-                onClick={() => window.fbq?.('track', 'Contact', {
-                  content_name: product.name,
-                  value: totalPrice,
-                  currency: 'BDT',
-                })}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-10 w-full items-center justify-center gap-2 rounded-[4px] border border-brand bg-white text-xs font-bold uppercase tracking-wide text-brand hover:bg-brand hover:text-white transition-colors"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>Order Directly via WhatsApp</span>
-              </a>
             </div>
           </div>
         </div>

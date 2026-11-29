@@ -24,7 +24,7 @@ export default function ProductCard({ product, onSelect, onAddToCart }) {
             src={product.image}
             alt={product.name}
             loading="lazy"
-            className="h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-90"
+            className="aspect-square w-full object-cover transition-opacity duration-300 group-hover:opacity-90"
           />
         </button>
 

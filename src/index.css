@@ -7,7 +7,14 @@ html {
 }
 
 body {
-  font-family: "Cabin", Arial, Helvetica, sans-serif;
+  font-family: "Lato", "Hind Siliguri", sans-serif;
   color: #000000;
   background-color: #ffffff;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Cabin", "Hind Siliguri", sans-serif;
 }

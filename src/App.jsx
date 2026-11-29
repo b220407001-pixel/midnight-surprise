@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import productsData from './data/products.json';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import TrustBar from './components/TrustBar';
 import FacebookFeed from './components/FacebookFeed';
 import ProductCard from './components/ProductCard';
 import ProductModal from './components/ProductModal';
@@ -183,6 +184,8 @@ export default function App() {
 
       <main className="flex-1">
         <Hero productCount={productsData.length} />
+
+        <TrustBar />
 
         <FounderSection productCount={productsData.length} />
 

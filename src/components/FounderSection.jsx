@@ -33,13 +33,16 @@ export default function FounderSection({ productCount = 0 }) {
               প্রতিদিন দুপুর ২টা থেকে রাত ১২টা পর্যন্ত ডেলিভারি করি। ঢাকায় 12:01 AM midnight delivery-ও বুক করা যায়। বাংলাদেশের বিভিন্ন জায়গায় পাঠানোর আগে ঠিকানা, ডেলিভারির সময় ও চার্জ আমাদের সঙ্গে নিশ্চিত করে নিন।
             </p>
 
-            <div className="mt-7 rounded-xl border border-brand/15 bg-surfaceSoft p-5 text-left">
-              <p className="text-xs font-bold uppercase tracking-widest text-brand">A recent six-month anniversary surprise</p>
+            <div className="mt-7 rounded-2xl border border-neutral-200 bg-white p-6 text-left shadow-sm sm:p-8">
+              <p className="text-xs font-bold uppercase tracking-widest text-brand">LAST-MINUTE &amp; CUSTOM ORDERS</p>
               <p className="mt-2 text-sm leading-relaxed text-[#333333]">
-                যুক্তরাষ্ট্র থেকে এক ভাইয়া আগের দিন রাত ৮টার দিকে যোগাযোগ করে পরদিন রাত ১২টায় Mirpur-এ সারপ্রাইজ ডেলিভারি দিতে বলেছিলেন—তাঁদের ছিল ছয় মাসের anniversary। অল্প সময়ে যত্ন নিয়ে প্যাকেজটি তৈরি করে পৌঁছে দিয়েছি। লাস্ট-মিনিটে উপলক্ষ মনে পড়লেও, সময় ও পণ্যের availability মিললে আমাদের সঙ্গে কথা বলুন।
+                Planning on short notice? A client in the US recently reached out at 8:00 PM for a midnight anniversary delivery in Mirpur—and we had it curated and delivered right on time. Subject to availability, we gladly accommodate urgent requests.
+              </p>
+              <p className="mt-2 text-sm font-medium leading-relaxed text-rich">
+                শেষ মুহূর্তে মনে পড়লেও চিন্তা নেই—সময় ও স্টক থাকলে আমরা সাধ্যমতো ব্যবস্থা করে দিই।
               </p>
               <p className="mt-2 text-xs leading-relaxed text-muted">
-                আমাদের Facebook পেজের delivered package-গুলোর ছবি থেকে পছন্দের প্যাকেজের screenshot পাঠান—দাম ও বিস্তারিত জানাব, আর চাইলে সেটি আপনার পছন্দমতো customize করব।
+                Spotted a past arrangement you love? Send us a screenshot from our Facebook page for pricing and custom options.
               </p>
               <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex text-xs font-bold text-brand underline underline-offset-2 hover:text-rich">
                 Browse delivered surprises on Facebook
