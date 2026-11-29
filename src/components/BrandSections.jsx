@@ -229,6 +229,13 @@ export default function BrandSections() {
             </div>
           </div>
 
+          {/* Quick Links */}
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-6 text-xs font-bold uppercase tracking-wider text-white/80">
+            <a href="#about" className="hover:text-white transition-colors">About Us</a>
+            <a href="#policies" className="hover:text-white transition-colors">Delivery Policy</a>
+            <a href="#contact" className="hover:text-white transition-colors">Contact</a>
+          </div>
+
           {/* Centered Social Links */}
           <div className="mt-7 flex items-center justify-center gap-3">
             <a
