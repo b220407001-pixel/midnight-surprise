@@ -22,18 +22,17 @@ h4 {
 /* Relaxing & healing subtle ambient color shapes (Midnight Surprise balance) */
 main {
   position: relative;
-  background-color: #fffdfb;
+  background-color: #fdfbf8;
   background-image:
-    radial-gradient(640px 460px at 8% 4%, rgba(252, 224, 210, 0.44), transparent 70%),
-    radial-gradient(580px 420px at 92% 7%, rgba(244, 206, 220, 0.36), transparent 70%),
-    radial-gradient(700px 520px at 8% 24%, rgba(196, 226, 210, 0.42), transparent 72%),
-    radial-gradient(640px 480px at 92% 35%, rgba(224, 218, 244, 0.34), transparent 72%),
-    radial-gradient(720px 540px at 10% 56%, rgba(252, 234, 208, 0.38), transparent 72%),
-    radial-gradient(680px 500px at 90% 72%, rgba(196, 226, 210, 0.40), transparent 72%),
-    radial-gradient(620px 460px at 14% 88%, rgba(244, 212, 222, 0.34), transparent 70%);
+    radial-gradient(820px 560px at 6% 3%, rgba(253, 212, 186, 0.58), transparent 68%),
+    radial-gradient(760px 520px at 94% 6%, rgba(244, 194, 212, 0.50), transparent 68%),
+    radial-gradient(860px 600px at 8% 22%, rgba(182, 222, 201, 0.58), transparent 70%),
+    radial-gradient(780px 540px at 92% 33%, rgba(212, 204, 242, 0.52), transparent 70%),
+    radial-gradient(880px 620px at 10% 52%, rgba(252, 224, 190, 0.54), transparent 70%),
+    radial-gradient(840px 580px at 90% 68%, rgba(182, 222, 201, 0.56), transparent 70%),
+    radial-gradient(780px 540px at 16% 85%, rgba(244, 198, 214, 0.48), transparent 68%);
 }
 
-main > section.bg-white,
-main > div.bg-white {
-  background-color: rgba(255, 255, 255, 0.52) !important;
+main section.bg-white {
+  background-color: transparent !important;
 }
