@@ -74,7 +74,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
               <img
                 src={product.image}
                 alt={product.name}
-                className="h-full w-full object-cover"
+                className={`h-full w-full ${product.category === 'Books' ? 'object-contain bg-neutral-50 p-3' : 'object-cover'}`}
               />
             )}
           </div>

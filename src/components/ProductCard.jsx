@@ -27,7 +27,7 @@ export default function ProductCard({ product, onSelect, onAddToCart }) {
               src={product.image}
               alt={product.name}
               loading="lazy"
-              className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              className={`aspect-square w-full transition-transform duration-500 group-hover:scale-[1.03] ${product.category === 'Books' ? 'object-contain bg-neutral-50 p-2' : 'object-cover'}`}
             />
           )}
         </button>

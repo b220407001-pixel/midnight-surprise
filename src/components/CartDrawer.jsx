@@ -65,7 +65,7 @@ export default function CartDrawer({
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="h-20 w-20 shrink-0 border border-borderLight object-cover"
+                      className={`h-20 w-20 shrink-0 border border-borderLight ${item.category === 'Books' ? 'object-contain bg-neutral-50 p-1' : 'object-cover'}`}
                     />
                   )}
                   <div className="flex flex-1 flex-col">
