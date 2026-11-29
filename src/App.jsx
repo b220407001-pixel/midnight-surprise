@@ -7,6 +7,7 @@ import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
 import BrandSections from './components/BrandSections';
+import FounderSection from './components/FounderSection';
 import { CATEGORIES } from './utils/whatsapp';
 
 export default function App() {
@@ -106,6 +107,8 @@ export default function App() {
 
       <main className="flex-1">
         <Hero />
+
+        <FounderSection />
 
         {/* Shop / Catalog Section */}
         <section id="shop" className="mx-auto max-w-container px-4 py-12 md:py-16">
