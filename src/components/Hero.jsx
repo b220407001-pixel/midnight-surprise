@@ -1,9 +1,52 @@
-import { Clock, MessageCircle, Sparkles, ArrowRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Clock, MessageCircle, Sparkles, ArrowRight, Moon } from 'lucide-react';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 
+function getDhakaCountdown() {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Dhaka',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: 'numeric',
+    second: 'numeric',
+    hourCycle: 'h23',
+  }).formatToParts(new Date());
+  const local = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
+  const now = Date.UTC(local.year, local.month - 1, local.day, local.hour, local.minute, local.second);
+  const slotDay = local.hour === 0 && local.minute === 0 ? local.day : local.day + 1;
+  const nextMidnightSlot = Date.UTC(local.year, local.month - 1, slotDay, 0, 1, 0);
+  return Math.max(0, Math.floor((nextMidnightSlot - now) / 1000));
+}
+
+function formatCountdown(totalSeconds) {
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  return [hours, minutes, seconds].map((part) => String(part).padStart(2, '0')).join(':');
+}
+
 export default function Hero() {
+  const [countdown, setCountdown] = useState(getDhakaCountdown);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => setCountdown(getDhakaCountdown()), 1000);
+    return () => window.clearInterval(interval);
+  }, []);
+
   return (
     <section id="top">
+      <div className="border-b border-brand/10 bg-surfaceSoft">
+        <div className="mx-auto flex max-w-container flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-2.5 text-center text-xs sm:text-sm">
+          <Moon className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+          <span className="font-medium text-rich">Tonight&apos;s 12:01 AM Midnight Delivery slot closes in</span>
+          <time className="font-bold tabular-nums tracking-wider text-brand" aria-label={`${formatCountdown(countdown)} remaining`}>
+            {formatCountdown(countdown)}
+          </time>
+          <a href="#shop" className="font-bold text-brand underline-offset-2 hover:underline">Order now!</a>
+        </div>
+      </div>
       {/* ── 2-Column Split Hero ───────────────────────────────────────── */}
       <div className="bg-white border-b border-borderLight">
         <div className="mx-auto max-w-container px-4 py-8 lg:py-12">
@@ -35,7 +78,7 @@ export default function Hero() {
                   href="#shop"
                   className="inline-flex h-11 items-center gap-2 rounded-[4px] bg-brand px-6 text-sm font-bold uppercase tracking-wide text-white hover:bg-brand-hover transition-colors shadow-sm"
                 >
-                  <span>Shop All 79 Gifts</span>
+                  <span>Shop All 89 Gifts</span>
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a

@@ -85,6 +85,11 @@ export default function ProductCard({ product, onSelect, onAddToCart }) {
           {isCustomPrice && (
             <a
               href={buildWhatsAppLink(buildProductInquiryMessage(product))}
+              onClick={() => window.fbq?.('track', 'Contact', {
+                content_name: product.name,
+                value: Number(product.price) || 0,
+                currency: 'BDT',
+              })}
               target="_blank"
               rel="noopener noreferrer"
               className="flex h-8 w-full items-center justify-center gap-1.5 rounded-[4px] bg-surfaceSoft px-3 text-[11px] font-bold uppercase tracking-wide text-brand hover:bg-[#FFE8EB] transition-colors"

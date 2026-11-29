@@ -11,9 +11,35 @@ import FounderSection from './components/FounderSection';
 import ErrorBoundary from './components/ErrorBoundary';
 import { CATEGORIES } from './utils/whatsapp';
 
+const OCCASION_FILTERS = ['All', 'Birthday', 'Anniversary', 'Cake', 'Flowers', 'Gift Box / Combo'];
+const BUDGET_FILTERS = ['All Budgets', 'Under ৳1,000', '৳1,000 – ৳2,000', '৳2,000+'];
+
+function getNumericPrice(price) {
+  if (typeof price === 'number') return Number.isFinite(price) ? price : null;
+  if (typeof price !== 'string') return null;
+  const numeric = Number(price.replace(/[৳,\s]/g, '').match(/-?\d+(?:\.\d+)?/)?.[0]);
+  return Number.isFinite(numeric) ? numeric : null;
+}
+
+function matchesOccasion(product, occasion) {
+  if (occasion === 'All') return true;
+  const name = String(product.name || '').toLowerCase();
+  const category = String(product.category || '').toLowerCase();
+  const description = String(product.description || '').toLowerCase();
+  const text = `${name} ${category} ${description} ${(product.tags || []).join(' ')}`;
+
+  if (occasion === 'Birthday' || occasion === 'Anniversary') return text.includes(occasion.toLowerCase());
+  if (occasion === 'Cake') return category.includes('cake') || /\bcakes?\b/.test(text);
+  if (occasion === 'Flowers') return category.includes('flower') || /\bflowers?\b|\brose(?:s)?\b|\bbouquets?\b|\blilies\b|\blily\b/.test(text);
+  if (occasion === 'Gift Box / Combo') return category.includes('combo') || /gift box|gift hamper|hamper|gift combo|gift set|\bcombos?\b/.test(text);
+  return true;
+}
+
 export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
+  const [activeOccasion, setActiveOccasion] = useState('All');
+  const [activeBudget, setActiveBudget] = useState('All Budgets');
   const [sortBy, setSortBy] = useState('featured');
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [cart, setCart] = useState([]);
@@ -36,10 +62,19 @@ export default function App() {
       const matchCat = activeCategory === 'All' || p.category === activeCategory;
       const matchQuery =
         !q ||
-        p.name.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q);
-      return matchCat && matchQuery;
+        String(p.name || '').toLowerCase().includes(q) ||
+        String(p.description || '').toLowerCase().includes(q) ||
+        String(p.category || '').toLowerCase().includes(q);
+      const matchOccasion = matchesOccasion(p, activeOccasion);
+      const price = getNumericPrice(p.price ?? p.priceText);
+      const matchBudget =
+        activeBudget === 'All Budgets' ||
+        (price !== null && (
+          (activeBudget === 'Under ৳1,000' && price < 1000) ||
+          (activeBudget === '৳1,000 – ৳2,000' && price >= 1000 && price <= 2000) ||
+          (activeBudget === '৳2,000+' && price > 2000)
+        ));
+      return matchCat && matchQuery && matchOccasion && matchBudget;
     });
 
     if (sortBy === 'price-asc') {
@@ -54,17 +89,34 @@ export default function App() {
       });
     }
     return list;
-  }, [searchQuery, activeCategory, sortBy]);
+  }, [searchQuery, activeCategory, activeOccasion, activeBudget, sortBy]);
 
-  const handleAddToCart = (product, qty = 1) => {
+  const clearFilters = () => {
+    setSearchQuery('');
+    setActiveCategory('All');
+    setActiveOccasion('All');
+    setActiveBudget('All Budgets');
+  };
+
+  const handleAddToCart = (product, qty = 1, selectedAddOns = []) => {
+    const addonPrice = selectedAddOns.reduce((sum, addon) => sum + (Number(addon.price) || 0), 0);
+    const cartItemId = selectedAddOns.length
+      ? `${product.id}::${selectedAddOns.map((addon) => addon.id).sort().join('-')}`
+      : product.id;
+    const cartProduct = {
+      ...product,
+      id: cartItemId,
+      price: (Number(product.price) || 0) + addonPrice,
+      selectedAddOns,
+    };
     setCart((prev) => {
-      const existing = prev.find((item) => item.id === product.id);
+      const existing = prev.find((item) => item.id === cartItemId);
       if (existing) {
         return prev.map((item) =>
-          item.id === product.id ? { ...item, qty: item.qty + qty } : item
+          item.id === cartItemId ? { ...item, qty: item.qty + qty } : item
         );
       }
-      return [...prev, { ...product, qty }];
+      return [...prev, { ...cartProduct, qty }];
     });
     setCartOpen(true);
   };
@@ -83,7 +135,18 @@ export default function App() {
     setCart((prev) => prev.filter((item) => item.id !== id));
   };
 
+  const handleSelectProduct = (product) => {
+    window.fbq?.('track', 'ViewContent', {
+      content_name: product.name,
+      value: Number(product.price) || 0,
+      currency: 'BDT',
+    });
+    setSelectedProduct(product);
+  };
+
   const handleOpenCheckout = () => {
+    const value = cart.reduce((sum, item) => sum + (Number(item.price) || 0) * item.qty, 0);
+    window.fbq?.('track', 'InitiateCheckout', { value, currency: 'BDT' });
     setCartOpen(false);
     setCheckoutOpen(true);
   };
@@ -113,6 +176,51 @@ export default function App() {
 
         {/* Shop / Catalog Section */}
         <section id="shop" className="mx-auto max-w-container px-4 py-12 md:py-16">
+          <div className="mb-5 space-y-4">
+            <label className="block">
+              <span className="sr-only">Search gifts</span>
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search cakes, flowers, birthday gifts..."
+                className="h-12 w-full rounded-[4px] border border-borderLight bg-white px-4 text-sm text-rich placeholder:text-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/10"
+              />
+            </label>
+
+            <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter by occasion or category">
+              <div className="flex w-max min-w-full gap-2 pb-1">
+                {OCCASION_FILTERS.map((occasion) => (
+                  <button
+                    key={occasion}
+                    type="button"
+                    onClick={() => setActiveOccasion(occasion)}
+                    aria-pressed={activeOccasion === occasion}
+                    className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${activeOccasion === occasion ? 'border-brand bg-brand text-white' : 'border-borderLight bg-white text-rich hover:border-brand hover:text-brand'}`}
+                  >
+                    {occasion}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter by budget">
+              <div className="flex w-max min-w-full gap-2 pb-1">
+                {BUDGET_FILTERS.map((budget) => (
+                  <button
+                    key={budget}
+                    type="button"
+                    onClick={() => setActiveBudget(budget)}
+                    aria-pressed={activeBudget === budget}
+                    className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${activeBudget === budget ? 'border-brand bg-surfaceSoft text-brand' : 'border-borderLight bg-white text-rich hover:border-brand hover:text-brand'}`}
+                  >
+                    {budget}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
           {/* Toolbar */}
           <div className="flex flex-col gap-4 border-b border-borderLight pb-4 md:flex-row md:items-center md:justify-between">
             <div>
@@ -165,13 +273,10 @@ export default function App() {
               </p>
               <button
                 type="button"
-                onClick={() => {
-                  setSearchQuery('');
-                  setActiveCategory('All');
-                }}
+                onClick={clearFilters}
                 className="mt-4 rounded-[4px] bg-brand px-5 py-2 text-xs font-bold uppercase text-white hover:bg-rich"
               >
-                Reset Filters
+                Clear Filters
               </button>
             </div>
           ) : (
@@ -180,7 +285,7 @@ export default function App() {
                 <ProductCard
                   key={product.id}
                   product={product}
-                  onSelect={setSelectedProduct}
+                  onSelect={handleSelectProduct}
                   onAddToCart={handleAddToCart}
                 />
               ))}

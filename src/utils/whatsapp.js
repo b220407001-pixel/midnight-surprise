@@ -4,6 +4,13 @@ export const FACEBOOK_URL = 'https://www.facebook.com/surprise.midnight';
 
 export const CATEGORIES = ['All', 'Gifts', 'Combos', 'Flowers', 'Balloons', 'Cakes'];
 
+export const PRODUCT_ADDONS = [
+  { id: 'red-roses', name: 'Red Roses (6 pcs)', price: 350 },
+  { id: 'foil-balloons', name: 'Foil Balloons & Ribbon', price: 250 },
+  { id: 'greeting-card', name: 'Handwritten Greeting Card', price: 150 },
+  { id: 'chocolate-box', name: 'Chocolate Box', price: 500 },
+];
+
 export const DHAKA_AREAS = [
   'Dhanmondi',
   'Gulshan',
@@ -50,13 +57,26 @@ export function buildWhatsAppLink(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-export function buildProductInquiryMessage(product) {
+export function buildProductInquiryMessage(product, {
+  addOns = [], quantity = 1, totalPrice, message = '', deliveryDate = '',
+  deliveryTime = '', deliveryArea = '', deliveryCharge = 0,
+} = {}) {
+  const basePrice = Number(product.price) || 0;
+  const extrasPrice = addOns.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
+  const total = totalPrice ?? (basePrice + extrasPrice) * quantity;
   const priceLine = product.price ? formatBDT(product.price) : 'Custom / Contact for price';
   return [
     'Hello Midnight Surprise! I would like to inquire / order:',
-    `• Product: ${product.name}`,
+    `• Product: ${product.name} × ${quantity}`,
     `• Category: ${product.category}`,
-    `• Price: ${priceLine}`,
+    `• Base price: ${priceLine}`,
+    addOns.length ? `• Add-ons: ${addOns.map((item) => item.name).join(', ')}` : '• Add-ons: None',
+    message.trim() ? `• Cake / Card Message: ${message.trim()}` : null,
+    deliveryDate ? `• Delivery Date: ${deliveryDate}` : null,
+    deliveryTime ? `• Delivery Time Slot: ${deliveryTime}` : null,
+    deliveryArea.trim() ? `• Dhaka Area / Location: ${deliveryArea.trim()}` : null,
+    `• Delivery Charge: ${formatBDT(deliveryCharge)}`,
+    `• Grand Total: ${formatBDT(total)} BDT`,
     '',
     'Please share availability and midnight delivery details in Dhaka.',
   ].join('\n');
@@ -68,10 +88,15 @@ export function buildOrderWhatsAppMessage({ items, subtotal, hasCustomPriceItems
     orderId ? `Order Ref: ${orderId}` : null,
     '',
     '*Items:*',
-    ...items.map((item, idx) => {
+    ...items.flatMap((item, idx) => {
       const unit = item.price ? formatBDT(item.price) : 'Contact for price';
       const lineTotal = item.price ? formatBDT(item.price * item.qty) : 'Custom Quote';
-      return `${idx + 1}. ${item.name} × ${item.qty} (${unit}) → ${lineTotal}`;
+      return [
+        `${idx + 1}. ${item.name} × ${item.qty} (${unit}) → ${lineTotal}`,
+        item.selectedAddOns?.length
+          ? `   Add-ons: ${item.selectedAddOns.map((addon) => addon.name).join(', ')}`
+          : null,
+      ].filter(Boolean);
     }),
     '',
     `*Subtotal:* ${formatBDT(subtotal)}${hasCustomPriceItems ? ' + custom-priced item(s)' : ''}`,

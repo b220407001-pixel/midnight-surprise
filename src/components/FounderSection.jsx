@@ -53,7 +53,7 @@ export default function FounderSection() {
                 <p className="mt-0.5 text-xs text-muted">AM Delivery</p>
               </div>
               <div className="rounded-lg border border-borderLight bg-[#FFF5F6] px-3 py-4 text-center">
-                <p className="text-xl font-bold text-brand">79+</p>
+                <p className="text-xl font-bold text-brand">89+</p>
                 <p className="mt-0.5 text-xs text-muted">Gift Options</p>
               </div>
             </div>

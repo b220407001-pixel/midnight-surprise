@@ -1,17 +1,50 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { X, ShoppingBag, MessageCircle, Plus, Minus } from 'lucide-react';
 import {
   formatBDT,
   getDiscountPercent,
   buildWhatsAppLink,
   buildProductInquiryMessage,
+  PRODUCT_ADDONS,
 } from '../utils/whatsapp';
+
+const DELIVERY_OPTIONS = [
+  { id: 'midnight', label: 'Midnight Sharp (12:01 AM)', charge: 400 },
+  { id: 'day-evening', label: 'Day / Evening (2:00 PM – 10:00 PM)', charge: 250 },
+];
+
+function getTodayDate() {
+  const today = new Date();
+  const pad = (value) => String(value).padStart(2, '0');
+  return `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+}
 
 export default function ProductModal({ product, onClose, onAddToCart }) {
   const [qty, setQty] = useState(1);
+  const [selectedAddonIds, setSelectedAddonIds] = useState([]);
+  const [cakeCardMessage, setCakeCardMessage] = useState('');
+  const [deliveryDate, setDeliveryDate] = useState(getTodayDate);
+  const [deliveryTime, setDeliveryTime] = useState('midnight');
+  const [deliveryArea, setDeliveryArea] = useState('');
+
+  useEffect(() => {
+    setQty(1);
+    setSelectedAddonIds([]);
+    setCakeCardMessage('');
+    setDeliveryDate(getTodayDate());
+    setDeliveryTime('midnight');
+    setDeliveryArea('');
+  }, [product?.id]);
 
   if (!product) return null;
 
+  const selectedAddOns = PRODUCT_ADDONS.filter((addon) => selectedAddonIds.includes(addon.id));
+  const addonsUnitTotal = selectedAddOns.reduce((sum, addon) => sum + addon.price, 0);
+  const productSubtotal = (Number(product.price) || 0) * qty;
+  const addonsSubtotal = addonsUnitTotal * qty;
+  const selectedDelivery = DELIVERY_OPTIONS.find((option) => option.id === deliveryTime) || DELIVERY_OPTIONS[0];
+  const totalPrice = productSubtotal + addonsSubtotal + selectedDelivery.charge;
+  const todayDate = getTodayDate();
   const discount = getDiscountPercent(product.price, product.originalPrice);
   const isCustomPrice = product.price === null || product.price === undefined;
 
@@ -115,10 +148,112 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                 </div>
               </div>
 
+              <fieldset className="space-y-2">
+                <legend className="mb-2 text-xs font-bold uppercase tracking-wide text-rich">
+                  Make it Extra Special (Add-ons)
+                </legend>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {PRODUCT_ADDONS.map((addon) => {
+                    const checked = selectedAddonIds.includes(addon.id);
+                    return (
+                      <label
+                        key={addon.id}
+                        className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-[4px] border px-3 py-2 text-xs transition-colors ${checked ? 'border-brand bg-surfaceSoft' : 'border-borderLight bg-white hover:border-brand/50'}`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => setSelectedAddonIds((current) => (
+                            checked ? current.filter((id) => id !== addon.id) : [...current, addon.id]
+                          ))}
+                          className="h-4 w-4 accent-[#C8102E]"
+                        />
+                        <span className="flex-1 font-medium text-rich">{addon.name}</span>
+                        <span className="shrink-0 font-bold text-brand">+{formatBDT(addon.price)}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <fieldset className="space-y-3 rounded-[4px] border border-borderLight p-3">
+                <legend className="px-1 text-xs font-bold uppercase tracking-wide text-rich">Delivery details</legend>
+
+                <label className="block">
+                  <span className="mb-1 block text-xs font-semibold text-rich">Message on Cake / Card (Optional)</span>
+                  <input
+                    type="text"
+                    value={cakeCardMessage}
+                    onChange={(event) => setCakeCardMessage(event.target.value)}
+                    placeholder="e.g., Happy Birthday Riya!"
+                    className="h-10 w-full rounded-[4px] border border-borderLight px-3 text-sm focus:border-brand focus:outline-none"
+                  />
+                </label>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <label className="block">
+                    <span className="mb-1 block text-xs font-semibold text-rich">Delivery Date</span>
+                    <input
+                      type="date"
+                      value={deliveryDate}
+                      min={todayDate}
+                      onChange={(event) => setDeliveryDate(event.target.value)}
+                      className="h-10 w-full rounded-[4px] border border-borderLight px-3 text-sm focus:border-brand focus:outline-none"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1 block text-xs font-semibold text-rich">Dhaka Area / Location</span>
+                    <input
+                      type="text"
+                      value={deliveryArea}
+                      onChange={(event) => setDeliveryArea(event.target.value)}
+                      placeholder="e.g., Dhanmondi, Gulshan, Uttara, Mirpur..."
+                      className="h-10 w-full rounded-[4px] border border-borderLight px-3 text-sm focus:border-brand focus:outline-none"
+                    />
+                  </label>
+                </div>
+
+                <div>
+                  <span className="mb-1.5 block text-xs font-semibold text-rich">Delivery Time Slot</span>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {DELIVERY_OPTIONS.map((option) => {
+                      const checked = deliveryTime === option.id;
+                      return (
+                        <label
+                          key={option.id}
+                          className={`flex cursor-pointer items-center gap-2 rounded-[4px] border px-3 py-2.5 text-xs transition-colors ${checked ? 'border-brand bg-surfaceSoft' : 'border-borderLight bg-white hover:border-brand/50'}`}
+                        >
+                          <input
+                            type="radio"
+                            name="product-delivery-slot"
+                            value={option.id}
+                            checked={checked}
+                            onChange={() => setDeliveryTime(option.id)}
+                            className="h-4 w-4 accent-[#C8102E]"
+                          />
+                          <span className="flex-1 font-medium text-rich">{option.label}</span>
+                          <span className="shrink-0 font-bold text-brand">{formatBDT(option.charge)}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              </fieldset>
+
+              <div className="space-y-1.5 rounded-[4px] bg-surfaceSoft p-3 text-xs">
+                <div className="flex justify-between gap-3 text-rich"><span>Product{qty > 1 ? ` × ${qty}` : ''}</span><span>{isCustomPrice ? 'Contact for price' : formatBDT(productSubtotal)}</span></div>
+                <div className="flex justify-between gap-3 text-rich"><span>Add-ons{selectedAddOns.length && qty > 1 ? ` × ${qty}` : ''}</span><span>{formatBDT(addonsSubtotal)}</span></div>
+                <div className="flex justify-between gap-3 text-rich"><span>Delivery Charge</span><span>{formatBDT(selectedDelivery.charge)}</span></div>
+                <div className="flex justify-between gap-3 border-t border-borderLight pt-2 text-sm font-bold text-brand">
+                  <span>Grand Total</span>
+                  <span aria-live="polite">{isCustomPrice ? `${formatBDT(addonsSubtotal + selectedDelivery.charge)} + product price` : formatBDT(totalPrice)}</span>
+                </div>
+              </div>
+
               <button
                 type="button"
                 onClick={() => {
-                  onAddToCart(product, qty);
+                  onAddToCart(product, qty, selectedAddOns);
                   onClose();
                 }}
                 className="flex h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-brand text-sm font-bold uppercase tracking-wide text-white hover:bg-rich transition-colors"
@@ -128,7 +263,21 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
               </button>
 
               <a
-                href={buildWhatsAppLink(buildProductInquiryMessage(product))}
+                href={buildWhatsAppLink(buildProductInquiryMessage(product, {
+                  addOns: selectedAddOns,
+                  quantity: qty,
+                  totalPrice,
+                  message: cakeCardMessage,
+                  deliveryDate,
+                  deliveryTime: `${selectedDelivery.label} — ${formatBDT(selectedDelivery.charge)}`,
+                  deliveryArea,
+                  deliveryCharge: selectedDelivery.charge,
+                }))}
+                onClick={() => window.fbq?.('track', 'Contact', {
+                  content_name: product.name,
+                  value: totalPrice,
+                  currency: 'BDT',
+                })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-10 w-full items-center justify-center gap-2 rounded-[4px] border border-brand bg-white text-xs font-bold uppercase tracking-wide text-brand hover:bg-brand hover:text-white transition-colors"

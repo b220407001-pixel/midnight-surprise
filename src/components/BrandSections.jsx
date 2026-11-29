@@ -1,9 +1,62 @@
-import { Clock, ShieldCheck, RefreshCw, MapPin, Phone, MessageCircle } from 'lucide-react';
+import { Clock, ShieldCheck, RefreshCw, MapPin, Phone, MessageCircle, Truck, Moon } from 'lucide-react';
 import { FACEBOOK_URL, WHATSAPP_DISPLAY, buildWhatsAppLink } from '../utils/whatsapp';
 
 export default function BrandSections() {
   return (
     <>
+      <section id="delivery-charges" className="border-t border-borderLight bg-white py-12 md:py-16">
+        <div className="mx-auto max-w-container px-4">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand">Across Dhaka</span>
+            <h2 className="mt-1.5 text-2xl font-bold text-[#1e1e1e] md:text-3xl">Delivery Charges &amp; Express Services</h2>
+            <p className="mt-2 text-sm text-muted">Choose a scheduled delivery or message us about an urgent request.</p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <article className="border border-borderLight bg-surfaceSoft p-5 sm:p-6">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-brand text-white"><Moon className="h-5 w-5" /></span>
+                <div>
+                  <h3 className="text-sm font-bold text-rich sm:text-base">Midnight Sharp Delivery</h3>
+                  <p className="text-xs text-muted">12:01 AM scheduled slot</p>
+                </div>
+                <strong className="ml-auto whitespace-nowrap text-lg font-bold text-brand">৳400</strong>
+              </div>
+            </article>
+
+            <article className="border border-borderLight bg-surfaceSoft p-5 sm:p-6">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-brand text-white"><Truck className="h-5 w-5" /></span>
+                <div>
+                  <h3 className="text-sm font-bold text-rich sm:text-base">Day &amp; Evening Delivery</h3>
+                  <p className="text-xs text-muted">2:00 PM – 10:00 PM</p>
+                </div>
+                <strong className="ml-auto whitespace-nowrap text-lg font-bold text-brand">৳250</strong>
+              </div>
+            </article>
+          </div>
+
+          <div className="mt-4 flex flex-col gap-5 border border-brand/20 bg-surfaceSoft p-5 sm:p-6 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-2xl">
+              <h3 className="text-base font-bold text-rich">On-Demand &amp; Emergency Delivery Services</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#333333]">
+                Need something beyond gifts? We can arrange Lunch, Dinner, Emergency Groceries, and Medicine delivery across Dhaka. Message us to discuss availability and timing.
+              </p>
+            </div>
+            <a
+              href={buildWhatsAppLink('Hi Midnight Surprise, I need urgent/custom delivery (Lunch/Dinner/Grocery/Medicine) in Dhaka.')}
+              onClick={() => window.fbq?.('track', 'Contact')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[4px] bg-[#25D366] px-5 py-3 text-center text-xs font-bold uppercase tracking-wide text-white transition-opacity hover:opacity-90 sm:text-sm"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>Order Custom / Urgent Delivery on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Dhaka 12:01 AM Delivery, Return & Refund Policy */}
       <section id="policies" className="border-t border-borderLight bg-surfaceSoft py-12 md:py-16">
         <div className="mx-auto max-w-container px-4">
