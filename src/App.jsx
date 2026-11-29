@@ -291,7 +291,6 @@ export default function App() {
                 className="h-9 border border-borderLight bg-white px-3 text-xs font-semibold text-rich focus:border-brand focus:outline-none"
               >
                 <option value="featured">Sort: Featured</option>
-                <option value="discount">Sort: Best Discounts</option>
                 <option value="price-asc">Price: Low to High</option>
                 <option value="price-desc">Price: High to Low</option>
               </select>

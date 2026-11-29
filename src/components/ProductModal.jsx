@@ -75,11 +75,6 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                 className="h-full w-full object-cover"
               />
             )}
-            {discount && (
-              <span className="absolute left-3 top-3 rounded-[12px] bg-brand px-3 py-1 text-xs font-semibold uppercase text-white">
-                -{discount}% OFF
-              </span>
-            )}
           </div>
 
           {/* Details */}
@@ -96,11 +91,6 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                 <span className="text-lg font-bold text-brand">Contact for price</span>
               ) : (
                 <>
-                  {product.originalPrice && product.originalPrice > product.price && (
-                    <span className="text-sm text-muted line-through">
-                      {formatBDT(product.originalPrice)}
-                    </span>
-                  )}
                   <span className="text-2xl font-bold text-black">
                     {formatBDT(product.price)}
                   </span>

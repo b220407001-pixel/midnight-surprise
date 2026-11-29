@@ -35,11 +35,7 @@ export default function ProductCard({ product, onSelect, onAddToCart }) {
           )}
         </button>
 
-        {discount ? (
-          <span className="absolute left-2.5 top-2.5 rounded-[12px] bg-brand px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white">
-            -{discount}% OFF
-          </span>
-        ) : isCustomPrice ? (
+        {isCustomPrice ? (
           <span className="absolute left-2.5 top-2.5 rounded-[12px] bg-black/80 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white">
             Custom Quote
           </span>
@@ -66,11 +62,6 @@ export default function ProductCard({ product, onSelect, onAddToCart }) {
             <span className="text-sm font-semibold text-brand">Contact for price</span>
           ) : (
             <>
-              {product.originalPrice && product.originalPrice > product.price && (
-                <span className="text-xs text-muted line-through">
-                  {formatBDT(product.originalPrice)}
-                </span>
-              )}
               <span className="text-base font-bold text-black">
                 {formatBDT(product.price)}
               </span>
