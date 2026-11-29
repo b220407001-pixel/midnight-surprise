@@ -10386,5 +10386,174 @@
     "image": "assets/products/khazana-khazana-standard-daala.jpg",
     "source": "cached-catalog",
     "originalPrice": 3500
+  },
+  {
+    "id": "gc-claude-20",
+    "name": "Claude Pro AI Subscription - $20 (1 Month)",
+    "category": "Gift Cards",
+    "price": 3140,
+    "image": "assets/giftcards/gc-claude-20.svg",
+    "description": "1-month Claude Pro ($20) AI subscription gift fulfilled via WhatsApp/Email within 5-15 mins. Non-refundable once activated.",
+    "variations": [
+      "Region: Global (Anthropic)",
+      "Instant Digital Delivery (5-15 mins)",
+      "0 BDT Delivery Fee"
+    ]
+  },
+  {
+    "id": "gc-gemini-20",
+    "name": "Google Gemini AI Pro (2TB) - $20 (1 Month)",
+    "category": "Gift Cards",
+    "price": 3140,
+    "image": "assets/giftcards/gc-gemini-20.svg",
+    "description": "1-month Google Gemini AI Pro + 2TB cloud storage ($20) digital gift fulfilled via WhatsApp/Email. Non-refundable once activated.",
+    "variations": [
+      "Region: Global (Google)",
+      "Instant Digital Delivery (5-15 mins)",
+      "0 BDT Delivery Fee"
+    ]
+  },
+  {
+    "id": "gc-canva-15",
+    "name": "Canva Pro Design Subscription - $15 (1 Month)",
+    "category": "Gift Cards",
+    "price": 2355,
+    "image": "assets/giftcards/gc-canva-15.svg",
+    "description": "1-month Canva Pro ($15) creative subscription gift fulfilled via WhatsApp/Email. Non-refundable once activated.",
+    "variations": [
+      "Region: Global",
+      "Instant Digital Delivery (5-15 mins)",
+      "0 BDT Delivery Fee"
+    ]
+  },
+  {
+    "id": "gc-apple-uk-10",
+    "name": "Apple Gift Card - £10 (UK)",
+    "category": "Gift Cards",
+    "price": 2080,
+    "image": "assets/giftcards/gc-apple-uk-10.svg",
+    "description": "Official UK Apple Gift Card (£10 GBP) for UK App Store, iCloud+ & Apple Music. Instant digital code via WhatsApp/Email. Non-refundable once delivered.",
+    "variations": [
+      "Region: UK Apple ID",
+      "Instant Digital Delivery (5-15 mins)",
+      "0 BDT Delivery Fee"
+    ]
+  },
+  {
+    "id": "gc-psn-uk-20",
+    "name": "PlayStation Store (PSN) Gift Card - £20 (UK)",
+    "category": "Gift Cards",
+    "price": 4160,
+    "image": "assets/giftcards/gc-psn-uk-20.svg",
+    "description": "Redeem £20 on UK PlayStation Store (PS4/PS5) for games & PS Plus. Delivered via WhatsApp/Email in 5-15 mins. Non-refundable once delivered.",
+    "variations": [
+      "Region: UK PSN Account",
+      "Instant Digital Delivery (5-15 mins)",
+      "0 BDT Delivery Fee"
+    ]
+  },
+  {
+    "id": "gc-amazon-uk-25",
+    "name": "Amazon.co.uk Gift Card - £25 (UK)",
+    "category": "Gift Cards",
+    "price": 5200,
+    "image": "assets/giftcards/gc-amazon-uk-25.svg",
+    "description": "Digital Amazon UK Gift Card (£25 GBP) for shopping & Kindle. Delivered via WhatsApp/Email in 5-15 mins. Non-refundable once delivered.",
+    "variations": [
+      "Region: Amazon.co.uk (UK)",
+      "Instant Digital Delivery (5-15 mins)",
+      "0 BDT Delivery Fee"
+    ]
+  },
+  {
+    "id": "gc-steam-uk-10",
+    "name": "Steam Wallet Gift Card - £10 (UK)",
+    "category": "Gift Cards",
+    "price": 2080,
+    "image": "assets/giftcards/gc-steam-uk-10.svg",
+    "description": "Instant digital £10 UK Steam Wallet code delivered via WhatsApp/Email within 5-15 mins. Non-refundable once delivered.",
+    "variations": [
+      "Region: UK Steam Account",
+      "Instant Digital Delivery (5-15 mins)",
+      "0 BDT Delivery Fee"
+    ]
+  },
+  {
+    "id": "gc-gplay-uk-10",
+    "name": "Google Play Gift Card - £10 (UK)",
+    "category": "Gift Cards",
+    "price": 2080,
+    "image": "assets/giftcards/gc-gplay-uk-10.svg",
+    "description": "Official UK Google Play £10 digital code for Android apps, games & subscriptions. Delivered via WhatsApp/Email. Non-refundable once delivered.",
+    "variations": [
+      "Region: UK Google Account",
+      "Instant Digital Delivery (5-15 mins)",
+      "0 BDT Delivery Fee"
+    ]
+  },
+  {
+    "id": "gc-psn-in-1000",
+    "name": "PlayStation Store (PSN) Gift Card - ₹1,000 (India)",
+    "category": "Gift Cards",
+    "price": 1690,
+    "image": "assets/giftcards/gc-psn-in-1000.svg",
+    "description": "Official India PSN ₹1,000 digital wallet code for PS4/PS5 games & PS Plus. Delivered via WhatsApp/Email in 5-15 mins. Non-refundable once delivered.",
+    "variations": [
+      "Region: India PSN Account",
+      "Instant Digital Delivery (5-15 mins)",
+      "0 BDT Delivery Fee"
+    ]
+  },
+  {
+    "id": "gc-steam-in-1000",
+    "name": "Steam Wallet Gift Card - ₹1,000 (India)",
+    "category": "Gift Cards",
+    "price": 1690,
+    "image": "assets/giftcards/gc-steam-in-1000.svg",
+    "description": "Official India Steam Wallet ₹1,000 digital code for PC games at regional pricing. Delivered via WhatsApp/Email. Non-refundable once delivered.",
+    "variations": [
+      "Region: India Steam Account",
+      "Instant Digital Delivery (5-15 mins)",
+      "0 BDT Delivery Fee"
+    ]
+  },
+  {
+    "id": "gc-apple-in-1000",
+    "name": "Apple Gift Card - ₹1,000 (India)",
+    "category": "Gift Cards",
+    "price": 1690,
+    "image": "assets/giftcards/gc-apple-in-1000.svg",
+    "description": "Official India Apple Gift Card (₹1,000 INR) for Indian App Store, iCloud+ & Apple Music. Delivered via WhatsApp/Email. Non-refundable once delivered.",
+    "variations": [
+      "Region: India Apple ID",
+      "Instant Digital Delivery (5-15 mins)",
+      "0 BDT Delivery Fee"
+    ]
+  },
+  {
+    "id": "gc-amazon-in-1000",
+    "name": "Amazon Pay Gift Card - ₹1,000 (India)",
+    "category": "Gift Cards",
+    "price": 1690,
+    "image": "assets/giftcards/gc-amazon-in-1000.svg",
+    "description": "Digital Amazon.in Pay Gift Card (₹1,000 INR) delivered via WhatsApp/Email within 5-15 mins. Non-refundable once delivered.",
+    "variations": [
+      "Region: Amazon.in (India)",
+      "Instant Digital Delivery (5-15 mins)",
+      "0 BDT Delivery Fee"
+    ]
+  },
+  {
+    "id": "gc-gplay-in-500",
+    "name": "Google Play Gift Card - ₹500 (India)",
+    "category": "Gift Cards",
+    "price": 845,
+    "image": "assets/giftcards/gc-gplay-in-500.svg",
+    "description": "Official India Google Play ₹500 digital code for Android apps, games & in-app purchases. Delivered via WhatsApp/Email. Non-refundable once delivered.",
+    "variations": [
+      "Region: India Google Account",
+      "Instant Digital Delivery (5-15 mins)",
+      "0 BDT Delivery Fee"
+    ]
   }
 ]
