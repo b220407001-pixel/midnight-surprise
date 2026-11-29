@@ -36,3 +36,29 @@ main {
 main section.bg-white {
   background-color: transparent !important;
 }
+
+/* Soft boutique palette accents (Velvet Rose + Eucalyptus Sage + Champagne Gold) */
+footer.bg-black {
+  background-color: #231f20 !important;
+}
+
+#abroad-faq {
+  background-color: rgba(237, 244, 240, 0.65) !important;
+}
+
+#abroad-faq .bg-red-50 {
+  background-color: #e4efe9 !important;
+  color: #3f6655 !important;
+}
+
+#policies {
+  background-color: rgba(251, 245, 236, 0.72) !important;
+}
+
+#policies .text-brand {
+  color: #9a7440 !important;
+}
+
+#facebook-updates {
+  background-color: rgba(250, 244, 241, 0.75) !important;
+}
