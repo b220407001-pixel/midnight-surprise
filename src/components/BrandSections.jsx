@@ -4,53 +4,6 @@ import { FACEBOOK_URL, WHATSAPP_DISPLAY, buildWhatsAppLink } from '../utils/what
 export default function BrandSections() {
   return (
     <>
-      {/* About Us Section */}
-      <section id="about" className="border-t border-borderLight bg-white py-12 md:py-16">
-        <div className="mx-auto grid max-w-container grid-cols-1 items-center gap-8 px-4 md:grid-cols-2">
-          <div className="overflow-hidden border border-borderLight bg-surfaceSoft">
-            <img
-              src="assets/brand/about-feature.jpg"
-              alt="Midnight Surprise Team with Premium Balloon Bouquet"
-              loading="lazy"
-              className="h-full max-h-[440px] w-full object-cover"
-            />
-          </div>
-
-          <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-brand">
-              About Midnight Surprise
-            </span>
-            <h2 className="mt-2 text-2xl md:text-3xl font-bold text-[#1e1e1e]">
-              Surprise Gifts Delivered at Midnight
-            </h2>
-            <p className="mt-4 text-sm md:text-base leading-relaxed text-[#333333]">
-              Midnight Surprise offers a unique gift delivery service, sending surprise gifts at{' '}
-              <strong>12:01 AM</strong> on any occasion—from birthdays and anniversaries to
-              apologies. We curate a wide range of packages, including cakes from luxury brands,
-              fresh flower bouquets, chocolate and snack baskets, balloon decorations, perfumes,
-              clothing, groceries, and fruit baskets.
-            </p>
-            <p className="mt-3 text-sm md:text-base leading-relaxed text-[#333333]">
-              Customers can also customize their own gift packages to match their loved one&apos;s
-              preferences and budget.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href={buildWhatsAppLink(
-                  'Hello Midnight Surprise! I would like to build a custom gift package.'
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-2 rounded-[4px] bg-brand px-5 text-xs font-bold uppercase tracking-wide text-white hover:bg-rich transition-colors"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>Customize on WhatsApp</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Dhaka 12:01 AM Delivery, Return & Refund Policy */}
       <section id="policies" className="border-t border-borderLight bg-surfaceSoft py-12 md:py-16">
         <div className="mx-auto max-w-container px-4">

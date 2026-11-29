@@ -1,6 +1,6 @@
 export default function FounderSection() {
   return (
-    <section className="border-b border-borderLight bg-white py-14 md:py-20">
+    <section id="about" className="border-b border-borderLight bg-white py-14 md:py-20">
       <div className="mx-auto max-w-container px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
 
