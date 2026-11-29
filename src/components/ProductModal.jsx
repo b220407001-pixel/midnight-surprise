@@ -209,7 +209,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                     />
                   </label>
                 </div>
-                <p className="text-[11px] leading-relaxed text-muted">Dhaka rates are shown above. For delivery elsewhere in Bangladesh, message us to confirm availability and the location-based charge.</p>
+                <p className="text-[11px] leading-relaxed text-muted">Chattogram & Sylhet same-day: ৳999 · All Bangladesh: 1-3 days (by courier) or same-day via team member round-trip travel cost.</p>
 
                 <div>
                   <span className="mb-1.5 block text-xs font-semibold text-rich">Delivery Time Slot</span>

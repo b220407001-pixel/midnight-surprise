@@ -26,7 +26,7 @@ export default function Hero({ productCount = 0 }) {
               </h1>
 
               <p className="mt-4 max-w-md text-sm leading-relaxed text-muted sm:text-[15px]">
-                Cakes, fresh flowers, thoughtful hampers, and urgent assistance delivered to the people who matter most—via our Dhaka, Chattogram & Sylhet branches and nationwide delivery.
+                Cakes, fresh flowers, thoughtful hampers, and urgent assistance delivered to the people who matter most across Bangladesh.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
