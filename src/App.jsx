@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import productsData from './data/products.json';
 import FoodCartView from './components/FoodCartView';
 import Header from './components/Header';
