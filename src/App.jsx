@@ -11,6 +11,7 @@ import CheckoutModal from './components/CheckoutModal';
 import BrandSections from './components/BrandSections';
 import FounderSection from './components/FounderSection';
 import ErrorBoundary from './components/ErrorBoundary';
+import WelcomePopup from './components/WelcomePopup';
 import { CATEGORIES } from './utils/whatsapp';
 import AbroadFaqSection from './components/AbroadFaqSection';
 
@@ -183,13 +184,14 @@ export default function App() {
         categoryCounts={categoryCounts}
       />
 
+      <WelcomePopup productCount={productsData.length} />
+
       <main className="flex-1">
         <Hero productCount={productsData.length} />
 
         <TrustBar />
 
         <FounderSection productCount={productsData.length} />
-      <AbroadFaqSection />
 
         {/* Shop / Catalog Section */}
         <section id="shop" className="mx-auto max-w-container px-4 py-12 md:py-16">
@@ -312,6 +314,7 @@ export default function App() {
 
         <FacebookFeed />
         <BrandSections />
+        <AbroadFaqSection />
       </main>
 
       <ErrorBoundary onReset={() => setSelectedProduct(null)}>
