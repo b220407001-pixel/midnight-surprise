@@ -140,6 +140,8 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
   // Normalize all cart items defensively — guards against null price,
   // "title" instead of "name", non-numeric qty, etc.
   const items = (rawItems || []).map(normalizeItem).filter((i) => i.name && i.qty > 0);
+
+  // ── ALL hooks must be called before any early return (Rules of Hooks) ──────
   const [form, setForm] = useState({
     name: '',
     phone: '',
@@ -157,6 +159,16 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
   const [orderResult, setOrderResult] = useState(null);
   const fileInputRef = useRef(null);
 
+  // useCallback MUST be here — before the early return — or React throws #310
+  const handleFileChange = useCallback(async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const previewUrl = URL.createObjectURL(file);
+    const { base64, mimeType, name } = await compressImage(file);
+    setScreenshot({ base64, mimeType, name, previewUrl });
+  }, []);
+
+  // ── Early return after ALL hooks — safe per Rules of Hooks ───────────────
   if (!isOpen) return null;
 
   const subtotal = items.reduce((sum, item) => sum + (item.price || 0) * item.qty, 0);
@@ -167,14 +179,6 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
-
-  const handleFileChange = useCallback(async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const previewUrl = URL.createObjectURL(file);
-    const { base64, mimeType, name } = await compressImage(file);
-    setScreenshot({ base64, mimeType, name, previewUrl });
-  }, []);
 
   const validateForm = () => {
     if (!form.name.trim()) return 'Please enter your full name.';
