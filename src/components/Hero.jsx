@@ -17,16 +17,16 @@ export default function Hero({ productCount = 0 }) {
             <div className="order-2 flex flex-col justify-center md:order-1">
               <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
                 <Truck className="h-3.5 w-3.5" />
-                BANGLADESH-WIDE GIFTING · ORDER FROM ABROAD
+                TRUSTED SINCE 2020 · ORDER FROM ABROAD
               </span>
 
               <h1 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-rich sm:text-4xl md:text-[2.5rem]">
-                Celebrate Every Moment—{' '}
-                <span className="text-brand">Even From Miles Away.</span>
+                Send Surprise Gifts{' '}
+                <span className="text-brand">to Bangladesh.</span>
               </h1>
 
               <p className="mt-4 max-w-md text-sm leading-relaxed text-muted sm:text-[15px]">
-                Curated cakes, fresh florals, and custom hampers for birthdays, anniversaries, and everyday milestones. Direct delivery through our Dhaka, Chattogram &amp; Sylhet branches, plus nationwide delivery across Bangladesh via courier or dedicated team members.
+                Cakes, fresh flowers, thoughtful hampers, and urgent assistance delivered to the people who matter most—via our Dhaka, Chattogram & Sylhet branches and nationwide delivery.
               </p>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-[15px]">
                 Dhaka delivery: <strong className="text-rich">2:00 PM – 10:00 PM (৳250)</strong> · Sharp <strong className="text-rich">12:01 AM Midnight Surprise (৳400)</strong>. Nationwide &amp; branch delivery details confirmed on order.

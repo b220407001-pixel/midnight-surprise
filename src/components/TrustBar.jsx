@@ -1,20 +1,52 @@
-const TRUST_ITEMS = [
-  ['Serving Bangladesh Since 2020', 'Dhaka, Chattogram & Sylhet branches'],
-  ['Sharp 12:01 AM Delivery', 'Midnight & daytime surprise slots'],
-  ['Nationwide & Abroad Orders', 'Courier & dedicated team delivery'],
-  ['Photo Before Delivery', 'Quality confirmed on WhatsApp'],
-];
-
 export default function TrustBar() {
+  const items = [
+    {
+      label: 'NATIONWIDE SERVICE',
+      title: 'Serving Bangladesh Since 2020',
+      desc: 'Direct branches in Dhaka, Chattogram & Sylhet plus nationwide delivery.',
+      accent: 'border-t-red-600 bg-white'
+    },
+    {
+      label: 'MIDNIGHT & URGENT',
+      title: 'Sharp 12:01 AM & Same-Day',
+      desc: 'Guaranteed midnight surprises, daily 2 PM – 10 PM slots & urgent assistance.',
+      accent: 'border-t-neutral-900 bg-white'
+    },
+    {
+      label: 'ORDER FROM ABROAD',
+      title: 'USA, UK, Canada & Global',
+      desc: 'Easy bKash, bank & overseas payment options with WhatsApp support.',
+      accent: 'border-t-red-600 bg-white'
+    },
+    {
+      label: '100% PEACE OF MIND',
+      title: 'Photo Before Delivery',
+      desc: 'We share real photos of your gift or delivery on WhatsApp before dispatch.',
+      accent: 'border-t-neutral-900 bg-white'
+    }
+  ];
+
   return (
-    <section className="border-y border-neutral-200 bg-neutral-50/70" aria-label="Why choose Midnight Surprise">
-      <div className="mx-auto grid max-w-container grid-cols-2 gap-y-5 px-4 py-5 md:grid-cols-4 md:gap-y-0">
-        {TRUST_ITEMS.map(([title, description]) => (
-          <div key={title} className="border-l-2 border-red-600 pl-3">
-            <h2 className="text-sm font-bold leading-tight text-rich">{title}</h2>
-            <p className="mt-1 text-xs leading-relaxed text-muted">{description}</p>
-          </div>
-        ))}
+    <section className="border-y border-neutral-100 bg-neutral-50/80 py-6">
+      <div className="mx-auto max-w-7xl px-4">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((item) => (
+            <div
+              key={item.title}
+              className={`rounded-2xl border border-neutral-200/80 border-t-4 ${item.accent} p-4 shadow-sm transition hover:shadow-md`}
+            >
+              <p className="text-[11px] font-bold uppercase tracking-wider text-red-600">
+                {item.label}
+              </p>
+              <h3 className="mt-1 text-sm font-bold text-neutral-900 sm:text-base">
+                {item.title}
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-neutral-600">
+                {item.desc}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
