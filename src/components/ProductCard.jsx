@@ -1,4 +1,4 @@
-import { ShoppingBag, MessageCircle } from 'lucide-react';
+import { ShoppingBag, MessageCircle, Utensils } from 'lucide-react';
 import {
   formatBDT,
   getDiscountPercent,
@@ -20,12 +20,19 @@ export default function ProductCard({ product, onSelect, onAddToCart }) {
           className="block h-full w-full text-left focus:outline-none"
           aria-label={`View ${product.name}`}
         >
-          <img
-            src={product.image}
-            alt={product.name}
-            loading="lazy"
-            className="aspect-square w-full object-cover transition-opacity duration-300 group-hover:opacity-90"
-          />
+          {product.imageUnavailable ? (
+            <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-surfaceSoft text-muted" aria-label="Food photo unavailable">
+              <Utensils className="h-10 w-10" aria-hidden="true" />
+              <span className="text-xs font-semibold uppercase tracking-wide">Photo unavailable</span>
+            </div>
+          ) : (
+            <img
+              src={product.image}
+              alt={product.name}
+              loading="lazy"
+              className="aspect-square w-full object-cover transition-opacity duration-300 group-hover:opacity-90"
+            />
+          )}
         </button>
 
         {discount ? (

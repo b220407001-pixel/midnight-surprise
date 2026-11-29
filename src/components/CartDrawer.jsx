@@ -1,4 +1,4 @@
-import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight } from 'lucide-react';
+import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight, Utensils } from 'lucide-react';
 import { formatBDT } from '../utils/whatsapp';
 
 export default function CartDrawer({
@@ -57,11 +57,17 @@ export default function CartDrawer({
             <ul className="divide-y divide-borderLight">
               {items.map((item) => (
                 <li key={item.id} className="flex gap-3.5 py-4 first:pt-0">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="h-20 w-20 shrink-0 border border-borderLight object-cover"
-                  />
+                  {item.imageUnavailable ? (
+                    <div className="flex h-20 w-20 shrink-0 items-center justify-center border border-borderLight bg-surfaceSoft text-muted" aria-label="Food photo unavailable">
+                      <Utensils className="h-6 w-6" aria-hidden="true" />
+                    </div>
+                  ) : (
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="h-20 w-20 shrink-0 border border-borderLight object-cover"
+                    />
+                  )}
                   <div className="flex flex-1 flex-col">
                     <div className="flex items-start justify-between gap-2">
                       <h3 className="text-sm font-semibold text-[#1e1e1e] line-clamp-2">

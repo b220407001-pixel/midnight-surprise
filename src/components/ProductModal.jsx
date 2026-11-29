@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { X, ShoppingBag, MessageCircle, Plus, Minus } from 'lucide-react';
+import { X, ShoppingBag, MessageCircle, Plus, Minus, Utensils } from 'lucide-react';
 import {
   formatBDT,
   getDiscountPercent,
@@ -63,11 +63,18 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
         <div className="grid grid-cols-1 md:grid-cols-2">
           {/* Square Image */}
           <div className="relative aspect-square bg-surfaceSoft">
-            <img
-              src={product.image}
-              alt={product.name}
-              className="h-full w-full object-cover"
-            />
+            {product.imageUnavailable ? (
+              <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-surfaceSoft text-muted" aria-label="Food photo unavailable">
+                <Utensils className="h-12 w-12" aria-hidden="true" />
+                <span className="text-xs font-semibold uppercase tracking-wide">Photo unavailable</span>
+              </div>
+            ) : (
+              <img
+                src={product.image}
+                alt={product.name}
+                className="h-full w-full object-cover"
+              />
+            )}
             {discount && (
               <span className="absolute left-3 top-3 rounded-[12px] bg-brand px-3 py-1 text-xs font-semibold uppercase text-white">
                 -{discount}% OFF

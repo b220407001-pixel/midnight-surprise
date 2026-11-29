@@ -10,22 +10,44 @@ export default function Header({
   cartCount,
   onOpenCart,
   categoryCounts,
+  activeView = 'catalog',
+  onCatalogSelect,
+  onFoodCartSelect,
 }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerTab, setDrawerTab] = useState('CATEGORIES');
 
   const handleCatClick = (cat) => {
+    onCatalogSelect?.();
     onCategorySelect(cat);
     setDrawerOpen(false);
-    const el = document.getElementById('shop');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    window.setTimeout(() => {
+      document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' });
+    }, 0);
   };
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     setDrawerOpen(false);
-    const el = document.getElementById('shop');
+    const targetId = activeView === 'food-cart' ? 'food-cart' : 'shop';
+    const el = document.getElementById(targetId);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleFoodCartClick = () => {
+    onFoodCartSelect?.();
+    setDrawerOpen(false);
+    window.setTimeout(() => {
+      document.getElementById('food-cart')?.scrollIntoView({ behavior: 'smooth' });
+    }, 0);
+  };
+
+  const handleCatalogClick = () => {
+    onCatalogSelect?.();
+    setDrawerOpen(false);
+    window.setTimeout(() => {
+      document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' });
+    }, 0);
   };
 
   return (
@@ -135,7 +157,7 @@ export default function Header({
         <nav className="hidden md:block bg-brand text-white">
           <div className="mx-auto flex max-w-container items-center justify-between px-4">
             <div className="flex items-center">
-              {CATEGORIES.map((cat) => {
+                {CATEGORIES.map((cat) => {
                 const isActive = activeCategory === cat;
                 return (
                   <button
@@ -155,8 +177,20 @@ export default function Header({
                       </span>
                     )}
                   </button>
-                );
-              })}
+                  );
+                })}
+              <button
+                type="button"
+                onClick={handleFoodCartClick}
+                aria-current={activeView === 'food-cart' ? 'page' : undefined}
+                className={`font-nav px-3.5 py-2.5 text-[13px] font-bold uppercase tracking-wide transition-colors ${
+                  activeView === 'food-cart'
+                    ? 'bg-black text-white'
+                    : 'text-white/90 hover:bg-black/40 hover:text-white'
+                }`}
+              >
+                Food Cart
+              </button>
             </div>
             <div className="flex items-center gap-5 font-nav text-[12px] font-bold uppercase tracking-wider">
               <a href="#about" className="text-white/90 hover:text-white">
@@ -241,11 +275,22 @@ export default function Header({
                   <li>
                     <a
                       href="#shop"
-                      onClick={() => setDrawerOpen(false)}
+                      onClick={handleCatalogClick}
                       className="block py-3 text-rich hover:text-brand"
                     >
                       Shop All Gifts
                     </a>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={handleFoodCartClick}
+                      aria-current={activeView === 'food-cart' ? 'page' : undefined}
+                      className={`flex w-full items-center justify-between py-3 text-left ${activeView === 'food-cart' ? 'text-brand' : 'text-rich hover:text-brand'}`}
+                    >
+                      Food Cart
+                      <ChevronRight className="h-4 w-4 text-muted" />
+                    </button>
                   </li>
                   <li>
                     <a
