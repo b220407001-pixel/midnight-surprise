@@ -46,7 +46,7 @@ export default function BrandSections() {
                 Scheduled Delivery Promise
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#333333]">
-                Deliveries run from 2:00 PM to 12:00 midnight; a 12:01 AM Dhaka slot can also be requested. If a scheduled delivery is missed or delayed beyond 2 hours due to our fault, the delivery charge is waived. Confirm location, time and availability before ordering.
+                Deliveries run from 2:00 PM to 10:00 PM; a 12:01 AM Dhaka slot can also be requested. If a scheduled delivery is missed or delayed beyond 2 hours due to our fault, the delivery charge is waived. Confirm location, time and availability before ordering.
               </p>
             </div>
 

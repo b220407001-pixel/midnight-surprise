@@ -77,7 +77,7 @@ export default function Header({
                     Midnight Surprise
                   </span>
                   <span className="hidden sm:block text-[11px] text-muted">
-                    Bangladesh delivery · 2 PM–12 midnight
+                    Bangladesh delivery · 2 PM–10 PM
                   </span>
                 </div>
               </a>

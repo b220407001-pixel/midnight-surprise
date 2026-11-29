@@ -9,7 +9,7 @@ import {
 } from '../utils/whatsapp';
 
 const DELIVERY_OPTIONS = [
-  { id: 'day-evening', label: 'Day / Evening / Night (2:00 PM – 12:00 midnight)', charge: 250 },
+  { id: 'day-evening', label: 'Day / Evening / Night (2:00 PM – 10:00 PM)', charge: 250 },
   { id: 'midnight', label: 'Scheduled Midnight (12:01 AM, Dhaka)', charge: 400 },
 ];
 

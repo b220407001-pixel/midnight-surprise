@@ -467,7 +467,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
             </div>
 
             <p className="text-xs leading-relaxed text-muted">
-              Dhaka delivery: 2:00 PM–12:00 midnight; 12:01 AM and express slots are subject to confirmation. For delivery elsewhere in Bangladesh, please provide the district and confirm availability and charges with us.
+              Dhaka delivery: 2:00 PM–10:00 PM; 12:01 AM and express slots are subject to confirmation. For delivery elsewhere in Bangladesh, please provide the district and confirm availability and charges with us.
             </p>
 
             {/* ── Payment Method Selector ── */}

@@ -14,7 +14,7 @@ export default function FounderSection({ productCount = 0 }) {
                 loading="lazy"
               />
               <div className="absolute bottom-4 left-4 right-4 rounded-lg bg-brand/90 px-3 py-2 text-center backdrop-blur-sm">
-                <p className="text-xs font-bold uppercase tracking-wider text-white">Delivery · 2:00 PM–12:00 Midnight</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-white">Delivery · 2:00 PM–10:00 PM</p>
               </div>
             </div>
           </div>
@@ -30,7 +30,7 @@ export default function FounderSection({ productCount = 0 }) {
               আপনি কাজের চাপে থাকুন, কিংবা দেশ-বিদেশে—বাংলাদেশে থাকা প্রিয়জনের বিশেষ দিনটি উদযাপনে আমরা পাশে আছি। Birthday, anniversary, sorry বলার মুহূর্ত, Father’s Day, Mother’s Day, congratulations বা corporate event—প্রতিটি উপলক্ষের জন্য আছে গিফট, ফুল, কেক, চকলেট ও কাস্টমাইজড সারপ্রাইজ প্যাকেজ।
             </p>
             <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-muted sm:text-[15px] md:mx-0">
-              প্রতিদিন দুপুর ২টা থেকে রাত ১২টা পর্যন্ত ডেলিভারি করি। ঢাকায় 12:01 AM midnight delivery-ও বুক করা যায়। বাংলাদেশের বিভিন্ন জায়গায় পাঠানোর আগে ঠিকানা, ডেলিভারির সময় ও চার্জ আমাদের সঙ্গে নিশ্চিত করে নিন।
+              প্রতিদিন দুপুর ২টা থেকে রাত ১০টা পর্যন্ত ডেলিভারি করি। ঢাকায় 12:01 AM midnight delivery-ও বুক করা যায়। বাংলাদেশের বিভিন্ন জায়গায় পাঠানোর আগে ঠিকানা, ডেলিভারির সময় ও চার্জ আমাদের সঙ্গে নিশ্চিত করে নিন।
             </p>
 
             <div className="mt-4 rounded-xl border border-neutral-200 bg-white p-4 text-left shadow-sm sm:p-5">
