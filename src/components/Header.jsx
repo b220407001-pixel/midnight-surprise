@@ -14,6 +14,7 @@ export default function Header({
   activeView = 'catalog',
   onCatalogSelect,
   onFoodCartSelect,
+  onGiftCardsSelect,
 }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerTab, setDrawerTab] = useState('CATEGORIES');
@@ -33,6 +34,12 @@ export default function Header({
     const targetId = activeView === 'food-cart' ? 'food-cart' : 'shop';
     const el = document.getElementById(targetId);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleGiftCardsClick = () => {
+    onGiftCardsSelect?.();
+    setDrawerOpen(false);
+    window.setTimeout(() => document.getElementById('gift-cards')?.scrollIntoView({ behavior: 'smooth' }), 0);
   };
 
   const handleFoodCartClick = () => {
@@ -192,6 +199,7 @@ export default function Header({
               >
                 Food Cart
               </button>
+              <button type="button" onClick={handleGiftCardsClick} aria-current={activeView === 'gift-cards' ? 'page' : undefined} className={`font-nav px-3.5 py-2.5 text-[13px] font-bold uppercase tracking-wide transition-colors ${activeView === 'gift-cards' ? 'bg-black text-white' : 'text-white/90 hover:bg-black/40 hover:text-white'}`}>Gift Cards</button>
             </div>
           </div>
         </nav>

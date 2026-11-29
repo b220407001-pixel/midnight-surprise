@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import productsData from './data/products.json';
 import FoodCartView from './components/FoodCartView';
+import GiftCardsView from './components/GiftCardsView';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import TrustBar from './components/TrustBar';
@@ -214,6 +215,7 @@ export default function App() {
         activeView={activeView}
         onCatalogSelect={() => setActiveView('catalog')}
         onFoodCartSelect={() => setActiveView('food-cart')}
+        onGiftCardsSelect={() => setActiveView('gift-cards')}
         cartCount={cartCount}
         onOpenCart={() => setCartOpen(true)}
         categoryCounts={categoryCounts}
@@ -228,6 +230,8 @@ export default function App() {
             onSelectProduct={handleSelectProduct}
             onAddToCart={handleAddToCart}
           />
+        ) : activeView === 'gift-cards' ? (
+          <GiftCardsView searchQuery={searchQuery} onSelectProduct={handleSelectProduct} onAddToCart={handleAddToCart} />
         ) : (
           <>
         <Hero productCount={productsData.length} />
