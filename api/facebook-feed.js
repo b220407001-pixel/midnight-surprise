@@ -65,8 +65,24 @@ export default async function handler(req, res) {
   url.searchParams.set('access_token', token);
 
   try {
-    const response = await fetch(url);
-    const body = await response.json();
+    let response = await fetch(url);
+    let body = await response.json();
+
+    if (!response.ok || body.error) {
+      const acctUrl = new URL(`https://graph.facebook.com/${GRAPH_API_VERSION}/me/accounts`);
+      acctUrl.searchParams.set('fields', 'id,access_token');
+      acctUrl.searchParams.set('access_token', token);
+      const acctRes = await fetch(acctUrl);
+      const acctBody = await acctRes.json();
+      const pageEntry = Array.isArray(acctBody?.data)
+        ? acctBody.data.find((p) => String(p.id) === String(pageId))
+        : null;
+      if (pageEntry?.access_token) {
+        url.searchParams.set('access_token', pageEntry.access_token);
+        response = await fetch(url);
+        body = await response.json();
+      }
+    }
 
     if (!response.ok || body.error) {
       console.error('Meta Graph API error:', body.error?.message || response.status);

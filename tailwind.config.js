@@ -29,7 +29,7 @@ export default {
         nav: ['"Lato"', 'Arial', 'Helvetica', 'sans-serif'],
       },
       maxWidth: {
-        container: '1222px',
+        container: '1400px',
       },
     },
   },
