@@ -1949,5 +1949,18 @@
     "image": "assets/products/sameday-mens-apparel-nivea-grooming-hamper.jpeg",
     "source": "cached-catalog",
     "originalPrice": 20000
+  },
+  {
+    "id": "radian-6-white-roses-and-orchid-gift-bag",
+    "slug": "ms-005-300-red-rose-bouquet",
+    "name": "6 White Roses and Orchid Gift Bag",
+    "price": 1699,
+    "priceText": "৳16,500 (was ৳20,000)",
+    "category": "Flowers",
+    "description": "6 White Roses and Orchid Gift Bag — fresh gift delivered across Bangladesh.",
+    "variations": [],
+    "image": "assets/products/radian-6-white-roses-and-orchid-gift-bag.webp",
+    "source": "cached-catalog",
+    "originalPrice": 20000
   }
 ]
