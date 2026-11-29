@@ -18,3 +18,22 @@ h3,
 h4 {
   font-family: "Cabin", "Hind Siliguri", sans-serif;
 }
+
+/* Relaxing & healing subtle ambient color shapes (Midnight Surprise balance) */
+main {
+  position: relative;
+  background-color: #fffdfb;
+  background-image:
+    radial-gradient(640px 460px at 8% 4%, rgba(252, 224, 210, 0.44), transparent 70%),
+    radial-gradient(580px 420px at 92% 7%, rgba(244, 206, 220, 0.36), transparent 70%),
+    radial-gradient(700px 520px at 8% 24%, rgba(196, 226, 210, 0.42), transparent 72%),
+    radial-gradient(640px 480px at 92% 35%, rgba(224, 218, 244, 0.34), transparent 72%),
+    radial-gradient(720px 540px at 10% 56%, rgba(252, 234, 208, 0.38), transparent 72%),
+    radial-gradient(680px 500px at 90% 72%, rgba(196, 226, 210, 0.40), transparent 72%),
+    radial-gradient(620px 460px at 14% 88%, rgba(244, 212, 222, 0.34), transparent 70%);
+}
+
+main > section.bg-white,
+main > div.bg-white {
+  background-color: rgba(255, 255, 255, 0.52) !important;
+}
