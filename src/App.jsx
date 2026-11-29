@@ -208,34 +208,8 @@ export default function App() {
         <FounderSection productCount={productsData.length} />
 
         {/* Shop / Catalog Section */}
-        <section id="shop" className="mx-auto max-w-container px-4 py-12 md:py-16">
+        <section id="shop" className="mx-auto max-w-container px-4 py-8 md:py-12">
           <div className="mb-5 space-y-4">
-            <label className="block">
-              <span className="sr-only">Search gifts</span>
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search cakes, flowers, birthday gifts..."
-                className="h-12 w-full rounded-[4px] border border-borderLight bg-white px-4 text-sm text-rich placeholder:text-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/10"
-              />
-            </label>
-
-            <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:overflow-visible md:px-0" aria-label="Browse by occasion and gift type">
-              <div className="flex w-max min-w-full flex-nowrap gap-2 pb-1 md:w-full md:flex-wrap">
-                {OCCASION_FILTERS.map((occasion) => (
-                  <button
-                    key={occasion}
-                    type="button"
-                    onClick={() => setActiveOccasion(occasion)}
-                    aria-pressed={activeOccasion === occasion}
-                    className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${activeOccasion === occasion ? 'border-brand bg-brand text-white' : 'border-borderLight bg-white text-rich hover:border-brand hover:text-brand'}`}
-                  >
-                    {occasion}
-                  </button>
-                ))}
-              </div>
-            </div>
 
             <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter by budget">
               <div className="flex w-max min-w-full gap-2 pb-1">
