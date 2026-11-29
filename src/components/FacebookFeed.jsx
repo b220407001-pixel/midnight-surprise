@@ -1,6 +1,4 @@
 const FACEBOOK_PAGE_URL = 'https://www.facebook.com/surprise.midnight';
-const FACEBOOK_PLUGIN_URL =
-  'https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fsurprise.midnight&tabs=timeline&width=500&height=760&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false';
 
 export default function FacebookFeed() {
   return (
@@ -14,29 +12,35 @@ export default function FacebookFeed() {
           </p>
         </div>
 
-        <div className="mx-auto mt-8 flex max-w-[500px] flex-col items-center gap-4">
-          <div className="w-full overflow-hidden rounded-lg border border-borderLight bg-white shadow-sm">
-            <iframe
-              title="Recent posts from the Midnight Surprise Facebook Page"
-              src={FACEBOOK_PLUGIN_URL}
-              width="500"
-              height="760"
-              style={{ border: 'none', overflow: 'hidden', width: '100%', minHeight: '600px' }}
-              scrolling="no"
-              frameBorder="0"
-              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
+        <div className="mx-auto mt-8 max-w-[500px]">
+          <div className="overflow-hidden rounded-2xl border border-borderLight bg-white shadow-sm">
+            <div className="flex items-center gap-3 border-b border-borderLight px-5 py-4">
+              <img
+                src="assets/brand/logo.jpg"
+                alt="Midnight Surprise Facebook Page"
+                className="h-12 w-12 rounded-full border border-borderLight object-cover"
+                loading="lazy"
+              />
+              <div className="min-w-0 text-left">
+                <p className="truncate text-sm font-bold text-rich">Midnight Surprise</p>
+                <p className="text-xs text-muted">Official Facebook Page</p>
+              </div>
+            </div>
+
+            <div className="px-5 py-8 text-center sm:px-10 sm:py-10">
+              <p className="text-sm leading-relaxed text-muted">
+                Browse our latest delivered surprises, reels, customer moments, and seasonal updates directly on Facebook.
+              </p>
+              <a
+                href={FACEBOOK_PAGE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex min-h-11 items-center justify-center rounded-[4px] bg-[#1877F2] px-5 py-3 text-xs font-bold uppercase tracking-wide text-white transition-opacity hover:opacity-90"
+              >
+                Visit our Facebook Page
+              </a>
+            </div>
           </div>
-          <a
-            href={FACEBOOK_PAGE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center rounded-[4px] bg-[#1877F2] px-5 py-3 text-xs font-bold uppercase tracking-wide text-white transition-opacity hover:opacity-90"
-          >
-            Follow us on Facebook
-          </a>
         </div>
       </div>
     </section>
