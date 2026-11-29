@@ -5,12 +5,12 @@ export default function Hero() {
   return (
     <section id="top">
       {/* ── 2-Column Split Hero ───────────────────────────────────────── */}
-      <div className="bg-[#FFF5F6] border-b border-borderLight">
-        <div className="mx-auto max-w-container">
-          <div className="grid grid-cols-1 md:grid-cols-2">
+      <div className="bg-white border-b border-borderLight">
+        <div className="mx-auto max-w-container px-4 py-8 lg:py-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8 lg:gap-12">
 
             {/* LEFT — Text card */}
-            <div className="flex flex-col justify-center px-6 py-10 md:px-10 md:py-14 order-2 md:order-1">
+            <div className="flex flex-col justify-center order-2 md:order-1">
               {/* Badge */}
               <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
                 <Clock className="h-3.5 w-3.5" />
@@ -52,13 +52,12 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* RIGHT — Full cover banner, 100% visible, no overlay */}
-            <div className="relative order-1 md:order-2 overflow-hidden bg-[#1a0a0d]" style={{ minHeight: '340px' }}>
+            {/* RIGHT — Cover banner at natural aspect ratio, no bars, no cropping */}
+            <div className="order-1 md:order-2 rounded-2xl overflow-hidden border border-rose-100 shadow-md">
               <img
                 src="assets/brand/cover-banner.jpg"
                 alt="Midnight Surprise — Bengali flowers and gift delivery banner"
-                className="w-full h-full object-contain object-center md:absolute md:inset-0"
-                style={{ maxHeight: '520px' }}
+                className="w-full h-auto block"
               />
             </div>
 
