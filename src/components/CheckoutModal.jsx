@@ -51,7 +51,23 @@ const PAYMENT_OPTS = [
       { label: 'Account Number', value: '1171440013588', copyable: true },
       { label: 'Bank', value: 'Eastern Bank PLC', copyable: false },
       { label: 'Branch', value: 'Moghbazar Branch', copyable: false },
-      { label: 'Routing Number', value: '095274188', copyable: true },
+            { label: 'Routing Number', value: '095274188', copyable: true },
+    ],
+  },
+  {
+    id: 'Abroad',
+    label: 'Pay from Abroad',
+    emoji: '\uD83C\uDF0D',
+    color: 'bg-[#0F766E]',
+    type: 'TapTap Send / Remitly / Wise',
+    number: '01814790752',
+    holder: 'Mst. Sayda Akter / Salman Saad',
+    fields: [
+      { label: 'Recommended Apps', value: 'TapTap Send, Remitly, Wise, or WorldRemit', copyable: false },
+      { label: 'Send to bKash', value: '01814790752', copyable: true },
+      { label: 'bKash Holder', value: 'Mst. Sayda Akter (Personal)', copyable: false },
+      { label: 'Or Bank (EBL)', value: '1171440013588', copyable: true },
+      { label: 'EBL Details', value: 'Salman Saad \u00B7 Eastern Bank PLC, Moghbazar \u00B7 Routing: 095274188', copyable: false },
     ],
   },
 ];
@@ -477,7 +493,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
             {/* ── Payment Method Selector ── */}
             <div>
               <label className="block text-xs font-bold uppercase text-[#333333] mb-2">Payment Method *</label>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {PAYMENT_OPTS.map((opt) => (
                   <label key={opt.id}
                     className={`flex flex-col items-center justify-center gap-1 cursor-pointer border-2 rounded-lg py-3 px-2 text-center transition-all ${
