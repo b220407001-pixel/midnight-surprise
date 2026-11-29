@@ -82,7 +82,7 @@ export default function CartDrawer({
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
-                    <span className="mt-0.5 text-xs text-muted">{item.category}</span>
+                    <span className="mt-0.5 text-xs text-muted">{item.restaurantLabel || item.category}</span>
 
                     <div className="mt-auto flex items-center justify-between pt-2">
                       <div className="flex items-center border border-borderLight">

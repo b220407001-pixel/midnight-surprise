@@ -2,15 +2,41 @@ import { useMemo, useState } from 'react';
 import foodCourtProducts from '../data/food-court.json';
 import ProductCard from './ProductCard';
 
+const OTHER_RESTAURANT = 'Other / Not specified';
+
 export default function FoodCartView({ searchQuery, onSelectProduct, onAddToCart }) {
   const [sortBy, setSortBy] = useState('featured');
+  const [activeRestaurant, setActiveRestaurant] = useState('all');
+
+  const restaurantOptions = useMemo(() => {
+    const counts = new Map();
+    for (const product of foodCourtProducts) {
+      const restaurants = product.restaurantNames?.length
+        ? product.restaurantNames
+        : [OTHER_RESTAURANT];
+      for (const restaurant of restaurants) {
+        counts.set(restaurant, (counts.get(restaurant) || 0) + 1);
+      }
+    }
+    return [...counts.entries()].sort(([a], [b]) => {
+      if (a === OTHER_RESTAURANT) return 1;
+      if (b === OTHER_RESTAURANT) return -1;
+      return a.localeCompare(b);
+    });
+  }, []);
 
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     let list = foodCourtProducts.filter((product) => (
-      !query ||
-      product.name.toLowerCase().includes(query) ||
-      String(product.description || '').toLowerCase().includes(query)
+      (activeRestaurant === 'all' || (
+        product.restaurantNames?.length
+          ? product.restaurantNames.includes(activeRestaurant)
+          : activeRestaurant === OTHER_RESTAURANT
+      )) && (
+        !query ||
+        product.name.toLowerCase().includes(query) ||
+        String(product.description || '').toLowerCase().includes(query)
+      )
     ));
 
     if (sortBy === 'price-asc') {
@@ -20,7 +46,7 @@ export default function FoodCartView({ searchQuery, onSelectProduct, onAddToCart
     }
 
     return list;
-  }, [searchQuery, sortBy]);
+  }, [activeRestaurant, searchQuery, sortBy]);
 
   return (
     <section id="food-cart" className="mx-auto max-w-container px-4 py-10 md:py-14">
@@ -35,19 +61,37 @@ export default function FoodCartView({ searchQuery, onSelectProduct, onAddToCart
             Showing {filteredProducts.length} of {foodCourtProducts.length} food items
           </p>
         </div>
-        <label className="flex items-center gap-2 text-xs font-semibold text-rich">
-          <span>Sort</span>
-          <select
-            value={sortBy}
-            onChange={(event) => setSortBy(event.target.value)}
-            aria-label="Sort Food Cart items"
-            className="h-10 border border-borderLight bg-white px-3 text-xs font-semibold text-rich focus:border-brand focus:outline-none"
-          >
-            <option value="featured">Featured</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-          </select>
-        </label>
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="flex items-center gap-2 text-xs font-semibold text-rich">
+            <span>Browse by restaurant</span>
+            <select
+              value={activeRestaurant}
+              onChange={(event) => setActiveRestaurant(event.target.value)}
+              aria-label="Browse Food Cart by restaurant"
+              className="h-10 max-w-[210px] border border-borderLight bg-white px-3 text-xs font-semibold text-rich focus:border-brand focus:outline-none"
+            >
+              <option value="all">All restaurants ({foodCourtProducts.length})</option>
+              {restaurantOptions.map(([restaurant, count]) => (
+                <option key={restaurant} value={restaurant}>
+                  {restaurant} ({count})
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex items-center gap-2 text-xs font-semibold text-rich">
+            <span>Sort</span>
+            <select
+              value={sortBy}
+              onChange={(event) => setSortBy(event.target.value)}
+              aria-label="Sort Food Cart items"
+              className="h-10 border border-borderLight bg-white px-3 text-xs font-semibold text-rich focus:border-brand focus:outline-none"
+            >
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </label>
+        </div>
       </div>
 
       {filteredProducts.length === 0 ? (

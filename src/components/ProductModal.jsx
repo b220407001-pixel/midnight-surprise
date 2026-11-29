@@ -85,7 +85,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
           {/* Details */}
           <div className="flex flex-col p-6">
             <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-              {product.category}
+              {product.restaurantLabel || product.category}
             </span>
             <h2 className="mt-1 text-xl font-bold text-[#1e1e1e] leading-snug">
               {product.name}

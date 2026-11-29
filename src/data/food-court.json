@@ -15,7 +15,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/2358",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Domino's Pizza"
+    ],
+    "restaurantLabel": "Domino's Pizza"
   },
   {
     "id": "foodcourt-2357",
@@ -33,7 +37,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/2357",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Domino's Pizza"
+    ],
+    "restaurantLabel": "Domino's Pizza"
   },
   {
     "id": "foodcourt-2356",
@@ -51,7 +59,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/2356",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Domino's Pizza"
+    ],
+    "restaurantLabel": "Domino's Pizza"
   },
   {
     "id": "foodcourt-2355",
@@ -69,7 +81,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/2355",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Domino's Pizza"
+    ],
+    "restaurantLabel": "Domino's Pizza"
   },
   {
     "id": "foodcourt-2354",
@@ -87,7 +103,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/2354",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Domino's Pizza"
+    ],
+    "restaurantLabel": "Domino's Pizza"
   },
   {
     "id": "foodcourt-2094",
@@ -105,7 +125,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/2094",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-2093",
@@ -123,7 +144,12 @@
     "sourceUrl": "https://giftallbd.com/product-details/2093",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Kacchi Bhai",
+      "Cooper's"
+    ],
+    "restaurantLabel": "Kacchi Bhai + Cooper's"
   },
   {
     "id": "foodcourt-2088",
@@ -141,7 +167,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/2088",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Kacchi Bhai"
+    ],
+    "restaurantLabel": "Kacchi Bhai"
   },
   {
     "id": "foodcourt-711",
@@ -159,7 +189,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/711",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "MAMA Haleem"
+    ],
+    "restaurantLabel": "MAMA Haleem"
   },
   {
     "id": "foodcourt-709",
@@ -177,7 +211,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/709",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "MAMA Haleem"
+    ],
+    "restaurantLabel": "MAMA Haleem"
   },
   {
     "id": "foodcourt-710",
@@ -195,7 +233,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/710",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "MAMA Haleem"
+    ],
+    "restaurantLabel": "MAMA Haleem"
   },
   {
     "id": "foodcourt-1689",
@@ -213,7 +255,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1689",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1994",
@@ -231,7 +274,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1994",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1803",
@@ -249,7 +293,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1803",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Chili's"
+    ],
+    "restaurantLabel": "Chili's"
   },
   {
     "id": "foodcourt-1761",
@@ -267,7 +315,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1761",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "ICCB Heritage"
+    ],
+    "restaurantLabel": "ICCB Heritage"
   },
   {
     "id": "foodcourt-1760",
@@ -285,7 +337,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1760",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "ICCB Heritage"
+    ],
+    "restaurantLabel": "ICCB Heritage"
   },
   {
     "id": "foodcourt-1756",
@@ -303,7 +359,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1756",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1755",
@@ -321,7 +378,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1755",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "KFC"
+    ],
+    "restaurantLabel": "KFC"
   },
   {
     "id": "foodcourt-1716",
@@ -339,7 +400,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1716",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1715",
@@ -357,7 +419,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1715",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1714",
@@ -375,7 +438,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1714",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1712",
@@ -393,7 +457,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1712",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1710",
@@ -411,7 +476,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1710",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1557",
@@ -429,7 +495,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1557",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Pizza Hut"
+    ],
+    "restaurantLabel": "Pizza Hut"
   },
   {
     "id": "foodcourt-1292",
@@ -447,7 +517,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1292",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "The Manhattan Fish Market"
+    ],
+    "restaurantLabel": "The Manhattan Fish Market"
   },
   {
     "id": "foodcourt-1291",
@@ -465,7 +539,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1291",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "The Manhattan Fish Market"
+    ],
+    "restaurantLabel": "The Manhattan Fish Market"
   },
   {
     "id": "foodcourt-650",
@@ -483,7 +561,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/650",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-649",
@@ -501,7 +580,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/649",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1111",
@@ -519,7 +599,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1111",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1110",
@@ -537,7 +618,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1110",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1070",
@@ -555,7 +637,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1070",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1069",
@@ -573,7 +656,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1069",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1068",
@@ -591,7 +675,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1068",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1067",
@@ -609,7 +694,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1067",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1066",
@@ -627,7 +713,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1066",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1065",
@@ -645,7 +732,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1065",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1064",
@@ -663,7 +751,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1064",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1063",
@@ -681,7 +770,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1063",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1062",
@@ -699,7 +789,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1062",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1061",
@@ -717,7 +808,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1061",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-486",
@@ -735,7 +827,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/486",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Premium Sweets"
+    ],
+    "restaurantLabel": "Premium Sweets"
   },
   {
     "id": "foodcourt-1060",
@@ -753,7 +849,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1060",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1059",
@@ -771,7 +868,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1059",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1058",
@@ -789,7 +887,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1058",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1057",
@@ -807,7 +906,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1057",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1056",
@@ -825,7 +925,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1056",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1055",
@@ -843,7 +944,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1055",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1054",
@@ -861,7 +963,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1054",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1053",
@@ -879,7 +982,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1053",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1052",
@@ -897,7 +1001,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1052",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-756",
@@ -915,7 +1020,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/756",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Shad Restaurant"
+    ],
+    "restaurantLabel": "Shad Restaurant"
   },
   {
     "id": "foodcourt-1051",
@@ -933,7 +1042,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1051",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-755",
@@ -951,7 +1061,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/755",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Shad Restaurant"
+    ],
+    "restaurantLabel": "Shad Restaurant"
   },
   {
     "id": "foodcourt-1050",
@@ -969,7 +1083,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1050",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-754",
@@ -987,7 +1102,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/754",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1049",
@@ -1005,7 +1121,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1049",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-809",
@@ -1023,7 +1140,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/809",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "KFC"
+    ],
+    "restaurantLabel": "KFC"
   },
   {
     "id": "foodcourt-753",
@@ -1041,7 +1162,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/753",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Shad Restaurant"
+    ],
+    "restaurantLabel": "Shad Restaurant"
   },
   {
     "id": "foodcourt-1048",
@@ -1059,7 +1184,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1048",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-951",
@@ -1077,7 +1203,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/951",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-950",
@@ -1095,7 +1222,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/950",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-948",
@@ -1113,7 +1241,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/948",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-947",
@@ -1131,7 +1260,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/947",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-945",
@@ -1149,7 +1279,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/945",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Herfy"
+    ],
+    "restaurantLabel": "Herfy"
   },
   {
     "id": "foodcourt-944",
@@ -1167,7 +1301,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/944",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Herfy"
+    ],
+    "restaurantLabel": "Herfy"
   },
   {
     "id": "foodcourt-752",
@@ -1185,7 +1323,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/752",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Shad Restaurant"
+    ],
+    "restaurantLabel": "Shad Restaurant"
   },
   {
     "id": "foodcourt-808",
@@ -1203,7 +1345,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/808",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "KFC"
+    ],
+    "restaurantLabel": "KFC"
   },
   {
     "id": "foodcourt-1047",
@@ -1221,7 +1367,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1047",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-839",
@@ -1239,7 +1386,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/839",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "4 Seasons"
+    ],
+    "restaurantLabel": "4 Seasons"
   },
   {
     "id": "foodcourt-751",
@@ -1257,7 +1408,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/751",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Shad Restaurant"
+    ],
+    "restaurantLabel": "Shad Restaurant"
   },
   {
     "id": "foodcourt-807",
@@ -1275,7 +1430,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/807",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "KFC"
+    ],
+    "restaurantLabel": "KFC"
   },
   {
     "id": "foodcourt-1046",
@@ -1293,7 +1452,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1046",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-838",
@@ -1311,7 +1471,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/838",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Xenial"
+    ],
+    "restaurantLabel": "Xenial"
   },
   {
     "id": "foodcourt-750",
@@ -1329,7 +1493,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/750",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-806",
@@ -1347,7 +1512,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/806",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "KFC"
+    ],
+    "restaurantLabel": "KFC"
   },
   {
     "id": "foodcourt-1045",
@@ -1365,7 +1534,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1045",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-837",
@@ -1383,7 +1553,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/837",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Xenial"
+    ],
+    "restaurantLabel": "Xenial"
   },
   {
     "id": "foodcourt-805",
@@ -1401,7 +1575,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/805",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "KFC"
+    ],
+    "restaurantLabel": "KFC"
   },
   {
     "id": "foodcourt-749",
@@ -1419,7 +1597,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/749",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Shad Restaurant"
+    ],
+    "restaurantLabel": "Shad Restaurant"
   },
   {
     "id": "foodcourt-1282",
@@ -1437,7 +1619,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1282",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Kosturi Kitchen"
+    ],
+    "restaurantLabel": "Kosturi Kitchen"
   },
   {
     "id": "foodcourt-1281",
@@ -1455,7 +1641,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1281",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Kosturi Kitchen"
+    ],
+    "restaurantLabel": "Kosturi Kitchen"
   },
   {
     "id": "foodcourt-1264",
@@ -1473,7 +1663,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1264",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Kacchi Bhai"
+    ],
+    "restaurantLabel": "Kacchi Bhai"
   },
   {
     "id": "foodcourt-1263",
@@ -1491,7 +1685,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1263",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Kacchi Bhai"
+    ],
+    "restaurantLabel": "Kacchi Bhai"
   },
   {
     "id": "foodcourt-1044",
@@ -1509,7 +1707,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1044",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-836",
@@ -1527,7 +1726,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/836",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Xenial"
+    ],
+    "restaurantLabel": "Xenial"
   },
   {
     "id": "foodcourt-372",
@@ -1545,7 +1748,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/372",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Basmoti Kacchi"
+    ],
+    "restaurantLabel": "Basmoti Kacchi"
   },
   {
     "id": "foodcourt-371",
@@ -1563,7 +1770,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/371",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Basmoti Kacchi"
+    ],
+    "restaurantLabel": "Basmoti Kacchi"
   },
   {
     "id": "foodcourt-1242",
@@ -1581,7 +1792,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1242",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Burger King"
+    ],
+    "restaurantLabel": "Burger King"
   },
   {
     "id": "foodcourt-1043",
@@ -1599,7 +1814,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1043",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-835",
@@ -1617,7 +1833,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/835",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "4 Seasons"
+    ],
+    "restaurantLabel": "4 Seasons"
   },
   {
     "id": "foodcourt-370",
@@ -1635,7 +1855,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/370",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "KFC"
+    ],
+    "restaurantLabel": "KFC"
   },
   {
     "id": "foodcourt-369",
@@ -1653,7 +1877,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/369",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Nawabi Voj"
+    ],
+    "restaurantLabel": "Nawabi Voj"
   },
   {
     "id": "foodcourt-368",
@@ -1671,7 +1899,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/368",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Nawabi Voj"
+    ],
+    "restaurantLabel": "Nawabi Voj"
   },
   {
     "id": "foodcourt-367",
@@ -1689,7 +1921,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/367",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Nawabi Voj"
+    ],
+    "restaurantLabel": "Nawabi Voj"
   },
   {
     "id": "foodcourt-1241",
@@ -1707,7 +1943,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1241",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Burger King"
+    ],
+    "restaurantLabel": "Burger King"
   },
   {
     "id": "foodcourt-1240",
@@ -1725,7 +1965,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1240",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Burger King"
+    ],
+    "restaurantLabel": "Burger King"
   },
   {
     "id": "foodcourt-1239",
@@ -1743,7 +1987,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1239",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Burger King"
+    ],
+    "restaurantLabel": "Burger King"
   },
   {
     "id": "foodcourt-1238",
@@ -1761,7 +2009,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1238",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Burger King"
+    ],
+    "restaurantLabel": "Burger King"
   },
   {
     "id": "foodcourt-1237",
@@ -1779,7 +2031,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1237",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1236",
@@ -1797,7 +2050,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1236",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1235",
@@ -1815,7 +2069,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1235",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1042",
@@ -1833,7 +2088,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1042",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-834",
@@ -1851,7 +2107,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/834",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "4 Seasons"
+    ],
+    "restaurantLabel": "4 Seasons"
   },
   {
     "id": "foodcourt-1234",
@@ -1869,7 +2129,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1234",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Madchef"
+    ],
+    "restaurantLabel": "Madchef"
   },
   {
     "id": "foodcourt-1233",
@@ -1887,7 +2151,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1233",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1232",
@@ -1905,7 +2170,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1232",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1231",
@@ -1923,7 +2189,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1231",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1230",
@@ -1941,7 +2208,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1230",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Madchef"
+    ],
+    "restaurantLabel": "Madchef"
   },
   {
     "id": "foodcourt-1229",
@@ -1959,7 +2230,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1229",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Madchef"
+    ],
+    "restaurantLabel": "Madchef"
   },
   {
     "id": "foodcourt-1228",
@@ -1977,7 +2252,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1228",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Madchef"
+    ],
+    "restaurantLabel": "Madchef"
   },
   {
     "id": "foodcourt-1041",
@@ -1995,7 +2274,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1041",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-833",
@@ -2013,7 +2293,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/833",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "4 Seasons"
+    ],
+    "restaurantLabel": "4 Seasons"
   },
   {
     "id": "foodcourt-1290",
@@ -2031,7 +2315,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1290",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "The GROVE Bistro"
+    ],
+    "restaurantLabel": "The GROVE Bistro"
   },
   {
     "id": "foodcourt-1293",
@@ -2049,7 +2337,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1293",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1040",
@@ -2067,7 +2356,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1040",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-832",
@@ -2085,7 +2375,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/832",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "4 Seasons"
+    ],
+    "restaurantLabel": "4 Seasons"
   },
   {
     "id": "foodcourt-1289",
@@ -2103,7 +2397,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1289",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "The GROVE Bistro"
+    ],
+    "restaurantLabel": "The GROVE Bistro"
   },
   {
     "id": "foodcourt-362",
@@ -2121,7 +2419,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/362",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Star Kabab"
+    ],
+    "restaurantLabel": "Star Kabab"
   },
   {
     "id": "foodcourt-361",
@@ -2139,7 +2441,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/361",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Star Kabab"
+    ],
+    "restaurantLabel": "Star Kabab"
   },
   {
     "id": "foodcourt-360",
@@ -2157,7 +2463,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/360",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Star Kabab"
+    ],
+    "restaurantLabel": "Star Kabab"
   },
   {
     "id": "foodcourt-351",
@@ -2175,7 +2485,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/351",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1227",
@@ -2193,7 +2504,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1227",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1226",
@@ -2211,7 +2523,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1226",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Takeout"
+    ],
+    "restaurantLabel": "Takeout"
   },
   {
     "id": "foodcourt-993",
@@ -2229,7 +2545,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/993",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Puro"
+    ],
+    "restaurantLabel": "Puro"
   },
   {
     "id": "foodcourt-831",
@@ -2247,7 +2567,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/831",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "4 Seasons"
+    ],
+    "restaurantLabel": "4 Seasons"
   },
   {
     "id": "foodcourt-774",
@@ -2265,7 +2589,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/774",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-359",
@@ -2283,7 +2608,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/359",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Star Kabab"
+    ],
+    "restaurantLabel": "Star Kabab"
   },
   {
     "id": "foodcourt-358",
@@ -2301,7 +2630,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/358",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Star Kabab"
+    ],
+    "restaurantLabel": "Star Kabab"
   },
   {
     "id": "foodcourt-357",
@@ -2319,7 +2652,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/357",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Star Kabab"
+    ],
+    "restaurantLabel": "Star Kabab"
   },
   {
     "id": "foodcourt-355",
@@ -2337,7 +2674,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/355",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Star Kabab"
+    ],
+    "restaurantLabel": "Star Kabab"
   },
   {
     "id": "foodcourt-354",
@@ -2355,7 +2696,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/354",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Star Kabab"
+    ],
+    "restaurantLabel": "Star Kabab"
   },
   {
     "id": "foodcourt-1225",
@@ -2373,7 +2718,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1225",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Takeout"
+    ],
+    "restaurantLabel": "Takeout"
   },
   {
     "id": "foodcourt-1224",
@@ -2391,7 +2740,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1224",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1223",
@@ -2409,7 +2759,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1223",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Takeout"
+    ],
+    "restaurantLabel": "Takeout"
   },
   {
     "id": "foodcourt-992",
@@ -2427,7 +2781,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/992",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Cooper's"
+    ],
+    "restaurantLabel": "Cooper's"
   },
   {
     "id": "foodcourt-931",
@@ -2445,7 +2803,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/931",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-830",
@@ -2463,7 +2822,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/830",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "4 Seasons"
+    ],
+    "restaurantLabel": "4 Seasons"
   },
   {
     "id": "foodcourt-346",
@@ -2481,7 +2844,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/346",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Fakruddin"
+    ],
+    "restaurantLabel": "Fakruddin"
   },
   {
     "id": "foodcourt-344",
@@ -2499,7 +2866,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/344",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Fakruddin"
+    ],
+    "restaurantLabel": "Fakruddin"
   },
   {
     "id": "foodcourt-343",
@@ -2517,7 +2888,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/343",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Fakruddin"
+    ],
+    "restaurantLabel": "Fakruddin"
   },
   {
     "id": "foodcourt-353",
@@ -2535,7 +2910,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/353",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Fakruddin"
+    ],
+    "restaurantLabel": "Fakruddin"
   },
   {
     "id": "foodcourt-352",
@@ -2553,7 +2932,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/352",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-350",
@@ -2571,7 +2951,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/350",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Fakruddin"
+    ],
+    "restaurantLabel": "Fakruddin"
   },
   {
     "id": "foodcourt-1295",
@@ -2589,7 +2973,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1295",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Hazi Biryani"
+    ],
+    "restaurantLabel": "Hazi Biryani"
   },
   {
     "id": "foodcourt-1284",
@@ -2607,7 +2995,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1284",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Kosturi Kitchen"
+    ],
+    "restaurantLabel": "Kosturi Kitchen"
   },
   {
     "id": "foodcourt-1283",
@@ -2625,7 +3017,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1283",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Kosturi Kitchen"
+    ],
+    "restaurantLabel": "Kosturi Kitchen"
   },
   {
     "id": "foodcourt-1253",
@@ -2643,7 +3039,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1253",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Nawabi Voj"
+    ],
+    "restaurantLabel": "Nawabi Voj"
   },
   {
     "id": "foodcourt-1252",
@@ -2661,7 +3061,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1252",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Nawabi Voj"
+    ],
+    "restaurantLabel": "Nawabi Voj"
   },
   {
     "id": "foodcourt-1251",
@@ -2679,7 +3083,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1251",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Nawabi Voj"
+    ],
+    "restaurantLabel": "Nawabi Voj"
   },
   {
     "id": "foodcourt-1222",
@@ -2698,7 +3106,8 @@
     "tags": [
       "Food Court"
     ],
-    "originalPrice": 2455
+    "originalPrice": 2455,
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-840",
@@ -2716,7 +3125,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/840",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Takeout"
+    ],
+    "restaurantLabel": "Takeout"
   },
   {
     "id": "foodcourt-829",
@@ -2734,7 +3147,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/829",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "4 Seasons"
+    ],
+    "restaurantLabel": "4 Seasons"
   },
   {
     "id": "foodcourt-946",
@@ -2752,7 +3169,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/946",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-349",
@@ -2770,7 +3188,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/349",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Fakruddin"
+    ],
+    "restaurantLabel": "Fakruddin"
   },
   {
     "id": "foodcourt-348",
@@ -2788,7 +3210,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/348",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-347",
@@ -2806,7 +3229,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/347",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Fakruddin"
+    ],
+    "restaurantLabel": "Fakruddin"
   },
   {
     "id": "foodcourt-345",
@@ -2824,7 +3251,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/345",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Fakruddin"
+    ],
+    "restaurantLabel": "Fakruddin"
   },
   {
     "id": "foodcourt-342",
@@ -2842,7 +3273,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/342",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-341",
@@ -2860,7 +3292,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/341",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-339",
@@ -2878,7 +3311,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/339",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-300",
@@ -2896,7 +3330,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/300",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1287",
@@ -2914,7 +3349,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1287",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Domino's Pizza"
+    ],
+    "restaurantLabel": "Domino's Pizza"
   },
   {
     "id": "foodcourt-1262",
@@ -2932,7 +3371,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1262",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Kabab Factory"
+    ],
+    "restaurantLabel": "Kabab Factory"
   },
   {
     "id": "foodcourt-1261",
@@ -2950,7 +3393,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1261",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Handi"
+    ],
+    "restaurantLabel": "Handi"
   },
   {
     "id": "foodcourt-1260",
@@ -2968,7 +3415,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1260",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Handi"
+    ],
+    "restaurantLabel": "Handi"
   },
   {
     "id": "foodcourt-1259",
@@ -2986,7 +3437,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1259",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Handi"
+    ],
+    "restaurantLabel": "Handi"
   },
   {
     "id": "foodcourt-1258",
@@ -3004,7 +3459,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1258",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Handi"
+    ],
+    "restaurantLabel": "Handi"
   },
   {
     "id": "foodcourt-1257",
@@ -3022,7 +3481,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1257",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Handi"
+    ],
+    "restaurantLabel": "Handi"
   },
   {
     "id": "foodcourt-1256",
@@ -3040,7 +3503,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1256",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1255",
@@ -3058,7 +3522,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1255",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1254",
@@ -3076,7 +3541,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1254",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1250",
@@ -3094,7 +3560,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1250",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Shad Restaurant"
+    ],
+    "restaurantLabel": "Shad Restaurant"
   },
   {
     "id": "foodcourt-1249",
@@ -3112,7 +3582,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1249",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Shad Restaurant"
+    ],
+    "restaurantLabel": "Shad Restaurant"
   },
   {
     "id": "foodcourt-1248",
@@ -3130,7 +3604,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1248",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Shad Restaurant"
+    ],
+    "restaurantLabel": "Shad Restaurant"
   },
   {
     "id": "foodcourt-952",
@@ -3148,7 +3626,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/952",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "BFC"
+    ],
+    "restaurantLabel": "BFC"
   },
   {
     "id": "foodcourt-941",
@@ -3166,7 +3648,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/941",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Herfy"
+    ],
+    "restaurantLabel": "Herfy"
   },
   {
     "id": "foodcourt-940",
@@ -3184,7 +3670,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/940",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Herfy"
+    ],
+    "restaurantLabel": "Herfy"
   },
   {
     "id": "foodcourt-828",
@@ -3202,7 +3692,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/828",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "4 Seasons"
+    ],
+    "restaurantLabel": "4 Seasons"
   },
   {
     "id": "foodcourt-387",
@@ -3220,7 +3714,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/387",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1246",
@@ -3238,7 +3733,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1246",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Sultan Dine"
+    ],
+    "restaurantLabel": "Sultan Dine"
   },
   {
     "id": "foodcourt-1245",
@@ -3256,7 +3755,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1245",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Sultan Dine"
+    ],
+    "restaurantLabel": "Sultan Dine"
   },
   {
     "id": "foodcourt-366",
@@ -3274,7 +3777,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/366",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Sultan Dine"
+    ],
+    "restaurantLabel": "Sultan Dine"
   },
   {
     "id": "foodcourt-365",
@@ -3292,7 +3799,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/365",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Sultan Dine"
+    ],
+    "restaurantLabel": "Sultan Dine"
   },
   {
     "id": "foodcourt-364",
@@ -3310,7 +3821,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/364",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Sultan Dine"
+    ],
+    "restaurantLabel": "Sultan Dine"
   },
   {
     "id": "foodcourt-363",
@@ -3328,7 +3843,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/363",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Sultan Dine"
+    ],
+    "restaurantLabel": "Sultan Dine"
   },
   {
     "id": "foodcourt-1286",
@@ -3346,7 +3865,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1286",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Domino's Pizza"
+    ],
+    "restaurantLabel": "Domino's Pizza"
   },
   {
     "id": "foodcourt-1280",
@@ -3364,7 +3887,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1280",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1278",
@@ -3382,7 +3906,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1278",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1277",
@@ -3401,7 +3926,8 @@
     "tags": [
       "Food Court"
     ],
-    "originalPrice": 2440
+    "originalPrice": 2440,
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1247",
@@ -3419,7 +3945,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1247",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Sultan Dine"
+    ],
+    "restaurantLabel": "Sultan Dine"
   },
   {
     "id": "foodcourt-942",
@@ -3437,7 +3967,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/942",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-939",
@@ -3455,7 +3986,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/939",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Herfy"
+    ],
+    "restaurantLabel": "Herfy"
   },
   {
     "id": "foodcourt-827",
@@ -3473,7 +4008,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/827",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "4 Seasons"
+    ],
+    "restaurantLabel": "4 Seasons"
   },
   {
     "id": "foodcourt-386",
@@ -3491,7 +4030,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/386",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Star Kabab"
+    ],
+    "restaurantLabel": "Star Kabab"
   },
   {
     "id": "foodcourt-385",
@@ -3509,7 +4052,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/385",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-383",
@@ -3527,7 +4071,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/383",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Shad Restaurant"
+    ],
+    "restaurantLabel": "Shad Restaurant"
   },
   {
     "id": "foodcourt-384",
@@ -3545,7 +4093,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/384",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Shad Restaurant"
+    ],
+    "restaurantLabel": "Shad Restaurant"
   },
   {
     "id": "foodcourt-330",
@@ -3563,7 +4115,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/330",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-329",
@@ -3581,7 +4134,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/329",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-299",
@@ -3599,7 +4153,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/299",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1279",
@@ -3617,7 +4172,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/1279",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-943",
@@ -3635,7 +4191,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/943",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Herfy"
+    ],
+    "restaurantLabel": "Herfy"
   },
   {
     "id": "foodcourt-382",
@@ -3653,7 +4213,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/382",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-381",
@@ -3671,7 +4232,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/381",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-380",
@@ -3689,7 +4251,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/380",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-379",
@@ -3707,7 +4270,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/379",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-326",
@@ -3725,7 +4289,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/326",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-322",
@@ -3743,7 +4308,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/322",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1545",
@@ -3761,7 +4327,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1545",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "KFC"
+    ],
+    "restaurantLabel": "KFC"
   },
   {
     "id": "foodcourt-949",
@@ -3779,7 +4349,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/949",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "BFC"
+    ],
+    "restaurantLabel": "BFC"
   },
   {
     "id": "foodcourt-378",
@@ -3797,7 +4371,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/378",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-377",
@@ -3815,7 +4390,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/377",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-297",
@@ -3833,7 +4409,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/297",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-282",
@@ -3851,7 +4428,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/282",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-1544",
@@ -3869,7 +4447,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/1544",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "KFC"
+    ],
+    "restaurantLabel": "KFC"
   },
   {
     "id": "foodcourt-376",
@@ -3887,7 +4469,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/376",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-9",
@@ -3905,7 +4488,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/9",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-375",
@@ -3923,7 +4507,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/375",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-374",
@@ -3941,7 +4526,8 @@
     "sourceUrl": "https://giftallbd.com/product-details/374",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   },
   {
     "id": "foodcourt-373",
@@ -3959,7 +4545,11 @@
     "sourceUrl": "https://giftallbd.com/product-details/373",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": [
+      "Kings"
+    ],
+    "restaurantLabel": "Kings"
   },
   {
     "id": "foodcourt-2469",
@@ -3977,6 +4567,7 @@
     "sourceUrl": "https://giftallbd.com/product-details/2469",
     "tags": [
       "Food Court"
-    ]
+    ],
+    "restaurantNames": []
   }
 ]

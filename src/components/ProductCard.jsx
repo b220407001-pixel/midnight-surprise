@@ -49,7 +49,7 @@ export default function ProductCard({ product, onSelect, onAddToCart }) {
       {/* Left-Aligned Content */}
       <div className="flex flex-1 flex-col p-3.5">
         <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">
-          {product.category}
+          {product.restaurantLabel || product.category}
         </span>
 
         <button
