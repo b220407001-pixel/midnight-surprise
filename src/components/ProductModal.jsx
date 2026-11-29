@@ -9,8 +9,8 @@ import {
 } from '../utils/whatsapp';
 
 const DELIVERY_OPTIONS = [
-  { id: 'midnight', label: 'Midnight Sharp (12:01 AM)', charge: 400 },
-  { id: 'day-evening', label: 'Day / Evening (2:00 PM – 10:00 PM)', charge: 250 },
+  { id: 'day-evening', label: 'Day / Evening / Night (2:00 PM – 12:00 midnight)', charge: 250 },
+  { id: 'midnight', label: 'Scheduled Midnight (12:01 AM, Dhaka)', charge: 400 },
 ];
 
 function getTodayDate() {
@@ -24,7 +24,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
   const [selectedAddonIds, setSelectedAddonIds] = useState([]);
   const [cakeCardMessage, setCakeCardMessage] = useState('');
   const [deliveryDate, setDeliveryDate] = useState(getTodayDate);
-  const [deliveryTime, setDeliveryTime] = useState('midnight');
+  const [deliveryTime, setDeliveryTime] = useState('day-evening');
   const [deliveryArea, setDeliveryArea] = useState('');
 
   useEffect(() => {
@@ -32,7 +32,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
     setSelectedAddonIds([]);
     setCakeCardMessage('');
     setDeliveryDate(getTodayDate());
-    setDeliveryTime('midnight');
+    setDeliveryTime('day-evening');
     setDeliveryArea('');
   }, [product?.id]);
 
@@ -202,16 +202,17 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                     />
                   </label>
                   <label className="block">
-                    <span className="mb-1 block text-xs font-semibold text-rich">Dhaka Area / Location</span>
+                    <span className="mb-1 block text-xs font-semibold text-rich">Delivery Area / District</span>
                     <input
                       type="text"
                       value={deliveryArea}
                       onChange={(event) => setDeliveryArea(event.target.value)}
-                      placeholder="e.g., Dhanmondi, Gulshan, Uttara, Mirpur..."
+                      placeholder="e.g., Mirpur, Dhaka or your district"
                       className="h-10 w-full rounded-[4px] border border-borderLight px-3 text-sm focus:border-brand focus:outline-none"
                     />
                   </label>
                 </div>
+                <p className="text-[11px] leading-relaxed text-muted">Dhaka rates are shown above. For delivery elsewhere in Bangladesh, message us to confirm availability and the location-based charge.</p>
 
                 <div>
                   <span className="mb-1.5 block text-xs font-semibold text-rich">Delivery Time Slot</span>

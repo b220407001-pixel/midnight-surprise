@@ -1,93 +1,48 @@
-import { useEffect, useState } from 'react';
-import { Clock, MessageCircle, Sparkles, ArrowRight, Moon } from 'lucide-react';
+import { Clock, MessageCircle, Sparkles, ArrowRight, Truck } from 'lucide-react';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 
-function getDhakaCountdown() {
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'Asia/Dhaka',
-    year: 'numeric',
-    month: 'numeric',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: 'numeric',
-    second: 'numeric',
-    hourCycle: 'h23',
-  }).formatToParts(new Date());
-  const local = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
-  const now = Date.UTC(local.year, local.month - 1, local.day, local.hour, local.minute, local.second);
-  const slotDay = local.hour === 0 && local.minute === 0 ? local.day : local.day + 1;
-  const nextMidnightSlot = Date.UTC(local.year, local.month - 1, slotDay, 0, 1, 0);
-  return Math.max(0, Math.floor((nextMidnightSlot - now) / 1000));
-}
-
-function formatCountdown(totalSeconds) {
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  return [hours, minutes, seconds].map((part) => String(part).padStart(2, '0')).join(':');
-}
-
-export default function Hero() {
-  const [countdown, setCountdown] = useState(getDhakaCountdown);
-
-  useEffect(() => {
-    const interval = window.setInterval(() => setCountdown(getDhakaCountdown()), 1000);
-    return () => window.clearInterval(interval);
-  }, []);
-
+export default function Hero({ productCount = 0 }) {
   return (
     <section id="top">
       <div className="border-b border-brand/10 bg-surfaceSoft">
         <div className="mx-auto flex max-w-container flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-2.5 text-center text-xs sm:text-sm">
-          <Moon className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
-          <span className="font-medium text-rich">Tonight&apos;s 12:01 AM Midnight Delivery slot closes in</span>
-          <time className="font-bold tabular-nums tracking-wider text-brand" aria-label={`${formatCountdown(countdown)} remaining`}>
-            {formatCountdown(countdown)}
-          </time>
-          <a href="#shop" className="font-bold text-brand underline-offset-2 hover:underline">Order now!</a>
+          <Clock className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+          <span className="font-bold text-brand">প্রতিদিন দুপুর ২টা থেকে রাত ১২টা পর্যন্ত ডেলিভারি</span>
+          <span className="text-muted">· Dhaka midnight 12:01 AM slot available on request</span>
         </div>
       </div>
-      {/* ── 2-Column Split Hero ───────────────────────────────────────── */}
-      <div className="bg-white border-b border-borderLight">
-        <div className="mx-auto max-w-container px-4 py-8 lg:py-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8 lg:gap-12">
 
-            {/* LEFT — Text card */}
-            <div className="flex flex-col justify-center order-2 md:order-1">
-              {/* Badge */}
+      <div className="border-b border-borderLight bg-white">
+        <div className="mx-auto max-w-container px-4 py-8 lg:py-12">
+          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-12">
+            <div className="order-2 flex flex-col justify-center md:order-1">
               <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
-                <Clock className="h-3.5 w-3.5" />
-                12:01 AM Midnight Delivery • Dhaka
+                <Truck className="h-3.5 w-3.5" />
+                Bangladesh-wide gifting · Order from abroad
               </span>
 
-              {/* Heading */}
-              <h1 className="mt-5 text-3xl sm:text-4xl md:text-[2.5rem] font-bold leading-tight tracking-tight text-rich">
-                Unique Gifts for{' '}
-                <span className="text-brand">Every Occasion</span>
+              <h1 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-rich sm:text-4xl md:text-[2.5rem]">
+                দূরে থেকেও প্রিয়জনের পাশে—{' '}
+                <span className="text-brand">প্রতিটি উপলক্ষে</span>
               </h1>
 
-              {/* Sub-text */}
-              <p className="mt-4 text-sm sm:text-[15px] text-muted leading-relaxed max-w-md">
-                Luxury cakes, fresh flower bouquets, imported chocolates, balloons,
-                and custom surprise hampers delivered at the stroke of midnight across Dhaka.
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-muted sm:text-[15px]">
+                আপনি দেশে বা বিদেশে, ব্যস্ততার মাঝেও প্রিয়জনকে পাঠান ভালোবাসার উপহার। Birthday, anniversary, মান-অভিমান ভাঙানো, বাবা-মা দিবস, congratulations কিংবা corporate event—বাজেট ও পছন্দমতো গিফট প্যাকেজ কাস্টমাইজ করুন।
+              </p>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-[15px]">
+                Delivery every day from <strong className="text-rich">2:00 PM to 12:00 midnight</strong>; scheduled 12:01 AM midnight surprises are also available. দেশজুড়ে ডেলিভারির লোকেশন ও চার্জ অর্ডারের আগে নিশ্চিত করুন।
               </p>
 
-              {/* CTA Buttons */}
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a
-                  href="#shop"
-                  className="inline-flex h-11 items-center gap-2 rounded-[4px] bg-brand px-6 text-sm font-bold uppercase tracking-wide text-white hover:bg-brand-hover transition-colors shadow-sm"
-                >
-                  <span>Shop All 89 Gifts</span>
+                <a href="#shop" className="inline-flex h-11 items-center gap-2 rounded-[4px] bg-brand px-6 text-sm font-bold uppercase tracking-wide text-white shadow-sm transition-colors hover:bg-brand-hover">
+                  <span>Shop All {productCount} Gifts</span>
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
-                  href={buildWhatsAppLink(
-                    'Hello Midnight Surprise! I want to customize a midnight gift package in Dhaka.'
-                  )}
+                  href={buildWhatsAppLink('Hello Midnight Surprise! I would like to order a gift for delivery in Bangladesh. I am messaging from: [country]. Occasion: [occasion].')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 rounded-[4px] border-2 border-rich bg-white px-5 text-sm font-bold uppercase tracking-wide text-rich hover:bg-rich hover:text-white transition-colors"
+                  className="inline-flex h-11 items-center gap-2 rounded-[4px] border-2 border-rich bg-white px-5 text-sm font-bold uppercase tracking-wide text-rich transition-colors hover:bg-rich hover:text-white"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Order via WhatsApp</span>
@@ -95,54 +50,41 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* RIGHT — Cover banner at natural aspect ratio, no bars, no cropping */}
-            <div className="order-1 md:order-2 rounded-2xl overflow-hidden border border-rose-100 shadow-md">
+            <div className="order-1 overflow-hidden rounded-2xl border border-rose-100 shadow-md md:order-2">
               <img
                 src="assets/brand/cover-banner.jpg"
-                alt="Midnight Surprise — Bengali flowers and gift delivery banner"
-                className="w-full h-auto block"
+                alt="Midnight Surprise gift delivery and celebration banner"
+                className="block h-auto w-full"
               />
             </div>
-
           </div>
         </div>
       </div>
 
-      {/* ── 3-Column Trust Strip ─────────────────────────────────────── */}
       <div className="border-b border-borderLight bg-white">
         <div className="mx-auto max-w-container px-4">
-          <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-borderLight">
-
+          <div className="grid grid-cols-1 divide-y divide-borderLight sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             <div className="flex items-center gap-3 px-4 py-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-brand text-white rounded-sm">
-                <Clock className="h-5 w-5" />
-              </div>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-brand text-white"><Clock className="h-5 w-5" /></div>
               <div>
-                <h2 className="text-sm font-bold text-rich">12:01 AM Midnight Slot</h2>
-                <p className="text-xs text-muted">On-time surprise delivery across Dhaka</p>
+                <h2 className="text-sm font-bold text-rich">2:00 PM – 12:00 Midnight</h2>
+                <p className="text-xs text-muted">দুপুর থেকে রাত—সময় বেছে অর্ডার করুন</p>
               </div>
             </div>
-
             <div className="flex items-center gap-3 px-4 py-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-brand text-white rounded-sm">
-                <Sparkles className="h-5 w-5" />
-              </div>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-brand text-white"><Sparkles className="h-5 w-5" /></div>
               <div>
-                <h2 className="text-sm font-bold text-rich">Custom Gift Packages</h2>
-                <p className="text-xs text-muted">Tailored to your budget &amp; occasion</p>
+                <h2 className="text-sm font-bold text-rich">Made for Your Moment</h2>
+                <p className="text-xs text-muted">আপনার বাজেট ও উপলক্ষে কাস্টম প্যাকেজ</p>
               </div>
             </div>
-
             <div className="flex items-center gap-3 px-4 py-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-brand text-white rounded-sm">
-                <MessageCircle className="h-5 w-5" />
-              </div>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-brand text-white"><MessageCircle className="h-5 w-5" /></div>
               <div>
-                <h2 className="text-sm font-bold text-rich">Direct WhatsApp Support</h2>
-                <p className="text-xs text-muted">bKash, Nagad &amp; Cash on Delivery</p>
+                <h2 className="text-sm font-bold text-rich">From Anywhere to Bangladesh</h2>
+                <p className="text-xs text-muted">বিদেশ থেকেও অর্ডার—লোকেশনভেদে ডেলিভারি</p>
               </div>
             </div>
-
           </div>
         </div>
       </div>

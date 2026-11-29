@@ -55,7 +55,7 @@ export default function Header({
                     Midnight Surprise
                   </span>
                   <span className="hidden sm:block text-[11px] text-muted">
-                    12:01 AM Dhaka Delivery
+                    Bangladesh delivery · 2 PM–12 midnight
                   </span>
                 </div>
               </a>
@@ -262,7 +262,7 @@ export default function Header({
                       onClick={() => setDrawerOpen(false)}
                       className="block py-3 text-rich hover:text-brand"
                     >
-                      Midnight Delivery & Return Policy
+                      Delivery, Return & Refund Policy
                     </a>
                   </li>
                   <li>

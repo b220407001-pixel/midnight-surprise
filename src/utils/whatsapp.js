@@ -31,10 +31,11 @@ export const DHAKA_AREAS = [
 ];
 
 export const DELIVERY_SLOTS = [
-  '12:01 AM Midnight Surprise',
-  'Express Same-Day (3–4 Hours, Dhaka)',
   'Afternoon (2:00 PM – 5:00 PM)',
-  'Evening (6:00 PM – 9:00 PM)',
+  'Evening (5:00 PM – 9:00 PM)',
+  'Night (9:00 PM – 12:00 midnight)',
+  '12:01 AM Midnight Surprise (Dhaka, confirm availability)',
+  'Express Same-Day (3–4 Hours, Dhaka; confirm availability)',
 ];
 
 export const PAYMENT_METHODS = [
@@ -74,11 +75,11 @@ export function buildProductInquiryMessage(product, {
     message.trim() ? `• Cake / Card Message: ${message.trim()}` : null,
     deliveryDate ? `• Delivery Date: ${deliveryDate}` : null,
     deliveryTime ? `• Delivery Time Slot: ${deliveryTime}` : null,
-    deliveryArea.trim() ? `• Dhaka Area / Location: ${deliveryArea.trim()}` : null,
+    deliveryArea.trim() ? `• Delivery Area / District: ${deliveryArea.trim()}` : null,
     `• Delivery Charge: ${formatBDT(deliveryCharge)}`,
     `• Grand Total: ${formatBDT(total)} BDT`,
     '',
-    'Please share availability and midnight delivery details in Dhaka.',
+    'Please confirm delivery availability, timing, and charges for this location.',
   ].join('\n');
 }
 
@@ -104,7 +105,7 @@ export function buildOrderWhatsAppMessage({ items, subtotal, hasCustomPriceItems
     '*Customer & Delivery Details:*',
     `• Name: ${form.name}`,
     `• Phone: ${form.phone}`,
-    `• Dhaka Area: ${form.area}`,
+    `• Delivery Area / District: ${form.area}`,
     `• Full Address: ${form.address}`,
     `• Delivery Date: ${form.deliveryDate}`,
     `• Delivery Slot: ${form.deliverySlot}`,

@@ -1,7 +1,6 @@
 import { useState, useRef, useCallback } from 'react';
 import { X, MessageCircle, CheckCircle2, Send, AlertCircle, Copy, Check, Upload } from 'lucide-react';
 import {
-  DHAKA_AREAS,
   DELIVERY_SLOTS,
   formatBDT,
   buildWhatsAppLink,
@@ -145,7 +144,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
   const [form, setForm] = useState({
     name: '',
     phone: '',
-    area: DHAKA_AREAS[0],
+    area: '',
     address: '',
     deliveryDate: getDefaultDate(),
     deliverySlot: DELIVERY_SLOTS[0],
@@ -183,7 +182,8 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
   const validateForm = () => {
     if (!form.name.trim()) return 'Please enter your full name.';
     if (!form.phone.trim()) return 'Please enter your phone / WhatsApp number.';
-    if (!form.address.trim()) return 'Please enter your full Dhaka delivery address.';
+    if (!form.area.trim()) return 'Please enter the delivery area / district.';
+    if (!form.address.trim()) return 'Please enter the full delivery address.';
     if (!form.deliveryDate) return 'Please select a delivery date.';
     if (!screenshot) return 'Please upload a payment screenshot to confirm your order.';
     return '';
@@ -250,7 +250,8 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
     const validationError = (() => {
       if (!form.name.trim()) return 'Please enter your full name.';
       if (!form.phone.trim()) return 'Please enter your phone / WhatsApp number.';
-      if (!form.address.trim()) return 'Please enter your full Dhaka delivery address.';
+      if (!form.area.trim()) return 'Please enter the delivery area / district.';
+      if (!form.address.trim()) return 'Please enter the full delivery address.';
       if (!form.deliveryDate) return 'Please select a delivery date.';
       return '';
     })();
@@ -348,11 +349,10 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
                   className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none" />
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase text-[#333333] mb-1">Dhaka Delivery Area *</label>
-                <select name="area" value={form.area} onChange={handleChange}
-                  className="h-10 w-full border border-borderLight bg-white px-3 text-sm focus:border-brand focus:outline-none">
-                  {DHAKA_AREAS.map((area) => <option key={area} value={area}>{area}</option>)}
-                </select>
+                <label className="block text-xs font-bold uppercase text-[#333333] mb-1">Delivery Area / District *</label>
+                <input type="text" name="area" value={form.area} onChange={handleChange}
+                  placeholder="e.g. Mirpur, Dhaka or your district" required
+                  className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none" />
               </div>
               <div>
                 <label className="block text-xs font-bold uppercase text-[#333333] mb-1">Delivery Date *</label>
@@ -364,7 +364,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
             <div>
               <label className="block text-xs font-bold uppercase text-[#333333] mb-1">Full Delivery Address *</label>
               <textarea name="address" rows={2} value={form.address} onChange={handleChange}
-                placeholder="House #, Road #, Block/Sector, Recipient name & phone if different" required
+                placeholder="House/road/village, district, recipient name & phone if different" required
                 className="w-full border border-borderLight p-3 text-sm focus:border-brand focus:outline-none" />
             </div>
 
@@ -383,6 +383,10 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
                   className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none" />
               </div>
             </div>
+
+            <p className="text-xs leading-relaxed text-muted">
+              Dhaka delivery: 2:00 PM–12:00 midnight; 12:01 AM and express slots are subject to confirmation. For delivery elsewhere in Bangladesh, please provide the district and confirm availability and charges with us.
+            </p>
 
             {/* ── Payment Method Selector ── */}
             <div>

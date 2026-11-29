@@ -171,9 +171,9 @@ export default function App() {
       />
 
       <main className="flex-1">
-        <Hero />
+        <Hero productCount={productsData.length} />
 
-        <FounderSection />
+        <FounderSection productCount={productsData.length} />
 
         {/* Shop / Catalog Section */}
         <section id="shop" className="mx-auto max-w-container px-4 py-12 md:py-16">

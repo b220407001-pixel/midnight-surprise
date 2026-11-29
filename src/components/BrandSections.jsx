@@ -7,9 +7,9 @@ export default function BrandSections() {
       <section id="delivery-charges" className="border-t border-borderLight bg-white py-12 md:py-16">
         <div className="mx-auto max-w-container px-4">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand">Across Dhaka</span>
-            <h2 className="mt-1.5 text-2xl font-bold text-[#1e1e1e] md:text-3xl">Delivery Charges &amp; Express Services</h2>
-            <p className="mt-2 text-sm text-muted">Choose a scheduled delivery or message us about an urgent request.</p>
+            <span className="text-xs font-bold uppercase tracking-widest text-brand">Dhaka &amp; Bangladesh-wide</span>
+            <h2 className="mt-1.5 text-2xl font-bold text-[#1e1e1e] md:text-3xl">Delivery Times, Charges &amp; Express Services</h2>
+            <p className="mt-2 text-sm text-muted">ঢাকায় প্রতিদিন দুপুর ২টা–রাত ১২টা ডেলিভারি। দেশের অন্য জায়গায় পাঠানোর ঠিকানা ও চার্জ অর্ডারের আগে নিশ্চিত করুন।</p>
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -17,8 +17,8 @@ export default function BrandSections() {
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-brand text-white"><Moon className="h-5 w-5" /></span>
                 <div>
-                  <h3 className="text-sm font-bold text-rich sm:text-base">Midnight Sharp Delivery</h3>
-                  <p className="text-xs text-muted">12:01 AM scheduled slot</p>
+                  <h3 className="text-sm font-bold text-rich sm:text-base">12:01 AM Midnight Surprise</h3>
+                  <p className="text-xs text-muted">Dhaka · scheduled slot on request</p>
                 </div>
                 <strong className="ml-auto whitespace-nowrap text-lg font-bold text-brand">৳400</strong>
               </div>
@@ -28,8 +28,8 @@ export default function BrandSections() {
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-brand text-white"><Truck className="h-5 w-5" /></span>
                 <div>
-                  <h3 className="text-sm font-bold text-rich sm:text-base">Day &amp; Evening Delivery</h3>
-                  <p className="text-xs text-muted">2:00 PM – 10:00 PM</p>
+                  <h3 className="text-sm font-bold text-rich sm:text-base">Afternoon, Evening &amp; Night</h3>
+                  <p className="text-xs text-muted">2:00 PM – 12:00 midnight · Dhaka</p>
                 </div>
                 <strong className="ml-auto whitespace-nowrap text-lg font-bold text-brand">৳250</strong>
               </div>
@@ -40,11 +40,11 @@ export default function BrandSections() {
             <div className="max-w-2xl">
               <h3 className="text-base font-bold text-rich">On-Demand &amp; Emergency Delivery Services</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#333333]">
-                Need something beyond gifts? We can arrange Lunch, Dinner, Emergency Groceries, and Medicine delivery across Dhaka. Message us to discuss availability and timing.
+                শুধু উপহার নয়—বাংলাদেশে থাকা প্রিয়জনের জন্য lunch, dinner, বাজার বা grocery এবং জরুরি health-aid essentials পাঠানোর অনুরোধও করতে পারেন। পণ্য, লোকেশন ও সময়ের availability WhatsApp-এ নিশ্চিত করুন।
               </p>
             </div>
             <a
-              href={buildWhatsAppLink('Hi Midnight Surprise, I need urgent/custom delivery (Lunch/Dinner/Grocery/Medicine) in Dhaka.')}
+              href={buildWhatsAppLink('Hi Midnight Surprise, I need a custom/urgent delivery for someone in Bangladesh (Lunch/Dinner/Grocery/Emergency health-aid essentials). Delivery location: [district/area].')}
               onClick={() => window.fbq?.('track', 'Contact')}
               target="_blank"
               rel="noopener noreferrer"
@@ -61,11 +61,11 @@ export default function BrandSections() {
       <section id="policies" className="border-t border-borderLight bg-surfaceSoft py-12 md:py-16">
         <div className="mx-auto max-w-container px-4">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand">
+              <span className="text-xs font-bold uppercase tracking-widest text-brand">
               Customer Promise
             </span>
             <h2 className="mt-1.5 text-2xl md:text-3xl font-bold text-[#1e1e1e]">
-              Dhaka 12:01 AM Delivery &amp; Return Policy
+              Delivery, Return &amp; Refund Policy
             </h2>
           </div>
 
@@ -73,11 +73,10 @@ export default function BrandSections() {
             <div className="border border-borderLight bg-white p-6">
               <Clock className="h-7 w-7 text-brand" />
               <h3 className="mt-3 text-base font-bold text-[#1e1e1e]">
-                12:01 AM Midnight Guarantee
+                Scheduled Delivery Promise
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#333333]">
-                If our scheduled midnight delivery is missed or delayed beyond 2 hours due to our
-                fault, your delivery charge is completely free.
+                Deliveries run from 2:00 PM to 12:00 midnight; a 12:01 AM Dhaka slot can also be requested. If a scheduled delivery is missed or delayed beyond 2 hours due to our fault, the delivery charge is waived. Confirm location, time and availability before ordering.
               </p>
             </div>
 
@@ -118,8 +117,7 @@ export default function BrandSections() {
               Visit or Message Midnight Surprise
             </h2>
             <p className="mt-3 text-sm md:text-base text-[#333333]">
-              Looking for something special or planning a midnight birthday lawn decoration? Reach
-              out directly on WhatsApp or visit our Kataban store.
+              দেশ বা বিদেশ—যেখান থেকেই অর্ডার করুন, বাংলাদেশে থাকা প্রিয়জনের birthday, anniversary বা যেকোনো আয়োজনের উপহার পরিকল্পনায় WhatsApp-এ কথা বলুন। Corporate event এবং custom gifting-এর অর্ডারও নেওয়া হয়।
             </p>
 
             <div className="mt-6 space-y-4 text-sm text-[#333333]">
@@ -183,13 +181,13 @@ export default function BrandSections() {
       <div className="bg-brand py-6 text-white">
         <div className="mx-auto flex max-w-container flex-col sm:flex-row items-center justify-between gap-4 px-4 text-center sm:text-left">
           <div>
-            <p className="text-base font-bold">Need a custom surprise tonight at 12:01 AM?</p>
+            <p className="text-base font-bold">ব্যক্তিগত উপলক্ষ হোক বা corporate event—গিফটিংয়ের দায়িত্ব আমাদের দিন</p>
             <p className="text-xs text-white/80">
-              Tell us your budget &amp; recipient&apos;s favorites—we&apos;ll arrange everything.
+              দুপুর ২টা–রাত ১২টা ডেলিভারি · দেশ-বিদেশ থেকে অর্ডার · পছন্দমতো কাস্টমাইজেশন
             </p>
           </div>
           <a
-            href={buildWhatsAppLink('Hello! I need a 12:01 AM midnight surprise delivery in Dhaka.')}
+            href={buildWhatsAppLink('Hello Midnight Surprise! I would like to discuss a custom gift delivery in Bangladesh. Occasion: [occasion]. Delivery location: [district/area].')}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[4px] bg-white px-5 text-xs font-bold uppercase tracking-wide text-brand hover:bg-rich hover:text-white transition-colors"
@@ -207,10 +205,10 @@ export default function BrandSections() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="rounded-[4px] border border-white/20 p-5 text-center">
               <h3 className="text-sm font-bold uppercase tracking-wider text-white">
-                12:01 AM Dhaka Delivery
+                Delivery, 2 PM–12 Midnight
               </h3>
               <p className="mt-1.5 text-xs text-white/80">
-                Surprise gifts delivered right at midnight or express 3–4 hr same-day.
+                Afternoon to late-night delivery in Dhaka; 12:01 AM slots by request. Nationwide delivery—confirm location and charges.
               </p>
             </div>
             <div className="rounded-[4px] border border-white/20 p-5 text-center">
@@ -218,7 +216,7 @@ export default function BrandSections() {
                 Flexible Payments
               </h3>
               <p className="mt-1.5 text-xs text-white/80">
-                Pay securely via bKash, Nagad, or Cash on Delivery across Dhaka.
+                Order for loved ones in Bangladesh, even from abroad. Ask us about payment and delivery options.
               </p>
             </div>
             <div className="rounded-[4px] border border-white/20 p-5 text-center">
