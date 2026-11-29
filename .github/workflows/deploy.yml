@@ -30,6 +30,7 @@ jobs:
       - name: Build
         env:
           VITE_GOOGLE_SCRIPT_URL: ${{ secrets.VITE_GOOGLE_SCRIPT_URL }}
+          VITE_FACEBOOK_API_URL: ${{ secrets.VITE_FACEBOOK_API_URL }}
         run: npm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
