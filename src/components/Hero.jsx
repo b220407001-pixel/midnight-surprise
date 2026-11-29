@@ -38,7 +38,7 @@ export default function Hero() {
                 href="#shop"
                 className="inline-flex h-11 items-center gap-2 rounded-[4px] bg-brand px-6 text-sm font-bold uppercase tracking-wide text-white hover:bg-brand-hover transition-colors shadow-md"
               >
-                <span>Shop All 55 Gifts</span>
+                <span>Shop All 64 Gifts</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a

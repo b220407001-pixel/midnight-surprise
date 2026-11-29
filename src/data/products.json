@@ -688,5 +688,104 @@
     ],
     "image": "assets/products/custom-budget-birthday-surprise-hamper.webp",
     "source": "facebook-post"
+  },
+  {
+    "id": "ms-056",
+    "name": "Medium Gift Package",
+    "price": 4000,
+    "originalPrice": null,
+    "category": "Combos",
+    "description": "A beautifully curated medium-sized gift package perfect for birthdays and special celebrations. Includes fresh flowers, premium chocolates, and a personalized card — delivered at midnight across Dhaka.",
+    "image": "assets/products/ms-056-gift-box.webp",
+    "badge": null,
+    "inStock": true
+  },
+  {
+    "id": "ms-057",
+    "name": "Gift Package for Medium Budget",
+    "price": 4400,
+    "originalPrice": null,
+    "category": "Combos",
+    "description": "Thoughtfully arranged gift package tailored for a medium budget. Packed with surprises — flowers, sweets, and heartfelt keepsakes — ideal for anniversaries and birthdays.",
+    "image": "assets/products/ms-057-gift-package.webp",
+    "badge": null,
+    "inStock": true
+  },
+  {
+    "id": "ms-058",
+    "name": "Birthday Gift Package",
+    "price": 3800,
+    "originalPrice": null,
+    "category": "Combos",
+    "description": "Complete birthday gift package with fresh flowers, cake, and surprise decorations. Make someone feel truly special with this midnight delivery combo.",
+    "image": "assets/products/ms-058-birthday-gift.webp",
+    "badge": "Popular",
+    "inStock": true
+  },
+  {
+    "id": "ms-059",
+    "name": "Birthday Gift Package (Deluxe)",
+    "price": 3450,
+    "originalPrice": null,
+    "category": "Combos",
+    "description": "Deluxe birthday gift package with customized arrangements and premium wrapping for your loved ones. A perfect surprise for a special day.",
+    "image": "assets/products/ms-059-birthday-deluxe.webp",
+    "badge": null,
+    "inStock": true
+  },
+  {
+    "id": "ms-060",
+    "name": "Simple Birthday Package",
+    "price": 2400,
+    "originalPrice": null,
+    "category": "Gifts",
+    "description": "Simple yet heartfelt birthday package — a sweet midnight surprise without breaking the bank. Includes a small bouquet, chocolates, and a card.",
+    "image": "assets/products/ms-060-simple-birthday.webp",
+    "badge": "Budget Pick",
+    "inStock": true
+  },
+  {
+    "id": "ms-061",
+    "name": "Mixed Birthday Package",
+    "price": 4300,
+    "originalPrice": null,
+    "category": "Combos",
+    "description": "Mixed birthday package featuring a variety of gifts and surprises — balloons, flowers, chocolates, and more — for an unforgettable midnight celebration.",
+    "image": "assets/products/ms-061-mixed-birthday.webp",
+    "badge": null,
+    "inStock": true
+  },
+  {
+    "id": "ms-062",
+    "name": "Fruit Basket",
+    "price": 3799,
+    "originalPrice": null,
+    "category": "Gifts",
+    "description": "Fresh, vibrant, and healthy fruit basket gift arrangement. A thoughtful and unique midnight surprise for health-conscious loved ones.",
+    "image": "assets/products/ms-062-fruit-basket.webp",
+    "badge": "Healthy Gift",
+    "inStock": true
+  },
+  {
+    "id": "ms-063",
+    "name": "Customised Cake for Birthday",
+    "price": 5800,
+    "originalPrice": null,
+    "category": "Cakes",
+    "description": "Fully custom-designed birthday cake tailored to your preferences — your choice of flavour, design, and message. Delivered at midnight for the perfect surprise across Dhaka.",
+    "image": "assets/products/ms-063-birthday-cake.webp",
+    "badge": "Custom Order",
+    "inStock": true
+  },
+  {
+    "id": "ms-064",
+    "name": "Gift Package for Birthday",
+    "price": 3500,
+    "originalPrice": null,
+    "category": "Combos",
+    "description": "Curated birthday gift package delivered at the stroke of midnight across Dhaka. Includes handpicked items to make the birthday feel extra magical.",
+    "image": "assets/products/ms-064-birthday-surprise.webp",
+    "badge": null,
+    "inStock": true
   }
 ]
