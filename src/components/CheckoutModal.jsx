@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback } from 'react';
-import { X, MessageCircle, CheckCircle2, Send, AlertCircle, Copy, Check, Upload } from 'lucide-react';
+import { X, MessageCircle, CheckCircle2, Send, AlertCircle, Copy, Check, Upload, Tag } from 'lucide-react';
 import {
   DELIVERY_SLOTS,
   formatBDT,
@@ -156,6 +156,9 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [orderResult, setOrderResult] = useState(null);
+  const [couponInput, setCouponInput] = useState('');
+  const [appliedCoupon, setAppliedCoupon] = useState('');
+  const [couponFeedback, setCouponFeedback] = useState({ type: '', text: '' });
   const fileInputRef = useRef(null);
 
   // useCallback MUST be here — before the early return — or React throws #310
@@ -172,6 +175,30 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
 
   const subtotal = items.reduce((sum, item) => sum + (item.price || 0) * item.qty, 0);
   const hasCustomPriceItems = items.some((item) => item.price === null || item.price === undefined);
+  const discountAmount = appliedCoupon === 'FIRST20' ? Math.round(subtotal * 0.2) : 0;
+  const payableSubtotal = Math.max(0, subtotal - discountAmount);
+
+  const handleApplyCoupon = () => {
+    const code = couponInput.trim().toUpperCase();
+    if (!code) {
+      setCouponFeedback({ type: 'error', text: 'Please enter a promo code.' });
+      return;
+    }
+    if (code === 'FIRST20') {
+      setAppliedCoupon('FIRST20');
+      setCouponInput('FIRST20');
+      setCouponFeedback({ type: 'success', text: 'FIRST20 applied: Flat 20% off your first order!' });
+    } else {
+      setAppliedCoupon('');
+      setCouponFeedback({ type: 'error', text: 'Invalid promo code. Use FIRST20 for 20% off.' });
+    }
+  };
+
+  const handleRemoveCoupon = () => {
+    setAppliedCoupon('');
+    setCouponInput('');
+    setCouponFeedback({ type: '', text: '' });
+  };
   const selectedOpt = PAYMENT_OPTS.find((p) => p.id === form.paymentMethod) || PAYMENT_OPTS[0];
 
   const handleChange = (e) => {
@@ -258,13 +285,13 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
     if (validationError) { setError(validationError); return; }
     setError('');
     const orderId = `MS-${Date.now().toString().slice(-6)}`;
-    window.open(buildWhatsAppLink(buildOrderWhatsAppMessage({ items, subtotal, hasCustomPriceItems, form, orderId })), '_blank', 'noopener,noreferrer');
+    const orderForm = appliedCoupon ? { ...form, message: [form.message, `Promo: ${appliedCoupon} (-${formatBDT(discountAmount)})`].filter(Boolean).join(' | ') } : form; window.open(buildWhatsAppLink(buildOrderWhatsAppMessage({ items, subtotal: payableSubtotal, hasCustomPriceItems, form: orderForm, orderId })), '_blank', 'noopener,noreferrer');
   };
 
   const handleResetAndClose = () => {
     setOrderResult(null);
     setError('');
-    setScreenshot(null);
+    setScreenshot(null); setCouponInput(''); setAppliedCoupon(''); setCouponFeedback({ type: '', text: '' });
     onClose();
   };
 
@@ -314,7 +341,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
             <div className="border border-borderLight bg-surfaceSoft p-4">
               <div className="flex items-center justify-between text-sm font-bold text-black">
                 <span>Order Summary ({items.reduce((s, i) => s + i.qty, 0)} items)</span>
-                <span>{formatBDT(subtotal)}</span>
+                <span>{formatBDT(payableSubtotal)}</span>
               </div>
               <ul className="mt-2 space-y-1 text-xs text-[#333333]">
                 {items.map((i) => (
@@ -324,6 +351,61 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
                   </li>
                 ))}
               </ul>
+            </div>
+
+            {/* Promo Code */}
+            <div className="rounded-lg border border-dashed border-brand/35 bg-[#FFF9FA] p-3.5">
+              <label className="flex items-center gap-1.5 text-xs font-bold uppercase text-brand mb-2">
+                <Tag className="h-3.5 w-3.5" /> Promo Code (First Order 20% Off)
+              </label>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={couponInput}
+                  onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                  placeholder="Enter FIRST20"
+                  disabled={Boolean(appliedCoupon)}
+                  className="h-9 flex-1 border border-borderLight bg-white px-3 text-sm font-mono uppercase focus:border-brand focus:outline-none disabled:bg-gray-100"
+                />
+                {appliedCoupon ? (
+                  <button
+                    type="button"
+                    onClick={handleRemoveCoupon}
+                    className="h-9 rounded-[4px] border border-brand px-3.5 text-xs font-bold uppercase text-brand hover:bg-brand hover:text-white transition-colors"
+                  >
+                    Remove
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleApplyCoupon}
+                    className="h-9 rounded-[4px] bg-brand px-4 text-xs font-bold uppercase text-white hover:bg-brand-hover transition-colors"
+                  >
+                    Apply
+                  </button>
+                )}
+              </div>
+              {couponFeedback.text && (
+                <p className={`mt-1.5 text-xs font-semibold ${couponFeedback.type === 'success' ? 'text-[#2e7d32]' : 'text-red-600'}`}>
+                  {couponFeedback.text}
+                </p>
+              )}
+              {discountAmount > 0 && (
+                <div className="mt-2.5 space-y-1 border-t border-brand/15 pt-2 text-xs">
+                  <div className="flex justify-between text-muted">
+                    <span>Original Subtotal</span>
+                    <span className="line-through">{formatBDT(subtotal)}</span>
+                  </div>
+                  <div className="flex justify-between font-semibold text-[#2e7d32]">
+                    <span>Discount ({appliedCoupon} - 20%)</span>
+                    <span>-{formatBDT(discountAmount)}</span>
+                  </div>
+                  <div className="flex justify-between text-sm font-bold text-rich">
+                    <span>Payable Total</span>
+                    <span>{formatBDT(payableSubtotal)}</span>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Error */}
