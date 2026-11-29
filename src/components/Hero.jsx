@@ -7,7 +7,7 @@ export default function Hero({ productCount = 0 }) {
       <div className="border-b border-brand/10 bg-surfaceSoft">
         <div className="mx-auto flex max-w-container flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-2.5 text-center text-xs sm:text-sm">
           <Clock className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
-          <span className="font-bold text-brand">Daily delivery: 2:00 PM – 10:00 PM (৳250) · Sharp 12:01 AM Midnight Surprise (৳400).</span>
+          <span className="font-bold text-brand">Daily delivery: 2:00 PM – 10:00 PM (৳250) · Surprise delivery at the stroke of the midnight hour (৳400).</span>
         </div>
       </div>
 

@@ -8,7 +8,7 @@ export default function TrustBar() {
     },
     {
       label: 'MIDNIGHT & URGENT',
-      title: 'Sharp 12:01 AM & Same-Day',
+      title: 'Midnight Hour & Same-Day',
       desc: 'Guaranteed midnight surprises, daily 2 PM – 10 PM slots & urgent assistance.',
       accent: 'border-t-neutral-900 bg-white'
     },

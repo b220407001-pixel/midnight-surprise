@@ -80,7 +80,7 @@ export default function WelcomePopup({ productCount = 0 }) {
             Flat 20% OFF Your First Order
           </h2>
           <p className="mt-1.5 text-xs leading-relaxed text-muted">
-            Use the code below at checkout. Daily Dhaka delivery 2 PM-10 PM &amp; sharp 12:01 AM midnight slots.
+            Use the code below at checkout. Daily Dhaka delivery 2 PM-10 PM &amp; surprises at the stroke of the midnight hour.
           </p>
 
           <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border-2 border-dashed border-brand/40 bg-white px-4 py-3">

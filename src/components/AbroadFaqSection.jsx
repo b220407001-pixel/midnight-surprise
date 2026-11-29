@@ -11,7 +11,7 @@ const FAQS = [
   },
   {
     "q": "How do 12:01 AM midnight and daily delivery slots work?",
-    "a": "In Dhaka, daily delivery runs from 2:00 PM to 10:00 PM (BDT 250) and sharp 12:01 AM midnight surprise delivery is BDT 400. Delivery timings and charges for Chattogram, Sylhet, and nationwide locations are confirmed on WhatsApp when placing your order."
+    "a": "In Dhaka, daily delivery runs from 2:00 PM to 10:00 PM (BDT 250) and at the stroke of the midnight hour midnight surprise delivery is BDT 400. Delivery timings and charges for Chattogram, Sylhet, and nationwide locations are confirmed on WhatsApp when placing your order."
   },
   {
     "q": "How can I pay when ordering from abroad?",
