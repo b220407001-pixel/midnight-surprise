@@ -8,6 +8,7 @@ import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
 import BrandSections from './components/BrandSections';
 import FounderSection from './components/FounderSection';
+import ErrorBoundary from './components/ErrorBoundary';
 import { CATEGORIES } from './utils/whatsapp';
 
 export default function App() {
@@ -190,11 +191,13 @@ export default function App() {
         <BrandSections />
       </main>
 
-      <ProductModal
-        product={selectedProduct}
-        onClose={() => setSelectedProduct(null)}
-        onAddToCart={handleAddToCart}
-      />
+      <ErrorBoundary onReset={() => setSelectedProduct(null)}>
+        <ProductModal
+          product={selectedProduct}
+          onClose={() => setSelectedProduct(null)}
+          onAddToCart={handleAddToCart}
+        />
+      </ErrorBoundary>
 
       <CartDrawer
         isOpen={cartOpen}
@@ -205,12 +208,14 @@ export default function App() {
         onCheckout={handleOpenCheckout}
       />
 
-      <CheckoutModal
-        isOpen={checkoutOpen}
-        onClose={() => setCheckoutOpen(false)}
-        items={cart}
-        onOrderComplete={handleOrderComplete}
-      />
+      <ErrorBoundary onReset={() => { setCheckoutOpen(false); }}>
+        <CheckoutModal
+          isOpen={checkoutOpen}
+          onClose={() => setCheckoutOpen(false)}
+          items={cart}
+          onOrderComplete={handleOrderComplete}
+        />
+      </ErrorBoundary>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback } from 'react';
-import { X, MessageCircle, CheckCircle2, Send, AlertCircle, Copy, Check, Upload, Image as ImageIcon } from 'lucide-react';
+import { X, MessageCircle, CheckCircle2, Send, AlertCircle, Copy, Check, Upload } from 'lucide-react';
 import {
   DHAKA_AREAS,
   DELIVERY_SLOTS,
@@ -56,6 +56,17 @@ const PAYMENT_OPTS = [
     ],
   },
 ];
+
+// Normalize a cart item so name/price/qty are always safe regardless of
+// whether the product JSON used "title" vs "name" (old AI agents used "title").
+function normalizeItem(item) {
+  return {
+    ...item,
+    name: item.name || item.title || 'Unknown Product',
+    price: (item.price === null || item.price === undefined) ? null : Number(item.price),
+    qty: Number(item.qty) || 1,
+  };
+}
 
 function getDefaultDate() {
   const d = new Date();
@@ -125,7 +136,10 @@ function PaymentDetails({ opt }) {
   );
 }
 
-export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete }) {
+export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrderComplete }) {
+  // Normalize all cart items defensively — guards against null price,
+  // "title" instead of "name", non-numeric qty, etc.
+  const items = (rawItems || []).map(normalizeItem).filter((i) => i.name && i.qty > 0);
   const [form, setForm] = useState({
     name: '',
     phone: '',
