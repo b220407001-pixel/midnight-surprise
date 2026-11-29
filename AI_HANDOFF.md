@@ -22,7 +22,7 @@ This document gives any AI coding agent (Manus, Grok, Claude, ChatGPT, Cursor, A
 
 | File | Purpose |
 |---|---|
-| `src/data/products.json` | Master product catalog (currently 55 real products). |
+| `src/data/products.json` | Master product catalog (currently 94 real products). |
 | `public/assets/products/` | Local compressed `.webp` product images. |
 | `public/assets/brand/` | Brand logo, cover banner (`cover-banner.jpg`), founder photo (`founder-delivery.webp`). |
 | `src/components/Header.jsx` | Top bar, search, category navigation, and cart badge. |

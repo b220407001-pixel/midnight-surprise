@@ -1130,5 +1130,70 @@
     "image": "assets/products/ms-089-25-pcs-red-rose-bouquet.webp",
     "source": "gifttreebd-flowers",
     "originalPrice": null
+  },
+  {
+    "id": "ms-090",
+    "slug": "ms-090-cake-with-red-white-roses-and-balloon-set",
+    "name": "Cake with Red & White Roses and Balloon Set",
+    "price": 7446,
+    "priceText": "৳7,446",
+    "category": "Combos",
+    "description": "Fresh cake paired with arranged red and white roses and matching red and white balloons. A classic celebratory gift for birthdays, anniversaries, engagements, and heartfelt surprises.",
+    "variations": [],
+    "image": "assets/products/ms-090-cake-red-white-roses-balloon-set.webp",
+    "source": "gifttreebd-birthday",
+    "originalPrice": null
+  },
+  {
+    "id": "ms-091",
+    "slug": "ms-091-grand-teddy-rose-cake-balloon-luxury-gift-set",
+    "name": "Grand Teddy, Rose, Cake & Balloon Luxury Gift Set",
+    "price": 19000,
+    "priceText": "৳19,000 (was ৳24,000)",
+    "category": "Combos",
+    "description": "A 4.5 ft soft teddy bear paired with a circular bouquet of 200 fresh roses, a festive balloon bouquet, and a 1 kg celebration cake—an impressive gift for birthdays, anniversaries, proposals, and special milestones.",
+    "variations": [],
+    "image": "assets/products/ms-091-grand-teddy-200-roses-cake-balloons.webp",
+    "source": "gifttreebd-birthday",
+    "originalPrice": 24000
+  },
+  {
+    "id": "ms-092",
+    "slug": "ms-092-dry-fruits-gift-box-with-roses-and-balloon",
+    "name": "Dry Fruits Gift Box with Roses & Balloon",
+    "price": 9500,
+    "priceText": "৳9,500 (was ৳11,000)",
+    "category": "Combos",
+    "description": "A premium dry-fruits gift box with fresh yellow roses and an elegant balloon bouquet. A thoughtful choice for birthdays, anniversaries, get-well wishes, thank-yous, and family surprises.",
+    "variations": [],
+    "image": "assets/products/ms-092-dry-fruits-roses-balloon-box.webp",
+    "source": "gifttreebd-birthday",
+    "originalPrice": 11000
+  },
+  {
+    "id": "ms-093",
+    "slug": "ms-093-premium-cake-with-balloon-box",
+    "name": "Premium Cake with Balloon Box – Luxury Lighted Birthday Surprise in Dhaka",
+    "price": 5000,
+    "priceText": "৳5,000 (was ৳5,500)",
+    "category": "Combos",
+    "description": "A fresh 1 kg birthday cake presented in a clear balloon box topped with a decorative balloon, with warm LED lighting for a striking birthday surprise and celebration.",
+    "variations": [],
+    "image": "assets/products/ms-093-premium-cake-lighted-balloon-box.webp",
+    "source": "gifttreebd-birthday",
+    "originalPrice": 5500
+  },
+  {
+    "id": "ms-094",
+    "slug": "ms-094-romantic-birthday-surprise-30-red-roses-cake-heart-balloons",
+    "name": "Romantic Birthday Surprise Gift – 30 Red Roses, Designer Cake & Heart Balloons",
+    "price": 6800,
+    "priceText": "৳6,800 (was ৳10,125)",
+    "category": "Combos",
+    "description": "Thirty natural red roses with baby’s breath, a 1 kg designer cake in a lighted clear acrylic box, and three red heart balloons. Made for romantic birthdays, milestones, and heartfelt celebrations.",
+    "variations": [],
+    "image": "assets/products/ms-094-romantic-30-red-roses-cake-heart-balloons.webp",
+    "source": "gifttreebd-birthday",
+    "originalPrice": 10125
   }
 ]
