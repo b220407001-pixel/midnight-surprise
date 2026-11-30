@@ -164,7 +164,18 @@ export default function BrandSections() {
             <span>Proudly operated by students of Jagannath University</span>
           </div>
         </div>
-      </footer>
+            <div className="mt-4 pt-4 border-t border-white/10 text-center">
+        <a
+          href="https://g.page/r/CQhbo92B1CizEAI/review"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-[#D81B4A] px-4 py-1.5 text-xs font-semibold text-white transition-colors"
+        >
+          <span className="text-amber-400">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span>Review us on Google</span>
+        </a>
+      </div>
+    </footer>
 
       <FloatingSupportWidget />
     </>

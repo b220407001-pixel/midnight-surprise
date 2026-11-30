@@ -360,7 +360,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-neutral-600 hover:text-[#D81B4A] transition-colors"
                 >
-                  <span className="text-amber-500">★★★★★</span>
+                  <span className="text-amber-500">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
                   <span className="underline underline-offset-4">Review us on Google</span>
                 </a>
               </div>
