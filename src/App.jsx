@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import MidnightGeoSection from './components/MidnightGeoSection';
 import MidnightExtras from './components/MidnightExtras';
 import MidnightDynamics from './components/MidnightDynamics';
 import FestivePopper from './components/FestivePopper';
@@ -335,6 +336,7 @@ export default function App() {
         <BrandSections />
           </>
         )}
+        <MidnightGeoSection />
       </main>
 
       <ErrorBoundary onReset={() => setSelectedProduct(null)}>

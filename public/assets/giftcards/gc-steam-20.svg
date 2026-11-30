@@ -38,22 +38,31 @@
       <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1E141B" flood-opacity="0.16"/>
     </filter>
     <clipPath id="cc"><rect x="78" y="192" width="644" height="404" rx="28"/></clipPath>
+  
+    <filter id="brushedMetal" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.85" numOctaves="3" seed="7" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+      <feComponentTransfer in="gray" result="grain">
+        <feFuncA type="linear" slope="0.11"/>
+      </feComponentTransfer>
+      <feBlend mode="overlay" in="SourceGraphic" in2="grain"/>
+    </filter>
+    <radialGradient id="softbox" cx="28%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.14"/>
+    </radialGradient>
   </defs>
 
   <rect width="800" height="800" fill="url(#stage)"/>
-  <circle cx="590" cy="210" r="190" fill="#66C0F4" opacity="0.14"/>
-  <circle cx="210" cy="600" r="170" fill="#F472B6" opacity="0.10"/>
   <ellipse cx="406" cy="662" rx="285" ry="22" fill="#1A1016" opacity="0.13"/>
 
   <g transform="rotate(-3.5 400 395)" filter="url(#drop3d)">
     <rect x="78" y="201" width="644" height="404" rx="28" fill="#334E68"/>
     <g clip-path="url(#cc)">
       <rect x="78" y="192" width="644" height="404" rx="28" fill="url(#cardBg)"/>
-      <rect x="78" y="192" width="644" height="404" rx="28" fill="url(#prism)"/>
-      <circle cx="620" cy="240" r="240" fill="#66C0F4" opacity="0.18"/>
-      <circle cx="180" cy="570" r="200" fill="#F472B6" opacity="0.12"/>
-      <polygon points="140,192 310,192 160,596 40,596" fill="url(#streak)"/>
-      <polygon points="430,192 520,192 370,596 290,596" fill="url(#streak)" opacity="0.65"/>
+      <rect x="78" y="192" width="644" height="404" rx="28" fill="url(#prism)" opacity="0.55"/>
+      <rect x="78" y="192" width="644" height="404" rx="28" fill="url(#softbox)" filter="url(#brushedMetal)"/>
 
       <g transform="translate(132, 244) scale(3.25)"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z" fill="#FFFFFF"/></g>
 
@@ -71,8 +80,6 @@
       <text x="672" y="546" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#A3B8CC">INSTANT DIGITAL CODE</text>
     </g>
 
-    <rect x="79" y="193" width="642" height="402" rx="27" fill="none" stroke="url(#rim)" stroke-width="2.5"/>
-    <path d="M686 200 L691 214 L705 219 L691 224 L686 238 L681 224 L667 219 L681 214 Z" fill="#FFFFFF" opacity="0.92"/>
-    <path d="M116 548 L119 556 L127 559 L119 562 L116 570 L113 562 L105 559 L113 556 Z" fill="#FDE68A" opacity="0.85"/>
+    <rect x="79" y="193" width="642" height="402" rx="27" fill="none" stroke="url(#rim)" stroke-width="1.4" opacity="0.65"/>
   </g>
 </svg>
