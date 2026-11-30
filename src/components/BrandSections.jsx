@@ -149,6 +149,48 @@ export default function BrandSections() {
       </section>
 
       {/* Black Footer (matching giftrosesbd.com structure) */}
+            <section className="max-w-5xl mx-auto px-4 py-10">
+        <div className="rounded-2xl bg-white p-6 md:p-8 shadow-sm border border-[#F5DCE3]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#D81B4A] mb-1">Dhaka &amp; Bangladesh Buyer&apos;s Guide</p>
+          <h2 className="text-xl md:text-2xl font-bold text-neutral-900 mb-2">Birthday Gift &amp; Midnight Delivery Price Guide (BD)</h2>
+          <p className="text-sm text-neutral-600 mb-5">
+            Transparent pricing for birthday gifts in Bangladesh with daily Dhaka delivery (&#2547;250), 12:00 AM midnight surprise delivery in Dhaka (&#2547;400), same-day delivery in Chattogram &amp; Sylhet (&#2547;999), and easy overseas payment via TapTap Send, Remitly, or Wise.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm border-collapse">
+              <thead>
+                <tr className="border-b border-neutral-200 text-xs uppercase tracking-wider text-neutral-500">
+                  <th className="py-2.5 pr-4">Gift Category</th>
+                  <th className="py-2.5 pr-4">Price Range (BDT)</th>
+                  <th className="py-2.5">Delivery Availability</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-neutral-100 text-neutral-700">
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-neutral-900">Fresh Flower Bouquets</td>
+                  <td className="py-3 pr-4">&#2547;1,200 &ndash; &#2547;8,500+</td>
+                  <td className="py-3">Dhaka Daily &amp; 12 AM Midnight</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-neutral-900">Customized Birthday Cakes</td>
+                  <td className="py-3 pr-4">&#2547;1,500 &ndash; &#2547;6,500+</td>
+                  <td className="py-3">Same-Day &amp; 12 AM Midnight (Dhaka)</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-neutral-900">Chocolate &amp; Surprise Hampers</td>
+                  <td className="py-3 pr-4">&#2547;2,000 &ndash; &#2547;12,000+</td>
+                  <td className="py-3">Dhaka, Chattogram, Sylhet &amp; All BD</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-neutral-900">Instant Digital Gift Cards</td>
+                  <td className="py-3 pr-4">&#2547;1,570 &ndash; &#2547;10,990</td>
+                  <td className="py-3">Instant Digital Delivery (&#2547;0 Fee)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
       <footer className="bg-black text-white py-6">
         <div className="mx-auto max-w-container px-4">
           {/* Quick Links */}
