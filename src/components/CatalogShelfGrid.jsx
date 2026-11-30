@@ -32,7 +32,7 @@ export default function CatalogShelfGrid({
   if (isCategoricalHome) {
     const shelfCats = categories.filter((c) => c !== 'All');
     return (
-      <div className="mt-3 space-y-5">
+      <div className="mt-2 space-y-3">
         {shelfCats.map((cat) => {
           const catItems = products.filter((p) => p.category === cat);
           if (catItems.length === 0) return null;
@@ -41,8 +41,8 @@ export default function CatalogShelfGrid({
           const remaining = catItems.length - visibleItems.length;
 
           return (
-            <div key={cat} className="space-y-4">
-              <div className="flex items-center justify-between border-b border-borderLight pb-2.5">
+            <div key={cat} className="space-y-2.5">
+              <div className="flex items-center justify-between border-b border-borderLight pb-1.5">
                 <div className="flex items-baseline gap-2">
                   <h3 className="text-lg font-bold text-rich sm:text-xl">{cat}</h3>
                   <span className="text-xs font-semibold text-muted">({catItems.length})</span>
@@ -99,7 +99,7 @@ export default function CatalogShelfGrid({
   const remaining = products.length - visibleItems.length;
 
   return (
-    <div className="mt-3">
+    <div className="mt-2">
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {visibleItems.map((product) => (
           <ProductCard
