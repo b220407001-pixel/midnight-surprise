@@ -6,6 +6,7 @@ import FestivePopper from './components/FestivePopper';
 import productsData from './data/products.json';
 import FoodCartView from './components/FoodCartView';
 import GiftCardsView from './components/GiftCardsView';
+import BooksView from './components/BooksView';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import TrustBar from './components/TrustBar';
@@ -83,7 +84,7 @@ export default function App() {
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     let list = productsData.filter((p) => {
-      const matchCat = activeCategory === 'All' || p.category === activeCategory;
+      const matchCat = activeCategory === 'All' ? p.category !== 'Books' : p.category === activeCategory;
       const matchQuery =
         !q ||
         String(p.name || '').toLowerCase().includes(q) ||
@@ -220,7 +221,7 @@ export default function App() {
         activeCategory={activeCategory}
         onCategorySelect={setActiveCategory}
         activeView={activeView}
-        onCatalogSelect={() => setActiveView('catalog')}
+        onCatalogSelect={() => { setActiveView('catalog'); if (activeCategory === 'Books') setActiveCategory('All'); }}
         onFoodCartSelect={() => setActiveView('food-cart')}
         onGiftCardsSelect={() => setActiveView('gift-cards')}
         cartCount={cartCount}
@@ -239,6 +240,14 @@ export default function App() {
           />
         ) : activeView === 'gift-cards' ? (
           <GiftCardsView searchQuery={searchQuery} onSelectProduct={handleSelectProduct} onAddToCart={handleAddToCart} />
+        ) : activeCategory === 'Books' ? (
+          <BooksView
+            products={productsData.filter((p) => p.category === 'Books')}
+            searchQuery={searchQuery}
+            onSelectProduct={handleSelectProduct}
+            onAddToCart={handleAddToCart}
+            onBackToCatalog={() => setActiveCategory('All')}
+          />
         ) : (
           <>
         <Hero productCount={productsData.length} />
@@ -275,7 +284,7 @@ export default function App() {
                 {activeCategory === 'All' ? 'All Gift Collections' : activeCategory}
               </h2>
               <p className="text-xs text-muted mt-0.5">
-                Showing {filteredProducts.length} of {productsData.length} gifts
+                Showing {filteredProducts.length} of {productsData.filter((p) => p.category !== 'Books').length} gifts
               </p>
             </div>
 
@@ -327,7 +336,7 @@ export default function App() {
               </button>
             </div>
           ) : (
-            <CatalogShelfGrid products={filteredProducts} categories={CATEGORIES} activeCategory={activeCategory} searchQuery={searchQuery} activeBudget={activeBudget} onCategorySelect={setActiveCategory} onSelectProduct={handleSelectProduct} onAddToCart={handleAddToCart} />
+            <CatalogShelfGrid products={filteredProducts} categories={CATEGORIES.filter((c) => c !== 'Books')} activeCategory={activeCategory} searchQuery={searchQuery} activeBudget={activeBudget} onCategorySelect={setActiveCategory} onSelectProduct={handleSelectProduct} onAddToCart={handleAddToCart} />
           )}
         </section>
 
