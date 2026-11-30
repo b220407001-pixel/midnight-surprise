@@ -1,20 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
   <defs>
-    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity="0.16"/>
+    <radialGradient id="studio" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFECE9"/>
+    </radialGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F2F6"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0%" y1="0%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.03"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#1A1517" flood-opacity="0.24"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1A1517" flood-opacity="0.12"/>
     </filter>
-  <linearGradient id="ap" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF3B30"/><stop offset="35%" stop-color="#FF9500"/><stop offset="65%" stop-color="#34C759"/><stop offset="100%" stop-color="#007AFF"/></linearGradient>
+    <clipPath id="cc"><rect x="76" y="190" width="648" height="408" rx="28"/></clipPath>
   </defs>
-  <rect width="800" height="800" fill="#FAF6F8"/>
-  <g filter="url(#sh)">
-    <rect x="75" y="185" width="650" height="430" rx="32" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
-    
-    <circle cx="575" cy="395" r="95" fill="url(#ap)" opacity="0.9"/>
-    <circle cx="620" cy="365" r="34" fill="#FFFFFF"/>
-    <ellipse cx="585" cy="278" rx="14" ry="26" transform="rotate(28 585 278)" fill="#34C759"/>
-    <text x="125" y="255" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="1.2" fill="#6E6E73">US APPLE ID</text>
-    <text x="125" y="345" font-family="Arial,sans-serif" font-size="38" font-weight="800" fill="#1D1D1F">Apple Gift Card</text>
-    <text x="125" y="455" font-family="Arial,sans-serif" font-size="82" font-weight="900" fill="#1D1D1F">$10</text>
-    <text x="125" y="565" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#6E6E73">Instant Digital Code · Midnight Surprise</text>
+
+  <rect width="800" height="800" fill="url(#studio)"/>
+  <ellipse cx="400" cy="645" rx="275" ry="22" fill="#000000" opacity="0.08"/>
+
+  <g filter="url(#drop)">
+    <g clip-path="url(#cc)">
+      <rect x="76" y="190" width="648" height="408" rx="28" fill="url(#cardBg)"/>
+      <circle cx="640" cy="230" r="220" fill="#FFFFFF" opacity="0.08"/>
+      <polygon points="76,190 480,190 260,598 76,598" fill="url(#gloss)"/>
+      <g transform="translate(128, 250) scale(3.5)"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" fill="#1D1D1F"/></g>
+      <text x="676" y="295" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="64" font-weight="800" letter-spacing="-1.5" fill="#1D1D1F">$10</text>
+      <text x="676" y="330" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#6E6E73">GIFT CARD</text>
+      <text x="128" y="478" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="28" font-weight="700" fill="#1D1D1F">Apple</text>
+      <line x1="128" y1="510" x2="676" y2="510" stroke="rgba(0,0,0,0.09)" stroke-width="1"/>
+      <text x="128" y="550" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="1.8" fill="#6E6E73">US APPLE ID</text>
+      <text x="676" y="550" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="0.6" fill="#6E6E73">INSTANT DIGITAL CODE</text>
+    </g>
+    <rect x="77" y="191" width="646" height="406" rx="27" fill="none" stroke="rgba(0,0,0,0.09)" stroke-width="1.5"/>
   </g>
 </svg>

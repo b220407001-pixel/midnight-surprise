@@ -1,20 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
   <defs>
-    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity="0.16"/>
+    <radialGradient id="studio" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFECE9"/>
+    </radialGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16202D"/>
+      <stop offset="100%" stop-color="#0E141B"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0%" y1="0%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="60%" stop-color="#66C0F4" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#1A1517" flood-opacity="0.24"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1A1517" flood-opacity="0.12"/>
     </filter>
-  <linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#171A21"/><stop offset="100%" stop-color="#1B2838"/></linearGradient>
+    <clipPath id="cc"><rect x="76" y="190" width="648" height="408" rx="28"/></clipPath>
   </defs>
-  <rect width="800" height="800" fill="#FAF6F8"/>
-  <g filter="url(#sh)">
-    <rect x="75" y="185" width="650" height="430" rx="32" fill="url(#st)"/>
-    <circle cx="590" cy="365" r="88" fill="#66C0F4" fill-opacity="0.14" stroke="#66C0F4" stroke-width="6"/>
-    <circle cx="615" cy="340" r="24" fill="none" stroke="#66C0F4" stroke-width="8"/>
-    <circle cx="555" cy="395" r="18" fill="none" stroke="#66C0F4" stroke-width="7"/>
-    <line x1="570" y1="382" x2="598" y2="356" stroke="#66C0F4" stroke-width="10" stroke-linecap="round"/>
-    <text x="125" y="255" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="1.2" fill="#D4D4D8">US / GLOBAL</text>
-    <text x="125" y="345" font-family="Arial,sans-serif" font-size="38" font-weight="800" fill="#FFFFFF">STEAM</text>
-    <text x="125" y="455" font-family="Arial,sans-serif" font-size="82" font-weight="900" fill="#66C0F4">$10</text>
-    <text x="125" y="565" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#D4D4D8">Instant Digital Code · Midnight Surprise</text>
+
+  <rect width="800" height="800" fill="url(#studio)"/>
+  <ellipse cx="400" cy="645" rx="275" ry="22" fill="#000000" opacity="0.08"/>
+
+  <g filter="url(#drop)">
+    <g clip-path="url(#cc)">
+      <rect x="76" y="190" width="648" height="408" rx="28" fill="url(#cardBg)"/>
+      <circle cx="640" cy="230" r="220" fill="#66C0F4" opacity="0.12"/>
+      <polygon points="76,190 480,190 260,598 76,598" fill="url(#gloss)"/>
+      <g transform="translate(128, 250) scale(3.5)"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z" fill="#FFFFFF"/></g>
+      <text x="676" y="295" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="64" font-weight="800" letter-spacing="-1.5" fill="#66C0F4">$10</text>
+      <text x="676" y="330" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#94A3B8">GIFT CARD</text>
+      <text x="128" y="478" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">Steam Wallet</text>
+      <line x1="128" y1="510" x2="676" y2="510" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+      <text x="128" y="550" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="1.8" fill="#94A3B8">US / GLOBAL</text>
+      <text x="676" y="550" text-anchor="end" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="0.6" fill="#94A3B8">INSTANT DIGITAL CODE</text>
+    </g>
+    <rect x="77" y="191" width="646" height="406" rx="27" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
   </g>
 </svg>
