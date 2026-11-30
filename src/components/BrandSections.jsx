@@ -187,7 +187,12 @@ export default function BrandSections() {
                   <td className="py-3">Instant Digital Delivery (&#2547;0 Fee)</td>
                 </tr>
               </tbody>
-            </table>
+                      </table>
+          </div>
+          <div className="mt-5 pt-4 border-t border-neutral-100 flex flex-wrap gap-2 text-xs font-semibold">
+            <a href="/birthday-gifts-dhaka/" className="px-3 py-1.5 rounded-full bg-[#FDF2F5] text-[#D81B4A] hover:bg-[#D81B4A] hover:text-white transition-colors">Birthday Gifts in Dhaka</a>
+            <a href="/midnight-delivery-dhaka/" className="px-3 py-1.5 rounded-full bg-[#FDF2F5] text-[#D81B4A] hover:bg-[#D81B4A] hover:text-white transition-colors">12 AM Midnight Delivery</a>
+            <a href="/send-gifts-from-abroad/" className="px-3 py-1.5 rounded-full bg-[#FDF2F5] text-[#D81B4A] hover:bg-[#D81B4A] hover:text-white transition-colors">Send Gifts from Abroad</a>
           </div>
         </div>
       </section>
