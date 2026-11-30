@@ -125,6 +125,13 @@ export default function App() {
 
   const handleAddToCart = (product, qty = 1, selectedAddOns = []) => {
     const addonPrice = selectedAddOns.reduce((sum, addon) => sum + (Number(addon.price) || 0), 0);
+    window.fbq?.('track', 'AddToCart', {
+      content_ids: [String(product.id)],
+      content_name: product.name || product.title || '',
+      content_type: 'product',
+      value: ((Number(product.price) || 0) + addonPrice) * qty,
+      currency: 'BDT',
+    });
     const cartItemId = selectedAddOns.length
       ? `${product.id}::${selectedAddOns.map((addon) => addon.id).sort().join('-')}`
       : product.id;
@@ -162,7 +169,9 @@ export default function App() {
 
   const handleSelectProduct = (product) => {
     window.fbq?.('track', 'ViewContent', {
-      content_name: product.name,
+      content_ids: [String(product.id)],
+      content_name: product.name || product.title || '',
+      content_type: 'product',
       value: Number(product.price) || 0,
       currency: 'BDT',
     });
@@ -170,13 +179,33 @@ export default function App() {
   };
 
   const handleOpenCheckout = () => {
+    const contentIds = [...new Set(cart.map((item) => String(item.id).split('::')[0]))];
     const value = cart.reduce((sum, item) => sum + (Number(item.price) || 0) * item.qty, 0);
-    window.fbq?.('track', 'InitiateCheckout', { value, currency: 'BDT' });
+    const numItems = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+    window.fbq?.('track', 'InitiateCheckout', {
+      content_ids: contentIds,
+      content_type: 'product',
+      value,
+      currency: 'BDT',
+      num_items: numItems,
+    });
     setCartOpen(false);
     setCheckoutOpen(true);
   };
 
   const handleOrderComplete = () => {
+    if (cart.length > 0) {
+      const contentIds = [...new Set(cart.map((item) => String(item.id).split('::')[0]))];
+      const value = cart.reduce((sum, item) => sum + (Number(item.price) || 0) * (item.qty || 1), 0);
+      const numItems = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+      window.fbq?.('track', 'Purchase', {
+        content_ids: contentIds,
+        content_type: 'product',
+        value,
+        currency: 'BDT',
+        num_items: numItems,
+      });
+    }
     setCart([]);
   };
 
@@ -186,7 +215,16 @@ export default function App() {
       const id = new URLSearchParams(window.location.search).get('product');
       if (!id) return;
       const found = productsData.find((p) => String(p.id) === String(id));
-      if (found) setSelectedProduct(found);
+      if (found) {
+        window.fbq?.('track', 'ViewContent', {
+          content_ids: [String(found.id)],
+          content_name: found.name || found.title || '',
+          content_type: 'product',
+          value: Number(found.price) || 0,
+          currency: 'BDT',
+        });
+        setSelectedProduct(found);
+      }
     } catch {}
   }, []);
 
