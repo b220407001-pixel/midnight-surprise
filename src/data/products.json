@@ -10366,7 +10366,7 @@
     "name": "Steam Wallet Gift Card - £10 (UK)",
     "category": "Men",
     "price": 2080,
-    "image": "assets/giftcards/gc-steam-uk-10.svg",
+    "image": "assets/gift-cards/steam-wallet-gift-card-10-uk.webp",
     "description": "Instant digital £10 UK Steam Wallet code delivered via WhatsApp/Email within 5-15 mins. Non-refundable once delivered.",
     "variations": [
       "Region: UK Steam Account",
@@ -10379,7 +10379,7 @@
     "name": "PlayStation Store (PSN) Gift Card - ₹1,000 (India)",
     "category": "Men",
     "price": 1690,
-    "image": "assets/giftcards/gc-psn-in-1000.svg",
+    "image": "assets/gift-cards/playstation-store-psn-gift-card-1-000-india.webp",
     "description": "Official India PSN ₹1,000 digital wallet code for PS4/PS5 games & PS Plus. Delivered via WhatsApp/Email in 5-15 mins. Non-refundable once delivered.",
     "variations": [
       "Region: India PSN Account",
@@ -10392,7 +10392,7 @@
     "name": "Steam Wallet Gift Card - ₹1,000 (India)",
     "category": "Men",
     "price": 1690,
-    "image": "assets/giftcards/gc-steam-in-1000.svg",
+    "image": "assets/gift-cards/steam-wallet-gift-card-1-000-india.jpg",
     "description": "Official India Steam Wallet ₹1,000 digital code for PC games at regional pricing. Delivered via WhatsApp/Email. Non-refundable once delivered.",
     "variations": [
       "Region: India Steam Account",
@@ -10769,7 +10769,7 @@
     "name": "Steam Wallet Gift Card - $10 (US/Global)",
     "category": "Gift Cards",
     "price": 1570,
-    "image": "assets/giftcards/gc-steam-10.svg?v=5",
+    "image": "assets/gift-cards/steam-wallet-gift-card-10-us-global.webp",
     "description": "Instant digital Steam Wallet code ($10 USD) via WhatsApp/Email in 5-15 mins. Non-refundable once delivered.",
     "variations": [
       "Region: US / Global",
@@ -10782,7 +10782,7 @@
     "name": "Apple Gift Card - $10 (US)",
     "category": "Gift Cards",
     "price": 1570,
-    "image": "assets/giftcards/gc-apple-10.svg?v=5",
+    "image": "assets/gift-cards/apple-gift-card-10-us.jpg",
     "description": "Official US Apple Gift Card ($10) for App Store, iCloud+ & Apple Music. Delivered via WhatsApp/Email. Non-refundable once delivered.",
     "variations": [
       "Region: US Apple ID",
@@ -10795,7 +10795,7 @@
     "name": "PlayStation Store (PSN) Gift Card - $20 (US)",
     "category": "Gift Cards",
     "price": 3140,
-    "image": "assets/giftcards/gc-psn-20.svg?v=5",
+    "image": "assets/gift-cards/playstation-store-psn-gift-card-20-us.webp",
     "description": "Redeem $20 on US PlayStation Store (PS4/PS5) for games & PS Plus. Delivered via WhatsApp/Email. Non-refundable once delivered.",
     "variations": [
       "Region: US PSN",
@@ -10808,7 +10808,7 @@
     "name": "Amazon Gift Card - $25 (US)",
     "category": "Gift Cards",
     "price": 3925,
-    "image": "assets/giftcards/gc-amazon-25.svg?v=5",
+    "image": "assets/gift-cards/amazon-gift-card-25-us.jpg",
     "description": "Digital Amazon.com US Gift Card ($25) for shopping & Kindle. Delivered via WhatsApp/Email. Non-refundable once delivered.",
     "variations": [
       "Region: Amazon.com (US)",
@@ -10821,7 +10821,7 @@
     "name": "GTA VI & AAA Game Digital Gift Voucher - $70",
     "category": "Gift Cards",
     "price": 10990,
-    "image": "assets/giftcards/gc-gta-70.png",
+    "image": "assets/gift-cards/gta-vi-aaa-game-digital-gift-voucher-70.jpg",
     "description": "Digital $70 store credit voucher (PlayStation, Xbox, or Steam) for GTA VI & AAA games. Delivered via WhatsApp/Email. Non-refundable once delivered.",
     "variations": [
       "Region: PS5 / Xbox / PC",
@@ -10834,7 +10834,7 @@
     "name": "Steam Wallet Gift Card - $20 (US/Global)",
     "category": "Gift Cards",
     "price": 3140,
-    "image": "assets/giftcards/gc-steam-20.svg?v=5",
+    "image": "assets/gift-cards/steam-wallet-gift-card-20-us-global.webp",
     "description": "Instant digital Steam Wallet code ($20 USD) via WhatsApp/Email. Non-refundable once delivered.",
     "variations": [
       "Region: US / Global",
@@ -10847,7 +10847,7 @@
     "name": "Steam Wallet Gift Card - $50 (US/Global)",
     "category": "Gift Cards",
     "price": 7845,
-    "image": "assets/giftcards/gc-steam-50.svg?v=5",
+    "image": "assets/gift-cards/steam-wallet-gift-card-50-us-global.png",
     "description": "Instant digital Steam Wallet code ($50 USD) via WhatsApp/Email. Non-refundable once delivered.",
     "variations": [
       "Region: US / Global",
@@ -10860,7 +10860,7 @@
     "name": "Apple Gift Card - $25 (US)",
     "category": "Gift Cards",
     "price": 3925,
-    "image": "assets/giftcards/gc-apple-25.svg?v=5",
+    "image": "assets/gift-cards/apple-gift-card-25-us.jpg",
     "description": "Official US Apple Gift Card ($25) for App Store, Apple Music & iCloud+. Non-refundable once delivered.",
     "variations": [
       "Region: US Apple ID",
@@ -10873,7 +10873,7 @@
     "name": "PlayStation Store (PSN) Gift Card - $50 (US)",
     "category": "Gift Cards",
     "price": 7845,
-    "image": "assets/giftcards/gc-psn-50.svg?v=5",
+    "image": "assets/gift-cards/playstation-store-psn-gift-card-50-us.png",
     "description": "Redeem $50 on US PlayStation Store (PS4/PS5). Delivered via WhatsApp/Email. Non-refundable once delivered.",
     "variations": [
       "Region: US PSN",
@@ -10886,7 +10886,7 @@
     "name": "Google Play Gift Card - $10 (US)",
     "category": "Gift Cards",
     "price": 1570,
-    "image": "assets/giftcards/gc-gplay-10.svg?v=5",
+    "image": "assets/gift-cards/google-play-gift-card-10-us.jpg",
     "description": "Official US Google Play $10 code for apps & games. Non-refundable once delivered.",
     "variations": [
       "Region: US Google Play",
@@ -10899,7 +10899,7 @@
     "name": "Google Play Gift Card - $25 (US)",
     "category": "Gift Cards",
     "price": 3925,
-    "image": "assets/giftcards/gc-gplay-25.svg?v=5",
+    "image": "assets/gift-cards/google-play-gift-card-25-us.jpg",
     "description": "Official US Google Play $25 code for apps & games. Non-refundable once delivered.",
     "variations": [
       "Region: US Google Play",
@@ -10912,7 +10912,7 @@
     "name": "Netflix Gift Card - $25 (US)",
     "category": "Gift Cards",
     "price": 3925,
-    "image": "assets/giftcards/gc-netflix-25.svg?v=5",
+    "image": "assets/gift-cards/netflix-gift-card-25-us.jpg",
     "description": "Digital Netflix $25 gift code for movies & series. Non-refundable once delivered.",
     "variations": [
       "Region: US / Compatible",
@@ -10925,7 +10925,7 @@
     "name": "Spotify Premium Gift Card - $10 (US)",
     "category": "Gift Cards",
     "price": 1570,
-    "image": "assets/giftcards/gc-spotify-10.svg?v=5",
+    "image": "assets/gift-cards/spotify-premium-gift-card-10-us.jpg",
     "description": "Official $10 US Spotify Premium digital gift card. Non-refundable once delivered.",
     "variations": [
       "Region: US Spotify",
@@ -10938,7 +10938,7 @@
     "name": "Xbox & Microsoft Gift Card - $25 (US)",
     "category": "Gift Cards",
     "price": 3925,
-    "image": "assets/products/xbox-gift-card-25.svg",
+    "image": "assets/gift-cards/xbox-microsoft-gift-card-25-us.jpg",
     "description": "Redeem $25 on Xbox Series X|S & Game Pass. Non-refundable once delivered.",
     "variations": [
       "Region: US Xbox",
@@ -10951,7 +10951,7 @@
     "name": "ChatGPT Plus AI Subscription - $20 (1 Month)",
     "category": "Gift Cards",
     "price": 3140,
-    "image": "assets/giftcards/gc-chatgpt-20.svg?v=5",
+    "image": "assets/gift-cards/chatgpt-plus-ai-subscription-20-1-month.jpg",
     "description": "1-month ChatGPT Plus ($20) digital gift fulfilled via WhatsApp/Email. Non-refundable once activated.",
     "variations": [
       "Region: Global (OpenAI)",
@@ -10964,7 +10964,7 @@
     "name": "Apple Gift Card - £10 (UK)",
     "category": "Gift Cards",
     "price": 2080,
-    "image": "assets/giftcards/gc-apple-uk-10.svg?v=5",
+    "image": "assets/gift-cards/apple-gift-card-10-uk.jpg",
     "description": "Official UK Apple Gift Card (£10 GBP). Delivered via WhatsApp/Email. Non-refundable once delivered.",
     "variations": [
       "Region: UK Apple ID",
@@ -10977,7 +10977,7 @@
     "name": "PlayStation Store (PSN) Gift Card - £20 (UK)",
     "category": "Gift Cards",
     "price": 4160,
-    "image": "assets/giftcards/gc-psn-uk-20.svg?v=5",
+    "image": "assets/gift-cards/playstation-store-psn-gift-card-20-uk.jpg",
     "description": "Official UK PlayStation Store £20 code. Non-refundable once delivered.",
     "variations": [
       "Region: UK PSN",
@@ -10990,7 +10990,7 @@
     "name": "Amazon.co.uk Gift Card - £25 (UK)",
     "category": "Gift Cards",
     "price": 5200,
-    "image": "assets/giftcards/gc-amazon-uk-25.svg?v=5",
+    "image": "assets/gift-cards/amazon-co-uk-gift-card-25-uk.png",
     "description": "Official Amazon UK £25 gift card. Non-refundable once delivered.",
     "variations": [
       "Region: Amazon UK",
@@ -11003,7 +11003,7 @@
     "name": "Google Play Gift Card - £10 (UK)",
     "category": "Gift Cards",
     "price": 2080,
-    "image": "assets/giftcards/gc-gplay-uk-10.svg?v=5",
+    "image": "assets/gift-cards/google-play-gift-card-10-uk.jpg",
     "description": "Official UK Google Play £10 code. Non-refundable once delivered.",
     "variations": [
       "Region: UK Google Play",
@@ -11016,7 +11016,7 @@
     "name": "Apple Gift Card - ₹1,000 (India)",
     "category": "Gift Cards",
     "price": 1690,
-    "image": "assets/giftcards/gc-apple-in-1000.svg?v=5",
+    "image": "assets/gift-cards/apple-gift-card-1-000-india.jpg",
     "description": "Official India Apple Gift Card ₹1,000. Non-refundable once delivered.",
     "variations": [
       "Region: India Apple ID",
@@ -11029,7 +11029,7 @@
     "name": "Amazon Pay Gift Card - ₹1,000 (India)",
     "category": "Gift Cards",
     "price": 1690,
-    "image": "assets/giftcards/gc-amazon-in-1000.svg?v=5",
+    "image": "assets/gift-cards/amazon-pay-gift-card-1-000-india.png",
     "description": "Official Amazon India ₹1,000 gift card. Non-refundable once delivered.",
     "variations": [
       "Region: Amazon India",
@@ -11042,7 +11042,7 @@
     "name": "Google Play Gift Card - ₹500 (India)",
     "category": "Gift Cards",
     "price": 845,
-    "image": "assets/giftcards/gc-gplay-in-500.svg?v=5",
+    "image": "assets/gift-cards/google-play-gift-card-500-india.webp",
     "description": "Official India Google Play ₹500 code. Non-refundable once delivered.",
     "variations": [
       "Region: India Google Play",
@@ -11055,7 +11055,7 @@
     "name": "Claude Pro AI Subscription - $20 (1 Month)",
     "category": "Gift Cards",
     "price": 3140,
-    "image": "assets/giftcards/gc-claude-20.svg?v=5",
+    "image": "assets/gift-cards/claude-pro-ai-subscription-20-1-month.webp",
     "description": "1-month Claude Pro ($20) AI subscription gift. Non-refundable once activated.",
     "variations": [
       "Region: Global",
@@ -11068,7 +11068,7 @@
     "name": "Google Gemini AI Pro (2TB) - $20 (1 Month)",
     "category": "Gift Cards",
     "price": 3140,
-    "image": "assets/giftcards/gc-gemini-20.svg?v=5",
+    "image": "assets/gift-cards/google-gemini-ai-pro-2tb-20-1-month.png",
     "description": "1-month Google Gemini AI Pro + 2TB storage ($20). Non-refundable once activated.",
     "variations": [
       "Region: Global",
@@ -11081,7 +11081,7 @@
     "name": "Canva Pro Design Subscription - $15 (1 Month)",
     "category": "Gift Cards",
     "price": 2355,
-    "image": "assets/giftcards/gc-canva-15.svg?v=5",
+    "image": "assets/gift-cards/canva-pro-design-subscription-15-1-month.jpg",
     "description": "1-month Canva Pro ($15) subscription gift. Non-refundable once activated.",
     "variations": [
       "Region: Global",
