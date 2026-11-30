@@ -100,7 +100,7 @@ export default function FoodCartView({ searchQuery, onSelectProduct, onAddToCart
   }, [enrichedProducts, selectedMainCat, selectedSubCat, searchQuery, sortBy]);
 
   return (
-    <section id="food-cart" className="mx-auto max-w-container px-4 py-8 md:py-10">
+    <section id="food-cart" className="mx-auto max-w-container px-3 py-5 sm:px-4 md:py-10">
       <div className="mb-5 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="mt-1 text-2xl md:text-3xl font-bold text-[#1e1e1e]">Food Cart</h1>
@@ -125,7 +125,7 @@ export default function FoodCartView({ searchQuery, onSelectProduct, onAddToCart
       </div>
 
       {/* Main Category Pills */}
-      <div className="mb-3 flex flex-wrap gap-2">
+      <div className="mb-3 flex flex-nowrap gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible">
         {mainCategories.map((cat) => {
           const active = selectedMainCat === cat.name;
           return (
@@ -133,7 +133,7 @@ export default function FoodCartView({ searchQuery, onSelectProduct, onAddToCart
               key={cat.name}
               type="button"
               onClick={() => handleMainCatClick(cat.name)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 active
                   ? 'bg-brand text-white shadow-sm'
                   : 'border border-borderLight bg-white text-[#333] hover:border-brand/40 hover:text-brand'
@@ -147,7 +147,7 @@ export default function FoodCartView({ searchQuery, onSelectProduct, onAddToCart
 
       {/* Sub-Category (Restaurant / Brand) Pills */}
       {subCategories.length > 2 && (
-        <div className="mb-6 flex flex-wrap items-center gap-1.5 border-t border-borderLight/60 pt-3">
+        <div className="mb-5 flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-borderLight/60 pt-3 pb-1 sm:mb-6 sm:flex-wrap sm:overflow-visible">
           <span className="mr-1 text-[11px] font-semibold uppercase tracking-wide text-muted">
             Sub-category:
           </span>
@@ -158,7 +158,7 @@ export default function FoodCartView({ searchQuery, onSelectProduct, onAddToCart
                 key={sub.name}
                 type="button"
                 onClick={() => setSelectedSubCat(sub.name)}
-                className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                className={`shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${
                   active
                     ? 'bg-[#1e1e1e] text-white'
                     : 'bg-surfaceSoft text-[#444] hover:bg-rose-50 hover:text-brand'
@@ -176,7 +176,7 @@ export default function FoodCartView({ searchQuery, onSelectProduct, onAddToCart
           <p className="text-base font-semibold text-[#333333]">No Food Cart items matched your search.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-6">
           {filteredProducts.map((product) => (
             <ProductCard
               key={product.id}

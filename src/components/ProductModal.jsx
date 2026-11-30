@@ -53,7 +53,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-      <div className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto bg-white shadow-2xl border border-borderLight">
+      <div className="relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto bg-white shadow-2xl border border-borderLight">
         <button type="button" onClick={() => { const shareUrl = `${window.location.origin}${window.location.pathname}?product=${encodeURIComponent(product.id)}`; navigator.clipboard?.writeText(shareUrl).then(() => { setLinkCopied(true); window.setTimeout(() => setLinkCopied(false), 1800); }); }} className="absolute right-12 top-3 z-10 inline-flex h-8 items-center gap-1 rounded-full bg-white/95 px-3 text-[11px] font-bold text-rich shadow transition-colors hover:bg-brand hover:text-white" aria-label="Copy direct product link">{linkCopied ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}<span>{linkCopied ? "Link Copied" : "Share"}</span></button>
         <button
           type="button"
