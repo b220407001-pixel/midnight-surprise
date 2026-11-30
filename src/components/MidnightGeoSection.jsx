@@ -29,7 +29,7 @@ export default function MidnightGeoSection() {
   return (
     <section
       id="midnight-guide-faq"
-      className="mx-auto max-w-container border-t border-borderLight/70 px-4 py-10 md:py-12"
+      className="mx-auto max-w-container border-t border-borderLight/70 px-4 py-6 md:py-8"
     >
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Rich Content Guide (#5) */}

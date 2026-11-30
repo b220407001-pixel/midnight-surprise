@@ -257,7 +257,7 @@ export default function App() {
         <FounderSection productCount={productsData.length} />
 
         {/* Shop / Catalog Section */}
-        <section id="shop" className="mx-auto max-w-container px-4 py-8 md:py-12">
+        <section id="shop" className="mx-auto max-w-container px-4 py-5 md:py-7">
           <div className="mb-5 space-y-4">
 
             <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter by budget">
@@ -342,10 +342,10 @@ export default function App() {
 
         <FacebookFeed />
         <AbroadFaqSection />
+        <MidnightGeoSection />
         <BrandSections />
           </>
         )}
-        <MidnightGeoSection />
       </main>
 
       <ErrorBoundary onReset={() => setSelectedProduct(null)}>

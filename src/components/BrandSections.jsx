@@ -5,7 +5,7 @@ import FloatingSupportWidget from './FloatingSupportWidget';
 export default function BrandSections() {
   return (
     <>
-      <section id="delivery-charges" className="border-t border-borderLight bg-white py-8 md:py-10">
+      <section id="delivery-charges" className="border-t border-borderLight bg-white py-5 md:py-7">
         <div className="mx-auto max-w-container px-4">
           <div className="flex flex-col gap-5 border border-brand/20 bg-surfaceSoft p-5 sm:p-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
@@ -29,7 +29,7 @@ export default function BrandSections() {
       </section>
 
       {/* Dhaka 12:01 AM Delivery, Return & Refund Policy */}
-      <section id="policies" className="border-t border-borderLight bg-surfaceSoft py-12 md:py-16">
+      <section id="policies" className="border-t border-borderLight bg-surfaceSoft py-6 md:py-8">
         <div className="mx-auto max-w-container px-4">
           <div className="text-center max-w-2xl mx-auto">
               <span className="text-xs font-bold uppercase tracking-widest text-brand">
@@ -78,7 +78,7 @@ export default function BrandSections() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="border-t border-borderLight bg-white py-12 md:py-16">
+      <section id="contact" className="border-t border-borderLight bg-white py-6 md:py-8">
         <div className="mx-auto grid max-w-container grid-cols-1 items-center gap-8 px-4 md:grid-cols-2">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-brand">
@@ -149,7 +149,7 @@ export default function BrandSections() {
       </section>
 
       {/* Black Footer (matching giftrosesbd.com structure) */}
-      <footer className="bg-black text-white py-10">
+      <footer className="bg-black text-white py-6">
         <div className="mx-auto max-w-container px-4">
           {/* Quick Links */}
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-bold uppercase tracking-wider text-white/80">

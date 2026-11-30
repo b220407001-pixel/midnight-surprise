@@ -27,7 +27,7 @@ export default function AbroadFaqSection() {
   const [openIndex, setOpenIndex] = useState(-1);
 
   return (
-    <section id="abroad-faq" className="border-t border-neutral-200 bg-neutral-50/60 py-8 sm:py-10">
+    <section id="abroad-faq" className="border-t border-neutral-200 bg-neutral-50/60 py-5 sm:py-7">
       <div className="mx-auto max-w-container px-4">
         <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
           <div>

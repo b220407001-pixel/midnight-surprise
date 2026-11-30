@@ -148,7 +148,7 @@ export default function FacebookFeed() {
   }, []);
 
   return (
-    <section id="facebook-updates" className="py-10 md:py-12">
+    <section id="facebook-updates" className="py-6 md:py-8">
       <div className="mx-auto max-w-container px-4">
         <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
           <div>

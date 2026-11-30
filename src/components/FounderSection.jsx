@@ -2,7 +2,7 @@ import { FACEBOOK_URL } from '../utils/whatsapp';
 
 export default function FounderSection({ productCount = 0 }) {
   return (
-    <section id="about" className="border-b border-borderLight bg-white py-8 md:py-12">
+    <section id="about" className="border-b border-borderLight bg-white py-5 md:py-7">
       <div className="mx-auto max-w-5xl px-4">
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-10">
           <div className="flex justify-center">
