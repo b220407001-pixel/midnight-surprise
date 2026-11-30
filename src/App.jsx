@@ -1,3 +1,4 @@
+import { trackMetaEvent } from './utils/metaTracking';
 import { useEffect, useMemo, useState } from 'react';
 import MidnightGeoSection from './components/MidnightGeoSection';
 import MidnightExtras from './components/MidnightExtras';
@@ -125,7 +126,7 @@ export default function App() {
 
   const handleAddToCart = (product, qty = 1, selectedAddOns = []) => {
     const addonPrice = selectedAddOns.reduce((sum, addon) => sum + (Number(addon.price) || 0), 0);
-    window.fbq?.('track', 'AddToCart', {
+    trackMetaEvent('AddToCart', {
       content_ids: [String(product.id)],
       content_name: product.name || product.title || '',
       content_type: 'product',
@@ -168,7 +169,7 @@ export default function App() {
   };
 
   const handleSelectProduct = (product) => {
-    window.fbq?.('track', 'ViewContent', {
+    trackMetaEvent('ViewContent', {
       content_ids: [String(product.id)],
       content_name: product.name || product.title || '',
       content_type: 'product',
@@ -182,7 +183,7 @@ export default function App() {
     const contentIds = [...new Set(cart.map((item) => String(item.id).split('::')[0]))];
     const value = cart.reduce((sum, item) => sum + (Number(item.price) || 0) * item.qty, 0);
     const numItems = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
-    window.fbq?.('track', 'InitiateCheckout', {
+    trackMetaEvent('InitiateCheckout', {
       content_ids: contentIds,
       content_type: 'product',
       value,
