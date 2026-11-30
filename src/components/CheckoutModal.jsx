@@ -191,6 +191,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
 
   if (!isOpen) return null;
 
+  const isDigitalOnly = items.length > 0 && items.every((i) => i.category === 'Gift Cards');
   const subtotal = items.reduce((sum, item) => sum + (item.price || 0) * item.qty, 0);
   const hasCustomPriceItems = items.some((item) => item.price === null || item.price === undefined);
   const discountAmount = appliedCoupon === 'FIRST20' ? Math.round(subtotal * 0.2) : 0;
@@ -227,9 +228,9 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
   const validateForm = () => {
     if (!form.name.trim()) return 'Please enter your full name.';
     if (!form.phone.trim()) return 'Please enter your phone / WhatsApp number.';
-    if (!form.area.trim()) return 'Please enter the delivery area / district.';
-    if (!form.address.trim()) return 'Please enter the full delivery address.';
-    if (!form.deliveryDate) return 'Please select a delivery date.';
+    if (!isDigitalOnly && !form.area.trim()) return 'Please enter the delivery area / district.';
+    if (!isDigitalOnly && !form.address.trim()) return 'Please enter the full delivery address.';
+    if (!isDigitalOnly && !form.deliveryDate) return 'Please select a delivery date.';
     if (!screenshot) return 'Please upload a payment screenshot to confirm your order.';
     return '';
   };
@@ -248,10 +249,10 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
       orderId,
       name: form.name,
       phone: form.phone,
-      area: form.area,
-      address: form.address,
-      deliveryDate: form.deliveryDate,
-      deliverySlot: form.deliverySlot,
+      area: isDigitalOnly ? 'Digital Delivery' : form.area,
+      address: isDigitalOnly ? 'Instant WhatsApp / Email Delivery' : form.address,
+      deliveryDate: isDigitalOnly ? 'Instant' : form.deliveryDate,
+      deliverySlot: isDigitalOnly ? 'Instant Digital (5-15 mins)' : form.deliverySlot,
       message: form.message,
       paymentMethod: form.paymentMethod,
       trxId: form.trxId,
@@ -450,27 +451,27 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
                   placeholder="01XXXXXXXXX" required
                   className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none" />
               </div>
-              <div>
+              {!isDigitalOnly && (<div>
                 <label className="block text-xs font-bold uppercase text-[#333333] mb-1">Delivery Area / District *</label>
                 <input type="text" name="area" value={form.area} onChange={handleChange}
                   placeholder="e.g. Mirpur, Dhaka or your district" required
                   className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none" />
-              </div>
-              <div>
+              </div>)}
+              {!isDigitalOnly && (<div>
                 <label className="block text-xs font-bold uppercase text-[#333333] mb-1">Delivery Date *</label>
                 <input type="date" name="deliveryDate" value={form.deliveryDate} onChange={handleChange} required
                   className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none" />
-              </div>
+              </div>)}
             </div>
 
-            <div>
+            {!isDigitalOnly && (<div>
               <label className="block text-xs font-bold uppercase text-[#333333] mb-1">Full Delivery Address *</label>
               <textarea name="address" rows={2} value={form.address} onChange={handleChange}
                 placeholder="House/road/village, district, recipient name & phone if different" required
                 className="w-full border border-borderLight p-3 text-sm focus:border-brand focus:outline-none" />
-            </div>
+            </div>)}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {!isDigitalOnly ? (<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold uppercase text-[#333333] mb-1">Delivery Time Slot</label>
                 <select name="deliverySlot" value={form.deliverySlot} onChange={handleChange}
@@ -484,7 +485,11 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
                   placeholder='"Happy Birthday! Wishing you endless joy."'
                   className="h-10 w-full border border-borderLight px-3 text-sm focus:border-brand focus:outline-none" />
               </div>
-            </div>
+            </div>) : (
+              <div className="rounded-lg border border-brand/20 bg-surfaceSoft p-3 text-xs text-rich">
+                <strong className="text-brand">Instant Digital Delivery (0 BDT):</strong> Your gift card code will be sent to the WhatsApp number above within 5-15 minutes after payment verification.
+              </div>
+            )}
 
             <p className="text-xs leading-relaxed text-muted">
               Dhaka delivery: 2:00 PM–10:00 PM; 12:01 AM and express slots are subject to confirmation. For delivery elsewhere in Bangladesh, please provide the district and confirm availability and charges with us.

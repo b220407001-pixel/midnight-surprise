@@ -3,10 +3,11 @@
     <filter id="sh" x="-10%" y="-10%" width="120%" height="125%">
       <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity="0.16"/>
     </filter>
+  <linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#171A21"/><stop offset="100%" stop-color="#1B2838"/></linearGradient>
   </defs>
   <rect width="800" height="800" fill="#FAF6F8"/>
   <g filter="url(#sh)">
-    <defs><linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#171A21"/><stop offset="100%" stop-color="#1B2838"/></linearGradient></defs><rect x="75" y="185" width="650" height="430" rx="32" fill="url(#st)"/>
+    <rect x="75" y="185" width="650" height="430" rx="32" fill="url(#st)"/>
     <circle cx="590" cy="365" r="88" fill="#66C0F4" fill-opacity="0.14" stroke="#66C0F4" stroke-width="6"/>
     <circle cx="615" cy="340" r="24" fill="none" stroke="#66C0F4" stroke-width="8"/>
     <circle cx="555" cy="395" r="18" fill="none" stroke="#66C0F4" stroke-width="7"/>
@@ -14,6 +15,6 @@
     <text x="125" y="255" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="1.2" fill="#D4D4D8">INDIA STEAM</text>
     <text x="125" y="345" font-family="Arial,sans-serif" font-size="38" font-weight="800" fill="#FFFFFF">STEAM</text>
     <text x="125" y="455" font-family="Arial,sans-serif" font-size="82" font-weight="900" fill="#66C0F4">₹1,000</text>
-    <text x="125" y="565" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#D4D4D8">Instant Digital Code &#183; Midnight Surprise</text>
+    <text x="125" y="565" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#D4D4D8">Instant Digital Code · Midnight Surprise</text>
   </g>
 </svg>

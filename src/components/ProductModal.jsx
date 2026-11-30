@@ -44,7 +44,9 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
   const productSubtotal = (Number(product.price) || 0) * qty;
   const addonsSubtotal = addonsUnitTotal * qty;
   const selectedDelivery = DELIVERY_OPTIONS.find((option) => option.id === deliveryTime) || DELIVERY_OPTIONS[0];
-  const totalPrice = productSubtotal + addonsSubtotal + selectedDelivery.charge;
+  const isDigitalCard = product.category === 'Gift Cards';
+  const effectiveDeliveryCharge = isDigitalCard ? 0 : selectedDelivery.charge;
+  const totalPrice = productSubtotal + (isDigitalCard ? 0 : addonsSubtotal) + effectiveDeliveryCharge;
   const todayDate = getTodayDate();
   const discount = getDiscountPercent(product.price, product.originalPrice);
   const isCustomPrice = product.price === null || product.price === undefined;
@@ -147,7 +149,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                 </div>
               </div>
 
-              <fieldset className="space-y-2">
+              {!isDigitalCard && (<fieldset className="space-y-2">
                 <legend className="mb-2 text-xs font-bold uppercase tracking-wide text-rich">
                   Make it Extra Special (Add-ons)
                 </legend>
@@ -173,8 +175,14 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                     );
                   })}
                 </div>
-              </fieldset>
+              </fieldset>)}
 
+              {isDigitalCard ? (
+                <div className="rounded-lg border border-brand/20 bg-surfaceSoft p-3.5 text-xs text-rich">
+                  <p className="font-bold text-brand uppercase tracking-wide">Instant Digital Delivery (0 BDT)</p>
+                  <p className="mt-1 text-muted">Your digital code will be delivered to your WhatsApp or Email within 5-15 minutes after payment confirmation. Non-refundable once delivered.</p>
+                </div>
+              ) : (
               <fieldset className="space-y-3 rounded-[4px] border border-borderLight p-3">
                 <legend className="px-1 text-xs font-bold uppercase tracking-wide text-rich">Delivery details</legend>
 
@@ -238,13 +246,13 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                     })}
                   </div>
                 </div>
-              </fieldset>
+              </fieldset>)}
 
               <div className="sticky bottom-0 z-10 border-t border-neutral-200 bg-white px-4 py-3">
                 <div className="space-y-1.5 rounded-[4px] bg-surfaceSoft p-3 text-xs">
                   <div className="flex justify-between gap-3 text-rich"><span>Product{qty > 1 ? ` × ${qty}` : ''}</span><span>{isCustomPrice ? 'Contact for price' : formatBDT(productSubtotal)}</span></div>
                   <div className="flex justify-between gap-3 text-rich"><span>Add-ons{selectedAddOns.length && qty > 1 ? ` × ${qty}` : ''}</span><span>{formatBDT(addonsSubtotal)}</span></div>
-                  <div className="flex justify-between gap-3 text-rich"><span>Delivery Charge</span><span>{formatBDT(selectedDelivery.charge)}</span></div>
+                  <div className="flex justify-between gap-3 text-rich"><span>Delivery Charge</span><span className={isDigitalCard ? 'font-bold text-[#2e7d32]' : ''}>{isDigitalCard ? 'Free (Instant Digital)' : formatBDT(effectiveDeliveryCharge)}</span></div>
                   <div className="flex justify-between gap-3 border-t border-borderLight pt-2 text-sm font-bold text-brand">
                     <span>Grand Total</span>
                     <span aria-live="polite">{isCustomPrice ? `${formatBDT(addonsSubtotal + selectedDelivery.charge)} + product price` : formatBDT(totalPrice)}</span>

@@ -3,14 +3,15 @@
     <filter id="sh" x="-10%" y="-10%" width="120%" height="125%">
       <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity="0.16"/>
     </filter>
+  <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0F172A"/><stop offset="55%" stop-color="#1D4ED8"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient>
   </defs>
   <rect width="800" height="800" fill="#FAF6F8"/>
   <g filter="url(#sh)">
-    <defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0F172A"/><stop offset="55%" stop-color="#1D4ED8"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient></defs><rect x="75" y="185" width="650" height="430" rx="32" fill="url(#gm)"/>
+    <rect x="75" y="185" width="650" height="430" rx="32" fill="url(#gm)"/>
     <path d="M595 275 Q595 355 675 355 Q595 355 595 435 Q595 355 515 355 Q595 355 595 275 Z" fill="#93C5FD"/>
     <text x="125" y="255" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="1.2" fill="#D4D4D8">GLOBAL</text>
     <text x="125" y="345" font-family="Arial,sans-serif" font-size="38" font-weight="800" fill="#FFFFFF">Gemini AI Pro</text>
     <text x="125" y="455" font-family="Arial,sans-serif" font-size="82" font-weight="900" fill="#BFDBFE">$20</text>
-    <text x="125" y="565" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#D4D4D8">Instant Digital Code &#183; Midnight Surprise</text>
+    <text x="125" y="565" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#D4D4D8">Instant Digital Code · Midnight Surprise</text>
   </g>
 </svg>
