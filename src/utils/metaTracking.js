@@ -39,7 +39,7 @@ export function trackMetaEvent(eventName, customData = {}, userData = {}) {
       userData,
     });
 
-    fetch('/api/meta-capi', {
+    fetch('https://midnight-capi.b220407001.workers.dev', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: payload,
