@@ -32,7 +32,7 @@ export default function CatalogShelfGrid({
   if (isCategoricalHome) {
     const shelfCats = categories.filter((c) => c !== 'All');
     return (
-      <div className="mt-2 space-y-3">
+      <div className="mt-1 space-y-1.5">
         {shelfCats.map((cat) => {
           const catItems = products.filter((p) => p.category === cat);
           if (catItems.length === 0) return null;
@@ -41,8 +41,8 @@ export default function CatalogShelfGrid({
           const remaining = catItems.length - visibleItems.length;
 
           return (
-            <div key={cat} className="space-y-2.5">
-              <div className="flex items-center justify-between border-b border-borderLight pb-1.5">
+            <div key={cat} className="space-y-1.5">
+              <div className="flex items-center justify-between border-b border-borderLight pb-1">
                 <div className="flex items-baseline gap-2">
                   <h3 className="text-lg font-bold text-rich sm:text-xl">{cat}</h3>
                   <span className="text-xs font-semibold text-muted">({catItems.length})</span>
@@ -72,7 +72,7 @@ export default function CatalogShelfGrid({
               </div>
 
               {remaining > 0 && (
-                <div className="pt-1 text-center">
+                <div className="pt-0.5 text-center">
                   <button
                     type="button"
                     onClick={() =>
@@ -81,7 +81,7 @@ export default function CatalogShelfGrid({
                         [cat]: (prev[cat] || SHELF_INITIAL) + SHELF_STEP,
                       }))
                     }
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-brand/35 bg-white px-5 text-xs font-bold uppercase tracking-wider text-brand shadow-sm transition-colors hover:bg-brand hover:text-white"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-full border border-brand/35 bg-white px-5 text-xs font-bold uppercase tracking-wider text-brand shadow-sm transition-colors hover:bg-brand hover:text-white"
                   >
                     <span>Load More {cat} ({remaining} left)</span>
                     <ChevronDown className="h-3.5 w-3.5" />
@@ -112,7 +112,7 @@ export default function CatalogShelfGrid({
       </div>
 
       {remaining > 0 && (
-        <div className="mt-7 text-center">
+        <div className="mt-4 text-center">
           <button
             type="button"
             onClick={() => setVisibleCount((c) => c + GRID_STEP)}
