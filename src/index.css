@@ -135,7 +135,7 @@ button, a, [role="button"] {
   50% { opacity: 0.9; transform: scale(1.25); }
 }
 .ms-twinkle {
-  animation: msTwinkle 2.8s ease-in-out infinite;
+  animation: none;
 }
 
 @keyframes msWaPulse {
@@ -144,5 +144,5 @@ button, a, [role="button"] {
   100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
 }
 .ms-wa-pulse {
-  animation: msWaPulse 2.2s infinite;
+  animation: none;
 }

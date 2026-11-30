@@ -254,18 +254,18 @@ export default function MidnightExtras() {
         <button
           type="button"
           onClick={() => setWishlistOpen(true)}
-          className="flex items-center gap-1.5 rounded-full border border-rose-200 bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#c2185b] shadow-md backdrop-blur transition hover:scale-105 hover:bg-rose-50"
+          className="flex items-center gap-1.5 rounded-full border border-rose-200 bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#c2185b] shadow-md backdrop-blur transition  hover:bg-rose-50"
         >
-          <span>&#10084;&#65039;</span>
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
           <span>Saved ({wishlist.length})</span>
         </button>
 
         <button
           type="button"
           onClick={() => setCardOpen(true)}
-          className="flex items-center gap-1.5 rounded-full border border-amber-200 bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#1e1e1e] shadow-md backdrop-blur transition hover:scale-105 hover:bg-amber-50"
+          className="flex items-center gap-1.5 rounded-full border border-amber-200 bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#1e1e1e] shadow-md backdrop-blur transition  hover:bg-amber-50"
         >
-          <span>&#128140;</span>
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
           <span>Gift Card</span>
         </button>
       </div>
@@ -275,9 +275,9 @@ export default function MidnightExtras() {
         type="button"
         onClick={() => setOfferOpen(true)}
         aria-label="Reveal Midnight Surprise Offer"
-        className="fixed bottom-20 left-3 z-40 flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#880e4f] to-[#c2185b] px-3 py-2 text-xs font-bold text-white shadow-lg transition hover:scale-105"
+        className="fixed bottom-20 left-3 z-40 flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#880e4f] to-[#c2185b] px-3 py-2 text-xs font-bold text-white shadow-lg transition "
       >
-        <span className="animate-bounce">&#127873;</span>
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>
         <span className="hidden sm:inline">Tap for Offer</span>
       </button>
 
@@ -293,7 +293,7 @@ export default function MidnightExtras() {
           >
             <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3.5">
               <h2 className="text-base font-bold text-[#1e1e1e]">
-                &#10084;&#65039; Saved Gifts ({wishlist.length})
+                Saved Gifts ({wishlist.length})
               </h2>
               <button
                 type="button"
@@ -372,7 +372,7 @@ export default function MidnightExtras() {
           >
             <div className="mb-3 flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-[#1e1e1e]">&#128140; Live Gift Card Preview</h2>
+                <h2 className="text-base font-bold text-[#1e1e1e]">Live Gift Card Preview</h2>
                 <p className="text-xs text-gray-500">Write a note &amp; send it with your Dhaka gift</p>
               </div>
               <button
