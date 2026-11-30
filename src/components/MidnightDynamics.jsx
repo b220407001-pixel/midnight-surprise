@@ -73,15 +73,48 @@ export default function MidnightDynamics() {
     return () => clearInterval(id);
   }, []);
 
-  // 2. Social Proof Live Order Notification (every 45s)
+  // 2. Social Proof Live Order Notification (every 45s — round-robin across all sectors)
   useEffect(() => {
-    const pool = catalog.filter((p) => (p.name || p.title) && (p.image || p.img));
-    if (!pool.length) return;
+    const isValid = (p) => Boolean((p?.name || p?.title) && (p?.image || p?.img));
 
+    const sectorMap = new Map();
+    for (const p of catalog) {
+      if (!isValid(p)) continue;
+      const key = (p.category || 'Gifts').trim();
+      if (!sectorMap.has(key)) sectorMap.set(key, []);
+      sectorMap.get(key).push(p);
+    }
+
+    const validFood = foodItems.filter(isValid);
+    if (validFood.length) {
+      sectorMap.set('Food Cart', validFood);
+    }
+
+    const sectors = Array.from(sectorMap.values()).filter((list) => list.length > 0);
+    if (!sectors.length) return;
+
+    // Shuffle initial sector order so every visit starts fresh, then rotate strictly 1 per sector
+    for (let i = sectors.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [sectors[i], sectors[j]] = [sectors[j], sectors[i]];
+    }
+
+    let sectorIdx = 0;
+    const lastPickedBySector = new Map();
     let hideTimeout;
-    const showRandomProof = () => {
+
+    const showNextSectorProof = () => {
       if (document.visibilityState !== 'visible') return;
-      const item = pool[Math.floor(Math.random() * pool.length)];
+      const bucket = sectors[sectorIdx % sectors.length];
+      sectorIdx = (sectorIdx + 1) % sectors.length;
+
+      let pickIdx = Math.floor(Math.random() * bucket.length);
+      if (bucket.length > 1 && pickIdx === lastPickedBySector.get(bucket)) {
+        pickIdx = (pickIdx + 1) % bucket.length;
+      }
+      lastPickedBySector.set(bucket, pickIdx);
+
+      const item = bucket[pickIdx];
       const area = DHAKA_AREAS[Math.floor(Math.random() * DHAKA_AREAS.length)];
       const minsAgo = 1 + Math.floor(Math.random() * 14);
       setProof({
@@ -95,15 +128,15 @@ export default function MidnightDynamics() {
       hideTimeout = setTimeout(() => setProofVisible(false), 5500);
     };
 
-    const firstTimer = setTimeout(showRandomProof, 14000);
-    const loopTimer = setInterval(showRandomProof, 45000);
+    const firstTimer = setTimeout(showNextSectorProof, 14000);
+    const loopTimer = setInterval(showNextSectorProof, 45000);
 
     return () => {
       clearTimeout(firstTimer);
       clearInterval(loopTimer);
       clearTimeout(hideTimeout);
     };
-  }, [catalog]);
+  }, [catalog, foodItems]);
 
   // 3. Add-to-Cart Bounce Effect + Toast
   useEffect(() => {
