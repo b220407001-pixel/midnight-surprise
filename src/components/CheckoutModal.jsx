@@ -14,7 +14,7 @@ const PAYMENT_OPTS = [
   {
     id: 'bKash',
     label: 'bKash',
-    emoji: '🩷',
+    emoji: 'bK',
     color: 'bg-[#E2136E]',
     type: 'Send Money (Personal)',
     number: '01814790752',
@@ -28,7 +28,7 @@ const PAYMENT_OPTS = [
   {
     id: 'Nagad',
     label: 'Nagad',
-    emoji: '🟠',
+    emoji: 'Ng',
     color: 'bg-[#F05A28]',
     type: 'Send Money (Personal)',
     number: '01814790752',
@@ -42,7 +42,7 @@ const PAYMENT_OPTS = [
   {
     id: 'Bank',
     label: 'Bank Transfer',
-    emoji: '🏦',
+    emoji: 'EBL',
     color: 'bg-[#1a3a6b]',
     type: 'Eastern Bank PLC',
     holder: 'Salman Saad',
@@ -57,7 +57,7 @@ const PAYMENT_OPTS = [
   {
     id: 'Abroad',
     label: 'Pay from Abroad',
-    emoji: '\uD83C\uDF0D',
+    emoji: 'INT',
     color: 'bg-[#0F766E]',
     type: 'TapTap Send / Remitly / Wise',
     number: '01814790752',
@@ -508,7 +508,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
                     }`}>
                     <input type="radio" name="paymentMethod" value={opt.id}
                       checked={form.paymentMethod === opt.id} onChange={handleChange} className="sr-only" />
-                    <span className="text-xl">{opt.emoji}</span>
+                    <span className={`flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-extrabold tracking-tight text-white ${opt.color}`}>{opt.emoji}</span>
                     <span className={`text-xs font-bold ${form.paymentMethod === opt.id ? 'text-brand' : 'text-rich'}`}>
                       {opt.label}
                     </span>
@@ -520,7 +520,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
               <PaymentDetails opt={selectedOpt} />
 
               <p className="mt-2 text-[11px] text-muted">
-                ⚠️ Please send the exact amount first, then upload your payment screenshot below.
+                Please send the exact amount first, then upload your payment screenshot below.
               </p>
             </div>
 

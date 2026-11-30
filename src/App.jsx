@@ -295,7 +295,7 @@ export default function App() {
                 ))}
               </div>
 
-              <label className="relative inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border border-brand/30 bg-surfaceSoft px-3.5 text-xs font-bold text-brand transition-colors hover:border-brand hover:bg-[#FFECEF]"><span>Choose a Date</span><input type="date" aria-label="Choose a delivery date" min={new Date().toISOString().split("T")[0]} onChange={(e) => { try { window.localStorage.setItem("preferred-delivery-date", e.target.value); } catch {} }} className="w-[105px] cursor-pointer bg-transparent text-[11px] font-semibold text-rich focus:outline-none" /></label>
+              <label className="relative inline-flex h-9 cursor-pointer items-center gap-2 rounded-full bg-white shadow-sm px-3.5 text-xs font-bold text-brand transition-colors hover:border-brand hover:bg-[#FFECEF]"><span>Choose a Date</span><input type="date" aria-label="Choose a delivery date" min={new Date().toISOString().split("T")[0]} onChange={(e) => { try { window.localStorage.setItem("preferred-delivery-date", e.target.value); } catch {} }} className="w-[105px] cursor-pointer bg-transparent text-[11px] font-semibold text-rich focus:outline-none" /></label>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}

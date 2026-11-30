@@ -29,7 +29,7 @@ export default function GiftCardsView({ searchQuery = '', onSelectProduct, onAdd
 
   return (
     <section id="gift-cards" className="mx-auto max-w-container px-4 py-8 md:py-12">
-      <div className="mb-6 rounded-2xl bg-gradient-to-r from-[#8F0E2E] to-brand px-6 py-6 text-white shadow-sm">
+      <div className="mb-6 rounded-2xl bg-gradient-to-r from-[#231218] via-[#6D132B] to-[#A61B3E] px-6 py-6 text-white shadow-sm">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
           <Sparkles className="h-3.5 w-3.5" /> Instant Digital Delivery &middot; 5-15 Mins &middot; 0 BDT Fee
         </span>
