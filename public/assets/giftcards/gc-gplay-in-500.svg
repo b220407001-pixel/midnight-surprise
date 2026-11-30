@@ -1,31 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FDF7F9"/>
-      <stop offset="100%" stop-color="#F2EDF3"/>
-    </linearGradient>
-    <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0F5132"/>
-      <stop offset="100%" stop-color="#15803D"/>
-    </linearGradient>
     <filter id="sh" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity="0.20"/>
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity="0.16"/>
     </filter>
   </defs>
-  <rect width="800" height="800" fill="url(#bg)"/>
-  <circle cx="680" cy="140" r="170" fill="#BBF7D0" opacity="0.14"/>
-  <circle cx="120" cy="680" r="150" fill="#15803D" opacity="0.09"/>
+  <rect width="800" height="800" fill="#FAF6F8"/>
   <g filter="url(#sh)">
-    <rect x="80" y="190" width="640" height="420" rx="34" fill="url(#cg)"/>
-    <circle cx="640" cy="260" r="130" fill="#BBF7D0" opacity="0.14"/>
-    <circle cx="170" cy="560" r="110" fill="#ffffff" opacity="0.06"/>
-    <rect x="125" y="235" width="185" height="34" rx="17" fill="#ffffff" fill-opacity="0.14"/>
-    <text x="217" y="257" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.6" fill="#FFFFFF">DIGITAL E-CARD</text>
-    <text x="675" y="262" text-anchor="end" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="0.8" fill="#BBF7D0">India Google Account</text>
-    <text x="125" y="382" font-family="Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="1.5" fill="#FFFFFF">GOOGLE PLAY INDIA</text>
-    <text x="125" y="472" font-family="Arial, sans-serif" font-size="70" font-weight="900" fill="#BBF7D0">INR 500</text>
-    <line x1="125" y1="530" x2="675" y2="530" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
-    <text x="125" y="572" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" opacity="0.88">Instant Delivery via WhatsApp &amp; Email</text>
-    <text x="675" y="572" text-anchor="end" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" opacity="0.75">Midnight Surprise</text>
+    <rect x="75" y="185" width="650" height="430" rx="32" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+    <polygon points="510,305 645,385 510,465" fill="#4285F4"/>
+    <polygon points="510,305 595,355 555,385" fill="#34A853"/>
+    <polygon points="510,465 595,415 555,385" fill="#EA4335"/>
+    <polygon points="595,355 645,385 595,415 555,385" fill="#FBBC05"/>
+    <text x="125" y="255" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="1.2" fill="#5F6368">INDIA GOOGLE PLAY</text>
+    <text x="125" y="345" font-family="Arial,sans-serif" font-size="38" font-weight="800" fill="#202124">Google Play</text>
+    <text x="125" y="455" font-family="Arial,sans-serif" font-size="82" font-weight="900" fill="#188038">₹500</text>
+    <text x="125" y="565" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#5F6368">Instant Digital Code &middot; Midnight Surprise</text>
   </g>
 </svg>

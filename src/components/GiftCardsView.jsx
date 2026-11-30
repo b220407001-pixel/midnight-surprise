@@ -33,7 +33,7 @@ export default function GiftCardsView({ searchQuery = '', onSelectProduct, onAdd
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
           <Sparkles className="h-3.5 w-3.5" /> Instant Digital Delivery &middot; 5-15 Mins &middot; 0 BDT Fee
         </span>
-        <h1 className="mt-2.5 text-2xl font-extrabold sm:text-3xl">Digital Gift Cards &amp; AI Subscriptions</h1>
+        <h1 className="mt-2.5 text-2xl font-extrabold sm:text-3xl">Digital Gift Cards</h1>
         <p className="mt-1 max-w-2xl text-xs text-white/90 sm:text-sm">
           Steam, Apple, PlayStation, Amazon, Google Play, GTA, ChatGPT Plus, Claude Pro &amp; Gemini AI Pro across US, UK &amp; India.
         </p>

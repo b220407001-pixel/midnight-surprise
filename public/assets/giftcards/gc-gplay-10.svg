@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="#FAF6F8"/>
+  <g filter="url(#sh)">
+    <rect x="75" y="185" width="650" height="430" rx="32" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+    <polygon points="510,305 645,385 510,465" fill="#4285F4"/>
+    <polygon points="510,305 595,355 555,385" fill="#34A853"/>
+    <polygon points="510,465 595,415 555,385" fill="#EA4335"/>
+    <polygon points="595,355 645,385 595,415 555,385" fill="#FBBC05"/>
+    <text x="125" y="255" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="1.2" fill="#5F6368">US GOOGLE PLAY</text>
+    <text x="125" y="345" font-family="Arial,sans-serif" font-size="38" font-weight="800" fill="#202124">Google Play</text>
+    <text x="125" y="455" font-family="Arial,sans-serif" font-size="82" font-weight="900" fill="#188038">$10</text>
+    <text x="125" y="565" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#5F6368">Instant Digital Code &middot; Midnight Surprise</text>
+  </g>
+</svg>
