@@ -622,19 +622,6 @@
     "source": "facebook-shop"
   },
   {
-    "id": "ms-12",
-    "slug": "blue-anniversary-elegance-set",
-    "name": "Blue Anniversary Elegance Set",
-    "price": 4650,
-    "priceText": "৳4,650 (was ৳5,000)",
-    "category": "Combos",
-    "description": "Blue Anniversary Elegance Set — curated floral and gift package.",
-    "variations": [],
-    "image": "assets/products/blue-anniversary-elegance-set.webp",
-    "source": "facebook-shop",
-    "originalPrice": 5000
-  },
-  {
     "id": "ms-13",
     "slug": "complete-birthday-surprise-combo",
     "name": "Complete Birthday Surprise Combo",
@@ -6735,19 +6722,6 @@
     "originalPrice": 3500
   },
   {
-    "id": "baatighar-ha-54162",
-    "slug": "ms-002-chocolate-bouquet-kitkat",
-    "name": "হুমায়ূন আহমেদ উপন্যাস সমগ্র প্রথম খণ্ড",
-    "price": 840,
-    "priceText": "৳3,000 (was ৳3,500)",
-    "category": "Books",
-    "description": "হুমায়ূন আহমেদ উপন্যাস সমগ্র প্রথম খণ্ড — Humayun Ahmed book delivered across Bangladesh.",
-    "variations": [],
-    "image": "assets/products/baatighar-ha-54162.jpg",
-    "source": "cached-catalog",
-    "originalPrice": 3500
-  },
-  {
     "id": "baatighar-ha-54114",
     "slug": "ms-002-chocolate-bouquet-kitkat",
     "name": "মিসির আলি দশ",
@@ -11025,19 +10999,6 @@
     ]
   },
   {
-    "id": "gc-steam-uk-10",
-    "name": "Steam Wallet Gift Card - £10 (UK)",
-    "category": "Gift Cards",
-    "price": 2080,
-    "image": "assets/giftcards/gc-steam-uk-10.svg",
-    "description": "Official UK Steam Wallet £10 digital code. Non-refundable once delivered.",
-    "variations": [
-      "Region: UK Steam",
-      "Instant Digital Delivery (5-15 mins)",
-      "0 BDT Delivery Fee"
-    ]
-  },
-  {
     "id": "gc-gplay-uk-10",
     "name": "Google Play Gift Card - £10 (UK)",
     "category": "Gift Cards",
@@ -11046,32 +11007,6 @@
     "description": "Official UK Google Play £10 code. Non-refundable once delivered.",
     "variations": [
       "Region: UK Google Play",
-      "Instant Digital Delivery (5-15 mins)",
-      "0 BDT Delivery Fee"
-    ]
-  },
-  {
-    "id": "gc-psn-in-1000",
-    "name": "PlayStation Store (PSN) Gift Card - ₹1,000 (India)",
-    "category": "Gift Cards",
-    "price": 1690,
-    "image": "assets/giftcards/gc-psn-in-1000.svg",
-    "description": "Official India PSN ₹1,000 code for PS4/PS5. Non-refundable once delivered.",
-    "variations": [
-      "Region: India PSN",
-      "Instant Digital Delivery (5-15 mins)",
-      "0 BDT Delivery Fee"
-    ]
-  },
-  {
-    "id": "gc-steam-in-1000",
-    "name": "Steam Wallet Gift Card - ₹1,000 (India)",
-    "category": "Gift Cards",
-    "price": 1690,
-    "image": "assets/giftcards/gc-steam-in-1000.svg",
-    "description": "Official India Steam Wallet ₹1,000 code. Non-refundable once delivered.",
-    "variations": [
-      "Region: India Steam",
       "Instant Digital Delivery (5-15 mins)",
       "0 BDT Delivery Fee"
     ]
