@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import FestivePopper from './components/FestivePopper';
 import productsData from './data/products.json';
 import FoodCartView from './components/FoodCartView';
 import GiftCardsView from './components/GiftCardsView';
@@ -207,6 +208,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-black">
+      <FestivePopper />
       <Header
         searchQuery={activeView === 'food-cart' ? foodSearchQuery : searchQuery}
         onSearchChange={activeView === 'food-cart' ? setFoodSearchQuery : setSearchQuery}
