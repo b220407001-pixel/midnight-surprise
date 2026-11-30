@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import { getSavedWishlist, toggleWishlistItem } from './MidnightExtras';
 import { ShoppingBag, MessageCircle, Utensils } from 'lucide-react';
 import {
   formatBDT,
@@ -6,11 +8,31 @@ import {
 } from '../utils/whatsapp';
 
 export default function ProductCard({ product, onSelect, onAddToCart }) {
+  const [saved, setSaved] = useState(() =>
+    getSavedWishlist().some((x) => String(x.id) === String(product?.id))
+  );
+  useEffect(() => {
+    const sync = () => setSaved(getSavedWishlist().some((x) => String(x.id) === String(product?.id)));
+    window.addEventListener('ms-wishlist-updated', sync);
+    return () => window.removeEventListener('ms-wishlist-updated', sync);
+  }, [product?.id]);
+
   const isCustomPrice = product.price === null || product.price === undefined;
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl bg-white/90 transition-all duration-300">
       <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-surfaceSoft">
+        <button
+          type="button"
+          aria-label={saved ? 'Remove from saved' : 'Save gift'}
+          onClick={(e) => {
+            e.stopPropagation();
+            setSaved(toggleWishlistItem(product));
+          }}
+          className="absolute right-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-sm shadow-sm backdrop-blur transition hover:scale-110"
+        >
+          {saved ? '❤️' : '🤍'}
+        </button>
         <button
           type="button"
           onClick={() => onSelect(product)}

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import MidnightExtras from './components/MidnightExtras';
 import MidnightDynamics from './components/MidnightDynamics';
 import FestivePopper from './components/FestivePopper';
 import productsData from './data/products.json';
@@ -211,6 +212,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-white text-black">
       <FestivePopper />
       <MidnightDynamics />
+      <MidnightExtras />
       <Header
         searchQuery={activeView === 'food-cart' ? foodSearchQuery : searchQuery}
         onSearchChange={activeView === 'food-cart' ? setFoodSearchQuery : setSearchQuery}
