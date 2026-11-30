@@ -353,6 +353,17 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
                 Back to Store
               </button>
             </div>
+              <div className="mt-4 pt-3 border-t border-neutral-100">
+                <a
+                  href="https://g.page/r/CQhbo92B1CizEAI/review"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-neutral-600 hover:text-[#D81B4A] transition-colors"
+                >
+                  <span className="text-amber-500">★★★★★</span>
+                  <span className="underline underline-offset-4">Review us on Google</span>
+                </a>
+              </div>
           </div>
 
         ) : (
