@@ -1,3 +1,4 @@
+import GoogleReviews from './GoogleReviews';
 import { Clock, ShieldCheck, RefreshCw, MapPin, Phone, MessageCircle, Truck, Moon } from 'lucide-react';
 import { FACEBOOK_URL, WHATSAPP_DISPLAY, buildWhatsAppLink } from '../utils/whatsapp';
 import FloatingSupportWidget from './FloatingSupportWidget';
@@ -196,6 +197,7 @@ export default function BrandSections() {
           </div>
         </div>
       </section>
+            <GoogleReviews />
       <footer className="bg-black text-white py-6">
         <div className="mx-auto max-w-container px-4">
           {/* Quick Links */}
