@@ -47,7 +47,7 @@ export default function BrandSections() {
                 Scheduled Delivery Promise
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#333333]">
-                Deliveries run from 2:00 PM to 10:00 PM; a 12:01 AM Dhaka slot can also be requested. If a scheduled delivery is missed or delayed beyond 2 hours due to our fault, the delivery charge is waived. Confirm location, time and availability before ordering.
+                Prepayment confirms your order. Tell us your custom gift items or pick a package—we source everything fresh and deliver inside Dhaka during daytime (2:00 PM–9:00 PM, &#2547;250) or at 11:59 PM / 12:01 AM midnight (&#2547;400; min. order &#2547;1,500; custom multi-shop sourcing fee &#2547;400–&#2547;450). We also operate branches in Chattogram, Sylhet &amp; Mymensingh; special cake/flower requests to other districts are fulfilled by covering our team member&apos;s round-trip travel fare. Delivery charge is waived if delayed over 2 hours due to our fault.
               </p>
             </div>
 
@@ -149,50 +149,50 @@ export default function BrandSections() {
       </section>
 
       {/* Black Footer (matching giftrosesbd.com structure) */}
-            <section className="max-w-5xl mx-auto px-4 py-10">
-        <div className="rounded-2xl bg-white p-6 md:p-8 shadow-sm border border-[#F5DCE3]">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#D81B4A] mb-1">Dhaka &amp; Bangladesh Buyer&apos;s Guide</p>
-          <h2 className="text-xl md:text-2xl font-bold text-neutral-900 mb-2">Birthday Gift &amp; Midnight Delivery Price Guide (BD)</h2>
-          <p className="text-sm text-neutral-600 mb-5">
-            Transparent pricing for birthday gifts in Bangladesh with daily Dhaka delivery (&#2547;250), 12:00 AM midnight surprise delivery in Dhaka (&#2547;400), same-day delivery in Chattogram &amp; Sylhet (&#2547;999), and easy overseas payment via TapTap Send, Remitly, or Wise.
-          </p>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm border-collapse">
-              <thead>
-                <tr className="border-b border-neutral-200 text-xs uppercase tracking-wider text-neutral-500">
-                  <th className="py-2.5 pr-4">Gift Category</th>
-                  <th className="py-2.5 pr-4">Price Range (BDT)</th>
-                  <th className="py-2.5">Delivery Availability</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-neutral-100 text-neutral-700">
-                <tr>
-                  <td className="py-3 pr-4 font-semibold text-neutral-900">Fresh Flower Bouquets</td>
-                  <td className="py-3 pr-4">&#2547;1,200 &ndash; &#2547;8,500+</td>
-                  <td className="py-3">Dhaka Daily &amp; 12 AM Midnight</td>
-                </tr>
-                <tr>
-                  <td className="py-3 pr-4 font-semibold text-neutral-900">Customized Birthday Cakes</td>
-                  <td className="py-3 pr-4">&#2547;1,500 &ndash; &#2547;6,500+</td>
-                  <td className="py-3">Same-Day &amp; 12 AM Midnight (Dhaka)</td>
-                </tr>
-                <tr>
-                  <td className="py-3 pr-4 font-semibold text-neutral-900">Chocolate &amp; Surprise Hampers</td>
-                  <td className="py-3 pr-4">&#2547;2,000 &ndash; &#2547;12,000+</td>
-                  <td className="py-3">Dhaka, Chattogram, Sylhet &amp; All BD</td>
-                </tr>
-                <tr>
-                  <td className="py-3 pr-4 font-semibold text-neutral-900">Instant Digital Gift Cards</td>
-                  <td className="py-3 pr-4">&#2547;1,570 &ndash; &#2547;10,990</td>
-                  <td className="py-3">Instant Digital Delivery (&#2547;0 Fee)</td>
-                </tr>
-              </tbody>
-                      </table>
+            <section className="max-w-5xl mx-auto px-4 py-6">
+        <div className="rounded-2xl bg-white p-5 shadow-sm border border-[#F5DCE3]">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 className="text-base md:text-lg font-bold text-neutral-900">Birthday Gift Price Guide (BD)</h2>
+            <span className="text-xs font-semibold text-[#D81B4A]">Min. Order &#2547;1,500 (Dhaka)</span>
           </div>
-          <div className="mt-5 pt-4 border-t border-neutral-100 flex flex-wrap gap-2 text-xs font-semibold">
-            <a href="/birthday-gifts-dhaka/" className="px-3 py-1.5 rounded-full bg-[#FDF2F5] text-[#D81B4A] hover:bg-[#D81B4A] hover:text-white transition-colors">Birthday Gifts in Dhaka</a>
-            <a href="/midnight-delivery-dhaka/" className="px-3 py-1.5 rounded-full bg-[#FDF2F5] text-[#D81B4A] hover:bg-[#D81B4A] hover:text-white transition-colors">12 AM Midnight Delivery</a>
-            <a href="/send-gifts-from-abroad/" className="px-3 py-1.5 rounded-full bg-[#FDF2F5] text-[#D81B4A] hover:bg-[#D81B4A] hover:text-white transition-colors">Send Gifts from Abroad</a>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 text-xs">
+            <div className="rounded-xl bg-[#FDF2F5] px-3 py-2">
+              <div className="font-semibold text-neutral-900">Custom Cakes (500g/1Kg)</div>
+              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,500 &ndash; &#2547;6,500+</div>
+            </div>
+            <div className="rounded-xl bg-[#FDF2F5] px-3 py-2">
+              <div className="font-semibold text-neutral-900">Flower Box / Bouquet</div>
+              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,200 &ndash; &#2547;8,500+</div>
+            </div>
+            <div className="rounded-xl bg-[#FDF2F5] px-3 py-2">
+              <div className="font-semibold text-neutral-900">Chocolate &amp; Hampers</div>
+              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;2,000 &ndash; &#2547;12,000+</div>
+            </div>
+            <div className="rounded-xl bg-[#FDF2F5] px-3 py-2">
+              <div className="font-semibold text-neutral-900">Balloon Bouquet</div>
+              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;2,200 &ndash; &#2547;7,000+</div>
+            </div>
+            <div className="rounded-xl bg-[#FDF2F5] px-3 py-2">
+              <div className="font-semibold text-neutral-900">Teddy &amp; Photo Frame</div>
+              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;900 &ndash; &#2547;6,000+</div>
+            </div>
+            <div className="rounded-xl bg-[#FDF2F5] px-3 py-2">
+              <div className="font-semibold text-neutral-900">Watch &amp; Perfume</div>
+              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,600 &ndash; &#2547;13,000</div>
+            </div>
+            <div className="rounded-xl bg-[#FDF2F5] px-3 py-2">
+              <div className="font-semibold text-neutral-900">Wallet, Shirt &amp; Nivea Pack</div>
+              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,200 &ndash; &#2547;6,000</div>
+            </div>
+            <div className="rounded-xl bg-[#FDF2F5] px-3 py-2">
+              <div className="font-semibold text-neutral-900">Digital Gift Cards</div>
+              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,570 &ndash; &#2547;10,990</div>
+            </div>
+          </div>
+          <div className="mt-3 pt-3 border-t border-neutral-100 flex flex-wrap gap-2 text-xs font-semibold">
+            <a href="/birthday-gifts-dhaka/" className="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 hover:bg-[#D81B4A] hover:text-white transition-colors">Birthday Gifts Dhaka</a>
+            <a href="/midnight-delivery-dhaka/" className="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 hover:bg-[#D81B4A] hover:text-white transition-colors">12 AM Midnight Delivery</a>
+            <a href="/send-gifts-from-abroad/" className="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 hover:bg-[#D81B4A] hover:text-white transition-colors">Send Gifts from Abroad</a>
           </div>
         </div>
       </section>

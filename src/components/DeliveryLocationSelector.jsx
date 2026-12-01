@@ -7,13 +7,13 @@ const LOCATIONS = [
   {
     id: 'dhaka',
     label: 'Dhaka City',
-    subtitle: 'Daily 2:00 PM - 10:00 PM (\u09F3250), Stroke of Midnight Hour (\u09F3400) & Same-Day delivery',
+    subtitle: 'Daily 2:00 PM - 9:00 PM (\u09F3250), 11:59 PM Midnight (\u09F3400) \u00B7 Min. order \u09F31,500',
     badge: 'FASTEST',
     icon: Zap,
   },
   {
     id: 'branch',
-    label: 'Chattogram & Sylhet',
+    label: 'Chattogram, Sylhet & Mymensingh',
     subtitle: 'Same-day branch delivery (\u09F3999) - scheduled & custom slots available',
     badge: 'SAME DAY \u00B7 \u09F3999',
     icon: MapPin,
@@ -21,7 +21,7 @@ const LOCATIONS = [
   {
     id: 'nationwide',
     label: 'All Bangladesh',
-    subtitle: "Nationwide delivery, 1-3 days (by courier) - same-day available by covering a team member's round-trip travel cost",
+    subtitle: "Courier 1-3 days (gifts). Cakes/flowers outside branch cities via team member round-trip travel fare",
     badge: null,
     icon: Truck,
   },
