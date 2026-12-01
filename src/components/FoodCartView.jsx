@@ -39,11 +39,16 @@ export default function FoodCartView({ searchQuery, onSelectProduct, onAddToCart
   const [sortBy, setSortBy] = useState('featured');
 
   const enrichedProducts = useMemo(() => {
-    return foodCourtProducts.map((product) => ({
-      ...product,
-      mainCategory: getMainCategory(product),
-      subCategory: (product.restaurantLabel || (product.restaurantNames && product.restaurantNames[0]) || 'General').trim()
-    }));
+    return foodCourtProducts.map((product) => {
+      const restaurants = Array.isArray(product.restaurantNames) && product.restaurantNames.length
+        ? product.restaurantNames
+        : [product.restaurantLabel || 'General'];
+      return {
+        ...product,
+        mainCategory: getMainCategory(product),
+        subCategories: restaurants.map((name) => String(name).trim()),
+      };
+    });
   }, []);
 
   const mainCategories = useMemo(() => {
@@ -63,7 +68,9 @@ export default function FoodCartView({ searchQuery, onSelectProduct, onAddToCart
 
     const counts = {};
     for (const p of base) {
-      counts[p.subCategory] = (counts[p.subCategory] || 0) + 1;
+      for (const subCategory of p.subCategories) {
+        counts[subCategory] = (counts[subCategory] || 0) + 1;
+      }
     }
 
     const sortedSubs = Object.entries(counts)
@@ -83,10 +90,10 @@ export default function FoodCartView({ searchQuery, onSelectProduct, onAddToCart
 
     let list = enrichedProducts.filter((product) => {
       if (selectedMainCat !== 'All' && product.mainCategory !== selectedMainCat) return false;
-      if (selectedSubCat !== 'All' && product.subCategory !== selectedSubCat) return false;
+      if (selectedSubCat !== 'All' && !product.subCategories.includes(selectedSubCat)) return false;
       if (!q) return true;
 
-      const haystack = `${product.name || ''} ${product.subCategory} ${product.mainCategory} ${product.description || ''}`.toLowerCase();
+      const haystack = `${product.name || ''} ${product.subCategories.join(' ')} ${product.mainCategory} ${product.description || ''}`.toLowerCase();
       return haystack.includes(q);
     });
 
