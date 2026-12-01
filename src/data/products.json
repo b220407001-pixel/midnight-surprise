@@ -5006,6 +5006,19 @@
     "originalPrice": 3500
   },
   {
+    "id": "ms-106",
+    "slug": "ms-106-for-the-caring-one",
+    "name": "For the Caring One",
+    "price": 6343,
+    "priceText": "৳6,343",
+    "category": "Gifts",
+    "subcategory": "Unilever Gift Hampers",
+    "description": "POND'S Age Miracle gift set with 100 g face wash, 50 g day cream, and 50 g action night cream, finished with a red ribbon. Free greeting card included.",
+    "variations": [],
+    "image": "assets/products/ms-106-for-the-caring-one.webp",
+    "source": "upoharbd-unilever-gift-hampers"
+  },
+  {
     "id": "baatighar-ha-42152",
     "slug": "ms-002-chocolate-bouquet-kitkat",
     "name": "মেঘ বলেছে যাব যাব",

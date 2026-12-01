@@ -64,6 +64,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [foodSearchQuery, setFoodSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
+  const [activeSubcategory, setActiveSubcategory] = useState('All');
   const [activeOccasion, setActiveOccasion] = useState('All');
   const [activeBudget, setActiveBudget] = useState('All Budgets');
   const [sortBy, setSortBy] = useState('featured');
@@ -86,6 +87,7 @@ export default function App() {
     const q = searchQuery.trim().toLowerCase();
     let list = productsData.filter((p) => {
       const matchCat = activeCategory === 'All' ? p.category !== 'Books' : p.category === activeCategory;
+      const matchSubcategory = activeCategory !== 'Gifts' || activeSubcategory === 'All' || p.subcategory === activeSubcategory;
       const matchQuery =
         !q ||
         String(p.name || '').toLowerCase().includes(q) ||
@@ -100,7 +102,7 @@ export default function App() {
           (activeBudget === '৳1,000 – ৳2,000' && price >= 1000 && price <= 2000) ||
           (activeBudget === '৳2,000+' && price > 2000)
         ));
-      return matchCat && matchQuery && matchOccasion && matchBudget;
+      return matchCat && matchSubcategory && matchQuery && matchOccasion && matchBudget;
     });
 
     if (sortBy === 'price-asc') {
@@ -115,11 +117,17 @@ export default function App() {
       });
     }
     return list;
-  }, [searchQuery, activeCategory, activeOccasion, activeBudget, sortBy]);
+  }, [searchQuery, activeCategory, activeSubcategory, activeOccasion, activeBudget, sortBy]);
+
+  const handleCategorySelect = (category) => {
+    setActiveCategory(category);
+    setActiveSubcategory('All');
+  };
 
   const clearFilters = () => {
     setSearchQuery('');
     setActiveCategory('All');
+    setActiveSubcategory('All');
     setActiveOccasion('All');
     setActiveBudget('All Budgets');
   };
@@ -258,9 +266,9 @@ export default function App() {
         searchQuery={activeView === 'food-cart' ? foodSearchQuery : searchQuery}
         onSearchChange={activeView === 'food-cart' ? setFoodSearchQuery : setSearchQuery}
         activeCategory={activeCategory}
-        onCategorySelect={setActiveCategory}
+        onCategorySelect={handleCategorySelect}
         activeView={activeView}
-        onCatalogSelect={() => { setActiveView('catalog'); if (activeCategory === 'Books') setActiveCategory('All'); }}
+        onCatalogSelect={() => { setActiveView('catalog'); if (activeCategory === 'Books') handleCategorySelect('All'); else setActiveSubcategory('All'); }}
         onFoodCartSelect={() => setActiveView('food-cart')}
         onGiftCardsSelect={() => setActiveView('gift-cards')}
         cartCount={cartCount}
@@ -285,7 +293,7 @@ export default function App() {
             searchQuery={searchQuery}
             onSelectProduct={handleSelectProduct}
             onAddToCart={handleAddToCart}
-            onBackToCatalog={() => setActiveCategory('All')}
+            onBackToCatalog={() => handleCategorySelect('All')}
           />
         ) : (
           <>
@@ -314,13 +322,32 @@ export default function App() {
                 ))}
               </div>
             </div>
+            {activeCategory === 'Gifts' && (
+              <div className="flex flex-wrap items-center gap-2" aria-label="Filter Gifts by subcategory">
+                <span className="text-xs font-semibold uppercase tracking-wide text-muted">Gift subcategory</span>
+                {[
+                  { label: 'All Gifts', value: 'All' },
+                  { label: 'Unilever Gift Hampers', value: 'Unilever Gift Hampers' },
+                ].map(({ label, value }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => setActiveSubcategory(value)}
+                    aria-pressed={activeSubcategory === value}
+                    className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${activeSubcategory === value ? 'border-brand bg-surfaceSoft text-brand' : 'border-borderLight bg-white text-rich hover:border-brand hover:text-brand'}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Toolbar */}
           <div className="flex flex-col gap-4 border-b border-borderLight pb-4 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="text-2xl font-bold text-[#1e1e1e]">
-                {activeCategory === 'All' ? 'All Gift Collections' : activeCategory}
+                {activeCategory === 'Gifts' && activeSubcategory !== 'All' ? activeSubcategory : activeCategory === 'All' ? 'All Gift Collections' : activeCategory}
               </h2>
               <p className="text-xs text-muted mt-0.5">
                 Showing {filteredProducts.length} of {productsData.filter((p) => p.category !== 'Books').length} gifts
@@ -330,12 +357,12 @@ export default function App() {
             <div className="flex flex-wrap items-center gap-2">
               {/* Mobile/Quick Category Pills */}
               <div className="flex flex-wrap gap-1.5 md:hidden">
-                {CATEGORIES.map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setActiveCategory(cat)}
-                    className={`rounded-[4px] px-2.5 py-1 text-xs font-bold uppercase ${
+                  {CATEGORIES.map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => handleCategorySelect(cat)}
+                      className={`rounded-[4px] px-2.5 py-1 text-xs font-bold uppercase ${
                       activeCategory === cat
                         ? 'bg-brand text-white'
                         : 'bg-surfaceSoft text-black'
@@ -375,7 +402,7 @@ export default function App() {
               </button>
             </div>
           ) : (
-            <CatalogShelfGrid products={filteredProducts} categories={CATEGORIES.filter((c) => c !== 'Books')} activeCategory={activeCategory} searchQuery={searchQuery} activeBudget={activeBudget} onCategorySelect={setActiveCategory} onSelectProduct={handleSelectProduct} onAddToCart={handleAddToCart} />
+            <CatalogShelfGrid products={filteredProducts} categories={CATEGORIES.filter((c) => c !== 'Books')} activeCategory={activeCategory} searchQuery={searchQuery} activeBudget={activeBudget} onCategorySelect={handleCategorySelect} onSelectProduct={handleSelectProduct} onAddToCart={handleAddToCart} />
           )}
         </section>
 
