@@ -23,8 +23,32 @@ const FAQS = [
   },
 ];
 
+const OVERSEAS_FAQS = [
+  {
+    q: 'Can I send gifts to Bangladesh from the USA, UK, Canada, Australia, or UAE?',
+    a: 'Yes. You can order effortlessly from anywhere in the world through our website or WhatsApp (+880 1814-790752). We curate and deliver fresh cakes, flowers, and custom hampers directly to your loved ones across Bangladesh.',
+  },
+  {
+    q: 'Which cities and areas do you deliver to?',
+    a: 'We deliver directly in Dhaka City, Chattogram, and Sylhet (same-day branch delivery \u09F3999). For all other districts across Bangladesh, we offer 1-3 day nationwide delivery (by courier), or same-day delivery by covering a team member\'s round-trip travel cost.',
+  },
+  {
+    q: 'How do daily and midnight hour delivery slots work?',
+    a: 'In Dhaka, daily delivery runs from 2:00 PM to 10:00 PM (\u09F3250), and surprise delivery at the stroke of the midnight hour is \u09F3400. Same-day delivery in Chattogram and Sylhet is \u09F3999.',
+  },
+  {
+    q: 'How can I pay when ordering from abroad?',
+    a: 'We support bKash, local bank transfers, and convenient global payment options for customers ordering from abroad. Tap "Order via WhatsApp" on any gift and our team will share the quickest payment option for your country.',
+  },
+  {
+    q: 'Will I receive photo confirmation before delivery?',
+    a: 'Yes. We send photos of your customized cake, floral bouquet, or gift hamper on WhatsApp before dispatch so you can verify quality with complete peace of mind\u2014even from miles away.',
+  },
+];
+
 export default function MidnightGeoSection() {
-  const [openIdx, setOpenIdx] = useState(0);
+  const [openIdx, setOpenIdx] = useState(null);
+  const [faqTab, setFaqTab] = useState('dhaka');
 
   return (
     <section
@@ -56,11 +80,29 @@ export default function MidnightGeoSection() {
 
         {/* Interactive FAQ Accordion (#2) */}
         <div className="lg:col-span-7">
-          <h2 className="text-xl md:text-2xl font-bold text-[#1e1e1e]">
-            Frequently Asked Questions
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-xl md:text-2xl font-bold text-[#1e1e1e]">
+              Frequently Asked Questions
+            </h2>
+            <div className="inline-flex rounded-full border border-borderLight bg-neutral-100 p-1 text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => { setFaqTab('dhaka'); setOpenIdx(null); }}
+                className={`rounded-full px-3 py-1.5 transition ${faqTab === 'dhaka' ? 'bg-white text-[#1e1e1e] shadow-sm' : 'text-neutral-600 hover:text-neutral-900'}`}
+              >
+                Dhaka Delivery
+              </button>
+              <button
+                type="button"
+                onClick={() => { setFaqTab('overseas'); setOpenIdx(null); }}
+                className={`rounded-full px-3 py-1.5 transition ${faqTab === 'overseas' ? 'bg-white text-[#1e1e1e] shadow-sm' : 'text-neutral-600 hover:text-neutral-900'}`}
+              >
+                From Overseas
+              </button>
+            </div>
+          </div>
           <div className="mt-4 divide-y divide-borderLight/70 rounded-2xl border border-borderLight bg-white">
-            {FAQS.map((item, idx) => {
+            {(faqTab === 'dhaka' ? FAQS : OVERSEAS_FAQS).map((item, idx) => {
               const isOpen = openIdx === idx;
               return (
                 <div key={item.q} className="p-4">
