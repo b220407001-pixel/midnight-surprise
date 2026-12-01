@@ -1,28 +1,23 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 
 const REVIEW_URL = 'https://g.page/r/CQhbo92B1CizEAI/review';
-const API_URL = 'https://midnight-surprise.vercel.app/api/google-reviews';
+const WIDGET_ID = 'featurable-8b70865a-0f5d-467a-84b5-72172dd29692';
+const SCRIPT_SRC = 'https://featurable.com/assets/bundle.js';
 
 export default function GoogleReviews() {
-  const [data, setData] = useState({ rating: null, total: 0, reviews: [] });
-
   useEffect(() => {
-    let active = true;
-    fetch(API_URL)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((json) => {
-        if (active && json && Array.isArray(json.reviews)) {
-          setData(json);
-        }
-      })
-      .catch(() => {});
-    return () => { active = false; };
+    if (document.querySelector(`script[src="${SCRIPT_SRC}"]`)) return;
+    const s = document.createElement('script');
+    s.src = SCRIPT_SRC;
+    s.defer = true;
+    s.charset = 'UTF-8';
+    document.body.appendChild(s);
   }, []);
 
   return (
     <section className="max-w-5xl mx-auto px-4 pt-6 pb-2">
       <div className="rounded-2xl bg-white p-5 md:p-6 shadow-sm border border-[#F5DCE3]">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-[#FDF2F5] flex items-center justify-center shrink-0">
               <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
@@ -33,19 +28,8 @@ export default function GoogleReviews() {
               </svg>
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-base md:text-lg font-bold text-neutral-900">Google Customer Reviews</h2>
-                {data.rating && (
-                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-                    {Number(data.rating).toFixed(1)} &#9733; ({data.total})
-                  </span>
-                )}
-              </div>
-              <p className="text-xs text-neutral-500">
-                {data.reviews.length > 0
-                  ? 'Verified feedback from Midnight Surprise customers on Google'
-                  : 'Verified on Google · Ordered from us? Share your surprise story on Google'}
-              </p>
+              <h2 className="text-base md:text-lg font-bold text-neutral-900">Google Customer Reviews</h2>
+              <p className="text-xs text-neutral-500">Verified reviews from Midnight Surprise customers on Google</p>
             </div>
           </div>
 
@@ -60,22 +44,7 @@ export default function GoogleReviews() {
           </a>
         </div>
 
-        {data.reviews.length > 0 && (
-          <div className="mt-4 pt-4 border-t border-neutral-100 grid grid-cols-1 md:grid-cols-3 gap-3">
-            {data.reviews.slice(0, 6).map((rev, idx) => (
-              <div key={idx} className="rounded-xl bg-[#FDF2F5]/60 p-3.5 border border-[#F5DCE3]/70 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="text-xs font-bold text-neutral-900 truncate">{rev.author}</span>
-                    <span className="text-xs text-amber-500 shrink-0">{'&#9733;'.repeat(Math.round(rev.rating || 5)).replace(/&#9733;/g, '★')}</span>
-                  </div>
-                  <p className="text-xs text-neutral-700 leading-relaxed line-clamp-4">{rev.text}</p>
-                </div>
-                {rev.time && <p className="text-[11px] text-neutral-400 mt-2">{rev.time}</p>}
-              </div>
-            ))}
-          </div>
-        )}
+        <div id={WIDGET_ID} data-featurable-async="" />
       </div>
     </section>
   );
