@@ -1,23 +1,42 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const REVIEW_URL = 'https://g.page/r/CQhbo92B1CizEAI/review';
 const WIDGET_ID = 'featurable-8b70865a-0f5d-467a-84b5-72172dd29692';
 const SCRIPT_SRC = 'https://featurable.com/assets/bundle.js';
 
 export default function GoogleReviews() {
+  const widgetRef = useRef(null);
+  const [hasRealReviews, setHasRealReviews] = useState(false);
+
   useEffect(() => {
-    if (document.querySelector(`script[src="${SCRIPT_SRC}"]`)) return;
-    const s = document.createElement('script');
-    s.src = SCRIPT_SRC;
-    s.defer = true;
-    s.charset = 'UTF-8';
-    document.body.appendChild(s);
+    const el = widgetRef.current;
+    const checkReviews = () => {
+      if (!el) return;
+      const text = (el.textContent || '').trim();
+      const isDummy = /EXAMPLE REVIEW/i.test(text);
+      setHasRealReviews(text.length > 40 && !isDummy);
+    };
+
+    const observer = new MutationObserver(checkReviews);
+    if (el) observer.observe(el, { childList: true, subtree: true, characterData: true });
+
+    if (!document.querySelector(`script[src="${SCRIPT_SRC}"]`)) {
+      const s = document.createElement('script');
+      s.src = SCRIPT_SRC;
+      s.defer = true;
+      s.charset = 'UTF-8';
+      document.body.appendChild(s);
+    } else {
+      checkReviews();
+    }
+
+    return () => observer.disconnect();
   }, []);
 
   return (
     <section className="max-w-5xl mx-auto px-4 pt-6 pb-2">
       <div className="rounded-2xl bg-white p-5 md:p-6 shadow-sm border border-[#F5DCE3]">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-[#FDF2F5] flex items-center justify-center shrink-0">
               <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
@@ -29,7 +48,11 @@ export default function GoogleReviews() {
             </div>
             <div>
               <h2 className="text-base md:text-lg font-bold text-neutral-900">Google Customer Reviews</h2>
-              <p className="text-xs text-neutral-500">Verified reviews from Midnight Surprise customers on Google</p>
+              <p className="text-xs text-neutral-500">
+                {hasRealReviews
+                  ? 'Verified reviews from Midnight Surprise customers on Google'
+                  : 'Verified on Google · Ordered from us? Be among the first to leave a Google review'}
+              </p>
             </div>
           </div>
 
@@ -44,7 +67,12 @@ export default function GoogleReviews() {
           </a>
         </div>
 
-        <div id={WIDGET_ID} data-featurable-async="" />
+        <div
+          ref={widgetRef}
+          id={WIDGET_ID}
+          data-featurable-async=""
+          className={hasRealReviews ? 'mt-4 pt-4 border-t border-neutral-100' : 'hidden'}
+        />
       </div>
     </section>
   );
