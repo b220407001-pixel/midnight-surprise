@@ -1,5 +1,19 @@
 [
   {
+    "id": "ms-combo-sunflower-bouquet-cake",
+    "slug": "ms-combo-sunflower-bouquet-cake",
+    "name": "Sunflower Bouquet & Minimalist Birthday Cake Combo",
+    "price": 2600,
+    "priceText": "৳2,600",
+    "category": "Gifts",
+    "subcategory": "Cake & Flower Combos",
+    "tag": "Romantic",
+    "description": "Bright yellow-wrapped sunflower and baby's breath bouquet paired with a custom minimalist white birthday cake and greeting card — perfect for a sweet midnight surprise.",
+    "variations": [],
+    "image": "assets/products/ms-combo-sunflower-bouquet-cake.jpg",
+    "source": "midnight-surprise-manual"
+  },
+  {
     "id": "ms-luxury-grand-hamper-12000",
     "slug": "ms-luxury-grand-hamper-12000",
     "name": "Designer Cake, Lily Bouquet & Indoor Plants Luxury Combo",
