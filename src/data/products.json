@@ -6429,5 +6429,83 @@
     "image": "assets/products/baatighar-ha-42152.jpg",
     "source": "cached-catalog",
     "originalPrice": 3500
+  },
+  {
+    "id": "ms-facebook-2092335788242730",
+    "slug": "sunny-sunflower-mini-bouquet",
+    "name": "Sunny Sunflower Mini Bouquet",
+    "price": 999,
+    "priceText": "৳999",
+    "category": "Flowers",
+    "subcategory": "",
+    "tag": "",
+    "description": "A cheerful yellow wrap of sunflowers and baby's breath for a simple, sunny surprise.",
+    "variations": [],
+    "image": "assets/products/ms-facebook-2092335788242730.jpg"
+  },
+  {
+    "id": "ms-facebook-2080440326098943",
+    "slug": "scarlet-birthday-balloon-rose-surprise",
+    "name": "Scarlet Birthday Balloon & Rose Surprise",
+    "price": 5500,
+    "priceText": "৳5,500",
+    "category": "Combos",
+    "subcategory": "",
+    "tag": "",
+    "description": "A red birthday balloon paired with fresh red flowers and a cheerful mix of small gifts.",
+    "variations": [],
+    "image": "assets/products/ms-facebook-2080440326098943.jpg"
+  },
+  {
+    "id": "ms-facebook-2080440266098949",
+    "slug": "pink-gold-balloon-birthday-cake-combo",
+    "name": "Pink & Gold Balloon Birthday Cake Combo",
+    "price": 5500,
+    "priceText": "৳5,500",
+    "category": "Combos",
+    "subcategory": "",
+    "tag": "",
+    "description": "A festive display of pink and gold balloons with a birthday cake and sunflower accents.",
+    "variations": [],
+    "image": "assets/products/ms-facebook-2080440266098949.jpg"
+  },
+  {
+    "id": "ms-facebook-2080440156098960",
+    "slug": "pastel-floral-birthday-cake-arrangement",
+    "name": "Pastel Floral Birthday Cake Arrangement",
+    "price": 8500,
+    "priceText": "৳8,500",
+    "category": "Combos",
+    "subcategory": "",
+    "tag": "",
+    "description": "A birthday cake surrounded by soft pink flowers and a personalized balloon for a graceful celebration.",
+    "variations": [],
+    "image": "assets/products/ms-facebook-2080440156098960.jpg"
+  },
+  {
+    "id": "ms-facebook-2080440146098961",
+    "slug": "gold-and-black-birthday-flower-gift-set",
+    "name": "Gold & Black Birthday Flower Gift Set",
+    "price": 7500,
+    "priceText": "৳7,500",
+    "category": "Combos",
+    "subcategory": "",
+    "tag": "",
+    "description": "A striking black-and-gold balloon arrangement with flowers, cake, and thoughtful birthday gifts.",
+    "variations": [],
+    "image": "assets/products/ms-facebook-2080440146098961.jpg"
+  },
+  {
+    "id": "ms-facebook-2064803054329337",
+    "slug": "grand-heart-balloon-birthday-surprise",
+    "name": "Grand Heart Balloon Birthday Surprise",
+    "price": 11500,
+    "priceText": "৳11,500",
+    "category": "Combos",
+    "subcategory": "",
+    "tag": "",
+    "description": "A deluxe birthday display of red heart balloons, dark accent balloons, flowers, and a cake.",
+    "variations": [],
+    "image": "assets/products/ms-facebook-2064803054329337.jpg"
   }
 ]

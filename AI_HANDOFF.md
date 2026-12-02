@@ -22,10 +22,10 @@ This document gives any AI coding agent (Manus, Grok, Claude, ChatGPT, Cursor, A
 
 | File | Purpose |
 |---|---|
-| `src/data/products.json` | Master product catalog (currently 94 real products). |
+| `src/data/products.json` | Master product catalog (currently 411 products). |
 | `public/assets/products/` | Local compressed `.webp` product images. |
 | `public/assets/brand/` | Brand logo, cover banner (`cover-banner.jpg`), founder photo (`founder-delivery.webp`). |
-| `src/components/Header.jsx` | Top bar, search, category navigation, and cart badge. |
+| `src/components/Header.jsx` | Top bar, search, and cart badge. |
 | `src/components/Hero.jsx` | 2-column split hero (left: CTA card, right: full uncropped `cover-banner.jpg`) + 3-column trust strip. |
 | `src/components/FounderSection.jsx` | `#about` section below Hero (`Surprise Gifts Delivered at Midnight` + founder photo). |
 | `src/components/CheckoutModal.jsx` | Checkout form, manual payment selector (bKash / Nagad / Eastern Bank PLC with Copy buttons), TrxID field, client-side Canvas-compressed payment screenshot upload (`maxWidth: 1200`, JPEG `0.75`), and WhatsApp fallback (`+8801814790752`). |
