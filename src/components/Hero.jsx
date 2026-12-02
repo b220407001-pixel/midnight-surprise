@@ -34,15 +34,7 @@ export default function Hero({ productCount = 0 }) {
                 <span>Shop All {productCount} Gifts</span>
                   <ArrowRight className="h-4 w-4" />
                 </a>
-                <a
-                  href={buildWhatsAppLink('Hello Midnight Surprise! I would like to order a gift for delivery in Bangladesh.')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 rounded-[4px] border-2 border-rich bg-white px-5 text-sm font-bold uppercase tracking-wide text-rich transition-colors hover:bg-rich hover:text-white"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Order via WhatsApp</span>
-                </a>
+                
               </div>
             </div>
 
