@@ -1,5 +1,33 @@
 [
   {
+    "id": "ms-combo-royal-feast-hamper",
+    "slug": "ms-combo-royal-feast-hamper",
+    "name": "Royal Cake, Kacchi, Chocolates & Bouquet Hamper",
+    "price": 7500,
+    "priceText": "৳7,500",
+    "category": "Gifts",
+    "subcategory": "Luxury Gift Hampers",
+    "tag": "Luxury",
+    "description": "Grand celebration hamper featuring a chocolate birthday cake, Sultan's Dine kacchi box, fresh rose bouquet, assorted chocolate baskets, and drinks.",
+    "variations": [],
+    "image": "assets/products/ms-combo-royal-feast-hamper.jpg",
+    "source": "midnight-surprise-manual"
+  },
+  {
+    "id": "ms-combo-aarong-saree-cake",
+    "slug": "ms-combo-aarong-saree-cake",
+    "name": "Aarong Saree, Bangles & Cake Surprise Combo",
+    "price": 4900,
+    "priceText": "৳4,900",
+    "category": "Gifts",
+    "subcategory": "Fashion & Cake Combos",
+    "tag": "Special Gift",
+    "description": "Thoughtful surprise combo featuring an Aarong saree, matching bangles, jewelry, and a rich chocolate cake — perfect for apologies, birthdays, or anniversaries.",
+    "variations": [],
+    "image": "assets/products/ms-combo-aarong-saree-cake.jpg",
+    "source": "midnight-surprise-manual"
+  },
+  {
     "id": "ms-combo-signature-2200",
     "slug": "ms-combo-signature-2200",
     "name": "Midnight Signature Surprise Combo",
