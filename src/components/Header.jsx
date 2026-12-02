@@ -64,18 +64,18 @@ export default function Header({
         {/* Main Utility Row */}
         <div className="border-b border-borderLight">
           <div className="mx-auto flex h-[68px] md:h-[76px] max-w-container items-center justify-between gap-3 px-4">
-            {/* Left: Mobile Menu + Brand Logo */}
-            <div className="flex items-center gap-2.5 shrink-0">
+            {/* Left: Mobile Menu + DBID Badge + Location */}
+            <div className="flex flex-1 items-center gap-2.5 min-w-0">
               <button
                 type="button"
                 onClick={() => setDrawerOpen(true)}
-                className="md:hidden p-1.5 text-rich hover:text-brand"
+                className="md:hidden p-1.5 text-rich hover:text-brand shrink-0"
                 aria-label="Open menu"
               >
                 <Menu className="h-6 w-6" />
               </button>
               <div
-                className="hidden lg:flex items-center gap-2.5 h-12 md:h-14 rounded-xl border border-brand/25 bg-brand/5 px-3 text-left shrink-0 mr-2"
+                className="hidden lg:flex items-center gap-2.5 h-12 md:h-14 rounded-xl border border-brand/25 bg-brand/5 px-3 text-left shrink-0"
                 title="Verified by Ministry of Commerce, Government of Bangladesh"
               >
                 <img
@@ -92,48 +92,49 @@ export default function Header({
                   </span>
                 </div>
               </div>
-              <a href="#top" className="flex items-center gap-2.5">
-                <img
-                  src="assets/brand/logo.jpg"
-                  alt="Midnight Surprise Logo"
-                  className="h-12 w-12 md:h-14 md:w-14 rounded-full object-cover border border-brand/20 shadow-sm"
-                />
-                <div className="leading-tight">
-                  <span className="block text-lg md:text-2xl font-extrabold tracking-tight text-rich">
-                    Midnight Surprise
-                  </span>
-                  <span className="hidden sm:block text-[11px] md:text-xs font-medium tracking-wide text-brand/85">We deliver pure happiness</span>
-                </div>
-              </a>
+              <div className="hidden xl:block">
+                <DeliveryLocationSelector />
+              </div>
             </div>
 
-            <DeliveryLocationSelector />
-
-            {/* Center: Pill Search Bar (Desktop & Tablet) */}
-            <form
-              onSubmit={handleSearchSubmit}
-              className="hidden md:flex flex-1 max-w-md mx-4"
-            >
-              <div className="relative flex w-full items-center">
-                <input
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => onSearchChange(e.target.value)}
-                  placeholder="Search cakes, flowers, chocolate hampers..."
-                  className="h-10 w-full rounded-[35px] border-2 border-brand pl-4 pr-12 text-sm text-rich placeholder:text-muted focus:outline-none focus:border-brand-hover"
-                />
-                <button
-                  type="submit"
-                  aria-label="Search products"
-                  className="absolute right-1 flex h-8 w-8 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-hover transition-colors"
-                >
-                  <Search className="h-4 w-4" />
-                </button>
+            {/* Center: Brand Logo & Name */}
+            <a href="#top" className="flex items-center gap-2.5 shrink-0">
+              <img
+                src="assets/brand/logo.jpg"
+                alt="Midnight Surprise Logo"
+                className="h-12 w-12 md:h-14 md:w-14 rounded-full object-cover border border-brand/20 shadow-sm"
+              />
+              <div className="leading-tight">
+                <span className="block text-lg md:text-2xl font-extrabold tracking-tight text-rich">
+                  Midnight Surprise
+                </span>
+                <span className="hidden sm:block text-[11px] md:text-xs font-medium tracking-wide text-brand/85">We deliver pure happiness</span>
               </div>
-            </form>
+            </a>
 
-            {/* Right: WhatsApp & Cart */}
-            <div className="flex items-center gap-3 shrink-0">
+            {/* Right: Search, WhatsApp & Cart */}
+            <div className="flex flex-1 items-center justify-end gap-2.5 min-w-0">
+              <form
+                onSubmit={handleSearchSubmit}
+                className="hidden md:flex flex-1 max-w-[220px] xl:max-w-[260px]"
+              >
+                <div className="relative flex w-full items-center">
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => onSearchChange(e.target.value)}
+                    placeholder="Search gifts..."
+                    className="h-10 w-full rounded-[35px] border-2 border-brand pl-4 pr-11 text-sm text-rich placeholder:text-muted focus:outline-none focus:border-brand-hover"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Search products"
+                    className="absolute right-1 flex h-8 w-8 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-hover transition-colors"
+                  >
+                    <Search className="h-4 w-4" />
+                  </button>
+                </div>
+              </form>
               <a
                 href={buildWhatsAppLink('Hello Midnight Surprise! I would like to place an order.')}
                 target="_blank"
