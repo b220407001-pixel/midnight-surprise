@@ -47,7 +47,7 @@ function FacebookPageCard() {
               Midnight Surprise
             </h3>
             <p className="mt-1 text-xs text-muted">
-              <strong className="font-bold text-rich">27.5K+</strong> followers
+              <strong className="font-bold text-rich">77K+</strong> followers
             </p>
           </div>
         </div>
