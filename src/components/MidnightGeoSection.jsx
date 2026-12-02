@@ -58,23 +58,13 @@ export default function MidnightGeoSection() {
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Rich Content Guide (#5) */}
         <article className="lg:col-span-5">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-[#c2185b]">
-            Dhaka Midnight Gift Guide
-          </p>
-          <h2 className="mt-1.5 text-xl md:text-2xl font-bold text-[#1e1e1e]">
-            Best Midnight Birthday &amp; Surprise Ideas in Dhaka
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#444]">
-            Planning a last-minute 12:00 AM birthday surprise in Dhaka? Pair a fresh celebration
-            cake with a flower bouquet, a signature perfume from our <strong>Men</strong> &amp;{' '}
-            <strong>Gifts</strong> collection, or a classic Humayun Ahmed book from{' '}
-            <strong>Books</strong>. For late-night cravings or group celebrations, explore our{' '}
-            <strong>Food Cart</strong> featuring platters, biryani, and daily essentials.
+          <p className="text-sm md:text-base text-neutral-600 leading-relaxed">
+            Every package at Midnight Surprise can be tailored to your preference&mdash;change the design, shape, or color anytime (package item quantities remain fixed). Mix and match items across different packages into one custom combo, send us a reference design from any other shop to recreate, or have our team shop from your preferred store and add those items directly into your surprise combo.
           </p>
           <ul className="mt-4 space-y-1.5 text-xs text-[#555]">
-            <li>&#10003; Same-night 12:00 AM delivery across Dhaka City (since 2020)</li>
-            <li>&#10003; Direct WhatsApp confirmation at +880 1814-790752</li>
-            <li>&#10003; Custom gift notes &amp; curated combos for every budget</li>
+            <li>&#10003; Change design, shape &amp; color on any package (fixed quantities)</li>
+            <li>&#10003; Mix &amp; match items from different packages into a custom combo</li>
+            <li>&#10003; Recreate any shop&apos;s design or add items shopped from your favorite store</li>
           </ul>
         </article>
 
