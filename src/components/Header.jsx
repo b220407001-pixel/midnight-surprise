@@ -74,6 +74,17 @@ export default function Header({
               >
                 <Menu className="h-6 w-6" />
               </button>
+              <div
+                className="hidden lg:flex flex-col justify-center rounded-lg border border-brand/20 bg-brand/5 px-2.5 py-1 text-left leading-tight shrink-0 mr-1"
+                title="Verified by Ministry of Commerce, Government of Bangladesh"
+              >
+                <span className="text-[9px] font-bold uppercase tracking-wider text-brand">
+                  Ministry of Commerce
+                </span>
+                <span className="text-[11px] font-extrabold text-rich tracking-wide">
+                  DBID: 811871874
+                </span>
+              </div>
               <a href="#top" className="flex items-center gap-2.5">
                 <img
                   src="assets/brand/logo.jpg"
