@@ -1,5 +1,19 @@
 [
   {
+    "id": "ms-luxury-grand-hamper-12000",
+    "slug": "ms-luxury-grand-hamper-12000",
+    "name": "Royal Grand Luxury Surprise Hamper",
+    "price": 12000,
+    "priceText": "৳12,000",
+    "category": "Gifts",
+    "subcategory": "Luxury Gift Hampers",
+    "tag": "Luxury",
+    "description": "Exclusive flagship Midnight Surprise luxury hamper curated for grand celebrations, anniversaries, and VIP gifting.",
+    "variations": [],
+    "image": "assets/products/ms-luxury-grand-hamper-12000.jpg",
+    "source": "midnight-surprise-manual"
+  },
+  {
     "id": "ms-bouquet-black-gold-chocolate",
     "slug": "ms-bouquet-black-gold-chocolate",
     "name": "Black & Gold Imported Chocolate Bouquet",
