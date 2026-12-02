@@ -1,5 +1,47 @@
 [
   {
+    "id": "ms-combo-choco-roses",
+    "slug": "ms-combo-choco-roses",
+    "name": "Chocolate Cake & Roses Combo",
+    "price": 1000,
+    "priceText": "৳1,000",
+    "category": "Gifts",
+    "subcategory": "Cake & Flower Combos",
+    "tag": "Best Value",
+    "description": "Rich chocolate birthday cake paired with fresh red roses — a budget-friendly Midnight Surprise combo.",
+    "variations": [],
+    "image": "assets/products/ms-combo-choco-roses.jpg",
+    "source": "midnight-surprise-manual"
+  },
+  {
+    "id": "ms-combo-heart-cake-keychain",
+    "slug": "ms-combo-heart-cake-keychain",
+    "name": "Heart Cake, Roses & Keychain Combo",
+    "price": 1500,
+    "priceText": "৳1,500",
+    "category": "Gifts",
+    "subcategory": "Cake & Flower Combos",
+    "tag": "Romantic",
+    "description": "Heart-shaped red velvet/chocolate cake with fresh red roses and a custom wooden keychain.",
+    "variations": [],
+    "image": "assets/products/ms-combo-heart-cake-keychain.jpg",
+    "source": "midnight-surprise-manual"
+  },
+  {
+    "id": "ms-combo-choco-bouquet",
+    "slug": "ms-combo-choco-bouquet",
+    "name": "Chocolate Cake & Rose Bouquet Combo",
+    "price": 1500,
+    "priceText": "৳1,500",
+    "category": "Gifts",
+    "subcategory": "Cake & Flower Combos",
+    "tag": "Best Seller",
+    "description": "Classic chocolate cake paired with a neatly wrapped red rose bouquet — perfect for birthdays and anniversaries.",
+    "variations": [],
+    "image": "assets/products/ms-combo-choco-bouquet.jpeg",
+    "source": "midnight-surprise-manual"
+  },
+  {
     "id": "ms-001",
     "slug": "ms-001-flower-bouquet-with-chocolate",
     "name": "Flower bouquet With Chocolate",
