@@ -210,7 +210,7 @@ export default function BrandSections() {
             <img
               src="/assets/jnu-logo.png"
               alt="Jagannath University, Dhaka"
-              className="h-6 w-6 rounded-full bg-white p-0.5 object-contain shrink-0"
+              className="h-7 w-7 rounded-md bg-white p-0.5 object-contain shrink-0"
             />
             <span>Proudly operated by students of Jagannath University, Dhaka</span>
           </div>
