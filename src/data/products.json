@@ -1,5 +1,33 @@
 [
   {
+    "id": "ms-combo-grand-chocolate-snacks",
+    "slug": "ms-combo-grand-chocolate-snacks",
+    "name": "Grand Cake, Pringles & Chocolate Hamper",
+    "price": 5500,
+    "priceText": "৳5,500",
+    "category": "Gifts",
+    "subcategory": "Premium Gift Hampers",
+    "tag": "Premium",
+    "description": "Loaded celebration hamper featuring a chocolate cake, Pringles, KitKat, Snickers, and assorted treats — perfect for grand birthday surprises.",
+    "variations": [],
+    "image": "assets/products/ms-combo-grand-chocolate-snacks.jpg",
+    "source": "midnight-surprise-manual"
+  },
+  {
+    "id": "ms-combo-birthday-feast-cake",
+    "slug": "ms-combo-birthday-feast-cake",
+    "name": "Grand Birthday Feast & Cake Combo",
+    "price": 5000,
+    "priceText": "৳5,000",
+    "category": "Gifts",
+    "subcategory": "Food & Cake Combos",
+    "tag": "Party Special",
+    "description": "Complete birthday treat box with a chocolate birthday cake, BFC fried chicken, gourmet feast boxes, and drinks for a full midnight celebration.",
+    "variations": [],
+    "image": "assets/products/ms-combo-birthday-feast-cake.jpg",
+    "source": "midnight-surprise-manual"
+  },
+  {
     "id": "ms-combo-choco-roses",
     "slug": "ms-combo-choco-roses",
     "name": "Chocolate Cake & Roses Combo",
