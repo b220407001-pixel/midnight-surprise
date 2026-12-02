@@ -9,3 +9,5 @@ dist/
 fb-data/
 
 .tmp-fb-batch/
+.vercel
+.env*
