@@ -58,16 +58,50 @@ export default function MidnightGeoSection() {
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Rich Content Guide (#5) */}
         <article className="lg:col-span-5">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#D81B4A] mb-1.5">Customizable Surprise Packages</p>
-          <h2 className="text-xl md:text-2xl font-bold text-neutral-900 mb-3">Fully Customizable Gifts &amp; Personal Shopping</h2>
-          <p className="text-sm text-neutral-600 leading-relaxed mb-4">
-            Every package at Midnight Surprise can be tailored to your preference&mdash;change the design, shape, or color anytime (package item quantities remain fixed). Mix and match items across different packages into one custom combo, send us a reference design from any other shop to recreate, or have our team shop from your preferred store and add those items directly into your surprise combo.
-          </p>
-          <ul className="mt-4 space-y-1.5 text-xs text-[#555]">
-            <li>&#10003; Change design, shape &amp; color on any package (fixed quantities)</li>
-            <li>&#10003; Mix &amp; match items from different packages into a custom combo</li>
-            <li>&#10003; Recreate any shop&apos;s design or add items shopped from your favorite store</li>
-          </ul>
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <p className="text-[11px] font-bold uppercase tracking-widest text-[#D81B4A]">Quick Price Cheat Sheet</p>
+            <span className="text-[11px] font-semibold text-neutral-500">Min. &#2547;1,500 (Dhaka)</span>
+          </div>
+          <h2 className="text-lg md:text-xl font-bold text-neutral-900 mb-3">Birthday Gift Price Guide (BD)</h2>
+          <div className="grid grid-cols-2 gap-2 text-[11px] leading-tight">
+            <div className="rounded-lg bg-[#FDF2F5] px-2.5 py-2">
+              <div className="font-semibold text-neutral-900">Cakes (500g / 1Kg)</div>
+              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,500 &ndash; &#2547;6,500+</div>
+            </div>
+            <div className="rounded-lg bg-[#FDF2F5] px-2.5 py-2">
+              <div className="font-semibold text-neutral-900">Flower Box / Bouquet</div>
+              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,200 &ndash; &#2547;8,500+</div>
+            </div>
+            <div className="rounded-lg bg-[#FDF2F5] px-2.5 py-2">
+              <div className="font-semibold text-neutral-900">Chocolate &amp; Hampers</div>
+              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;2,000 &ndash; &#2547;12,000+</div>
+            </div>
+            <div className="rounded-lg bg-[#FDF2F5] px-2.5 py-2">
+              <div className="font-semibold text-neutral-900">Balloon Bouquet</div>
+              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;2,200 &ndash; &#2547;7,000+</div>
+            </div>
+            <div className="rounded-lg bg-[#FDF2F5] px-2.5 py-2">
+              <div className="font-semibold text-neutral-900">Teddy &amp; Photo Frame</div>
+              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;900 &ndash; &#2547;6,000+</div>
+            </div>
+            <div className="rounded-lg bg-[#FDF2F5] px-2.5 py-2">
+              <div className="font-semibold text-neutral-900">Watch &amp; Perfume</div>
+              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,600 &ndash; &#2547;13,000</div>
+            </div>
+            <div className="rounded-lg bg-[#FDF2F5] px-2.5 py-2">
+              <div className="font-semibold text-neutral-900">Wallet, Shirt &amp; Nivea</div>
+              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,200 &ndash; &#2547;6,000</div>
+            </div>
+            <div className="rounded-lg bg-[#FDF2F5] px-2.5 py-2">
+              <div className="font-semibold text-neutral-900">Digital Gift Cards</div>
+              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,570 &ndash; &#2547;10,990</div>
+            </div>
+          </div>
+          <div className="mt-3 pt-2.5 border-t border-neutral-100 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+            <a href="/birthday-gifts-dhaka/" className="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 hover:bg-[#D81B4A] hover:text-white transition-colors">Birthday Gifts Dhaka</a>
+            <a href="/midnight-delivery-dhaka/" className="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 hover:bg-[#D81B4A] hover:text-white transition-colors">12 AM Delivery</a>
+            <a href="/send-gifts-from-abroad/" className="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 hover:bg-[#D81B4A] hover:text-white transition-colors">From Abroad</a>
+          </div>
         </article>
 
         {/* Interactive FAQ Accordion (#2) */}

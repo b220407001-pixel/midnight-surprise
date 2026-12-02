@@ -150,53 +150,6 @@ export default function BrandSections() {
       </section>
 
       {/* Black Footer (matching giftrosesbd.com structure) */}
-            <section className="max-w-5xl mx-auto px-4 py-6">
-        <div className="rounded-2xl bg-white p-5 shadow-sm border border-[#F5DCE3]">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h2 className="text-base md:text-lg font-bold text-neutral-900">Birthday Gift Price Guide (BD)</h2>
-            <span className="text-xs font-semibold text-[#D81B4A]">Min. Order &#2547;1,500 (Dhaka)</span>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 text-xs">
-            <div className="rounded-xl bg-[#FDF2F5] px-3 py-2">
-              <div className="font-semibold text-neutral-900">Custom Cakes (500g/1Kg)</div>
-              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,500 &ndash; &#2547;6,500+</div>
-            </div>
-            <div className="rounded-xl bg-[#FDF2F5] px-3 py-2">
-              <div className="font-semibold text-neutral-900">Flower Box / Bouquet</div>
-              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,200 &ndash; &#2547;8,500+</div>
-            </div>
-            <div className="rounded-xl bg-[#FDF2F5] px-3 py-2">
-              <div className="font-semibold text-neutral-900">Chocolate &amp; Hampers</div>
-              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;2,000 &ndash; &#2547;12,000+</div>
-            </div>
-            <div className="rounded-xl bg-[#FDF2F5] px-3 py-2">
-              <div className="font-semibold text-neutral-900">Balloon Bouquet</div>
-              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;2,200 &ndash; &#2547;7,000+</div>
-            </div>
-            <div className="rounded-xl bg-[#FDF2F5] px-3 py-2">
-              <div className="font-semibold text-neutral-900">Teddy &amp; Photo Frame</div>
-              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;900 &ndash; &#2547;6,000+</div>
-            </div>
-            <div className="rounded-xl bg-[#FDF2F5] px-3 py-2">
-              <div className="font-semibold text-neutral-900">Watch &amp; Perfume</div>
-              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,600 &ndash; &#2547;13,000</div>
-            </div>
-            <div className="rounded-xl bg-[#FDF2F5] px-3 py-2">
-              <div className="font-semibold text-neutral-900">Wallet, Shirt &amp; Nivea Pack</div>
-              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,200 &ndash; &#2547;6,000</div>
-            </div>
-            <div className="rounded-xl bg-[#FDF2F5] px-3 py-2">
-              <div className="font-semibold text-neutral-900">Digital Gift Cards</div>
-              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,570 &ndash; &#2547;10,990</div>
-            </div>
-          </div>
-          <div className="mt-3 pt-3 border-t border-neutral-100 flex flex-wrap gap-2 text-xs font-semibold">
-            <a href="/birthday-gifts-dhaka/" className="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 hover:bg-[#D81B4A] hover:text-white transition-colors">Birthday Gifts Dhaka</a>
-            <a href="/midnight-delivery-dhaka/" className="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 hover:bg-[#D81B4A] hover:text-white transition-colors">12 AM Midnight Delivery</a>
-            <a href="/send-gifts-from-abroad/" className="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 hover:bg-[#D81B4A] hover:text-white transition-colors">Send Gifts from Abroad</a>
-          </div>
-        </div>
-      </section>
             <GoogleReviews />
       <footer className="bg-black text-white/80 py-3.5 border-t border-white/10">
         <div className="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3 text-xs">
