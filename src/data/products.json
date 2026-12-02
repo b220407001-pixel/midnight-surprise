@@ -1,5 +1,47 @@
 [
   {
+    "id": "ms-bouquet-black-gold-chocolate",
+    "slug": "ms-bouquet-black-gold-chocolate",
+    "name": "Black & Gold Imported Chocolate Bouquet",
+    "price": 3000,
+    "priceText": "৳3,000",
+    "category": "Gifts",
+    "subcategory": "Chocolate Bouquets",
+    "tag": "Best Seller",
+    "description": "Stylish black-and-gold wrapped bouquet loaded with Kinder Bueno, KitKat, Dairy Milk, and fresh red roses.",
+    "variations": [],
+    "image": "assets/products/ms-bouquet-black-gold-chocolate.jpg",
+    "source": "midnight-surprise-manual"
+  },
+  {
+    "id": "ms-tower-grand-chocolate-rose",
+    "slug": "ms-tower-grand-chocolate-rose",
+    "name": "Grand Multi-Tier Chocolate Tower & Rose Bouquet",
+    "price": 8500,
+    "priceText": "৳8,500",
+    "category": "Gifts",
+    "subcategory": "Luxury Gift Hampers",
+    "tag": "Luxury",
+    "description": "Showstopping multi-tier imported chocolate tower topped with fresh blooms, paired with a pink-wrapped red rose bouquet.",
+    "variations": [],
+    "image": "assets/products/ms-tower-grand-chocolate-rose.jpg",
+    "source": "midnight-surprise-manual"
+  },
+  {
+    "id": "ms-combo-rose-bouquet-bubble-balloon",
+    "slug": "ms-combo-rose-bouquet-bubble-balloon",
+    "name": "Luxury Red Rose Bouquet & Custom Bubble Balloon Box",
+    "price": 6500,
+    "priceText": "৳6,500",
+    "category": "Gifts",
+    "subcategory": "Flower & Balloon Combos",
+    "tag": "Romantic",
+    "description": "Grand black-wrapped red rose bouquet paired with a personalized clear bubble balloon and a white rose gift box.",
+    "variations": [],
+    "image": "assets/products/ms-combo-rose-bouquet-bubble-balloon.jpg",
+    "source": "midnight-surprise-manual"
+  },
+  {
     "id": "ms-combo-cake-burger-feast",
     "slug": "ms-combo-cake-burger-feast",
     "name": "Birthday Cake & Burger Feast Combo",
