@@ -1399,6 +1399,19 @@
     "originalPrice": 100000
   },
   {
+    "id": "ms-005",
+    "slug": "ms-005-300-red-rose-bouquet",
+    "name": "300 Red Rose Bouquet",
+    "price": 16500,
+    "priceText": "৳16,500 (was ৳20,000)",
+    "category": "Flowers",
+    "description": "Grand bouquet arranged with 300 fresh red roses wrapped in elegant presentation paper.",
+    "variations": [],
+    "image": "assets/products/ms-005-300-red-rose-bouquet.webp",
+    "source": "cached-catalog",
+    "originalPrice": 20000
+  },
+  {
     "id": "ms-006",
     "slug": "ms-006-sorry-flower-bouquet",
     "name": "\"Sorry\" Flower Bouquet",
@@ -6351,6 +6364,58 @@
     "variations": [],
     "image": "assets/products/ms-106-for-the-caring-one.webp",
     "source": "upoharbd-unilever-gift-hampers"
+  },
+  {
+    "id": "ms-facebook-2080440336098942",
+    "slug": "ms-facebook-2080440336098942-wifey-birthday-gift-tray",
+    "name": "Wifey Birthday Cake & Flower Surprise Tray",
+    "price": 5500,
+    "priceText": "৳5,500",
+    "category": "Combos",
+    "description": "A birthday gift tray with a pink cake, assorted chocolates, fresh flowers, and a Happy Birthday bubble balloon, styled as a Wifey-themed surprise.",
+    "variations": [],
+    "image": "assets/products/ms-facebook-2080440336098942.webp",
+    "source": "facebook-photos",
+    "originalPrice": null
+  },
+  {
+    "id": "ms-facebook-2080440256098950",
+    "slug": "ms-facebook-2080440256098950-pastel-floral-cake-balloon-tray",
+    "name": "Pastel Floral Cake & Balloon Celebration Tray",
+    "price": 6000,
+    "priceText": "৳6,000",
+    "category": "Combos",
+    "description": "A pastel floral celebration tray with a decorated cake, fresh roses and lilies, baby's breath, and a Happy Birthday bubble balloon.",
+    "variations": [],
+    "image": "assets/products/ms-facebook-2080440256098950.webp",
+    "source": "facebook-photos",
+    "originalPrice": null
+  },
+  {
+    "id": "ms-facebook-2092335678242741",
+    "slug": "ms-facebook-2092335678242741-my-love-blue-heart-cake",
+    "name": "My Love Blue Heart Birthday Cake",
+    "price": 1600,
+    "priceText": "৳1,600",
+    "category": "Cakes",
+    "description": "A round birthday cake with a blue heart decoration and a Happy Birthday my LOVE message, suited for a romantic birthday surprise.",
+    "variations": [],
+    "image": "assets/products/ms-facebook-2092335678242741.webp",
+    "source": "facebook-photos",
+    "originalPrice": null
+  },
+  {
+    "id": "ms-facebook-2076315589844750",
+    "slug": "ms-facebook-2076315589844750-red-rose-chocolate-bouquet-box",
+    "name": "Red Rose & Chocolate Bouquet Gift Box",
+    "price": 3500,
+    "priceText": "৳3,500",
+    "category": "Combos",
+    "description": "A gift-box arrangement of red roses and assorted chocolate bars, styled as a bouquet for a romantic surprise.",
+    "variations": [],
+    "image": "assets/products/ms-facebook-2076315589844750.webp",
+    "source": "facebook-photos",
+    "originalPrice": null
   },
   {
     "id": "baatighar-ha-42152",
