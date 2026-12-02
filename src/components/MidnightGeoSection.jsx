@@ -58,7 +58,9 @@ export default function MidnightGeoSection() {
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Rich Content Guide (#5) */}
         <article className="lg:col-span-5">
-          <p className="text-sm md:text-base text-neutral-600 leading-relaxed">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#D81B4A] mb-1.5">Customizable Surprise Packages</p>
+          <h2 className="text-xl md:text-2xl font-bold text-neutral-900 mb-3">Fully Customizable Gifts &amp; Personal Shopping</h2>
+          <p className="text-sm text-neutral-600 leading-relaxed mb-4">
             Every package at Midnight Surprise can be tailored to your preference&mdash;change the design, shape, or color anytime (package item quantities remain fixed). Mix and match items across different packages into one custom combo, send us a reference design from any other shop to recreate, or have our team shop from your preferred store and add those items directly into your surprise combo.
           </p>
           <ul className="mt-4 space-y-1.5 text-xs text-[#555]">

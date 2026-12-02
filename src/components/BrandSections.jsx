@@ -143,7 +143,7 @@ export default function BrandSections() {
               src="assets/brand/contact-feature.jpg"
               alt="Midnight Surprise Gift Delivery Arrangement"
               loading="lazy"
-              className="h-full max-h-[400px] w-full object-cover"
+              className="h-full max-h-[240px] rounded-xl w-full object-cover"
             />
           </div>
         </div>
@@ -198,33 +198,24 @@ export default function BrandSections() {
         </div>
       </section>
             <GoogleReviews />
-      <footer className="bg-black text-white py-6">
-        <div className="mx-auto max-w-container px-4">
-          {/* Quick Links */}
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-bold uppercase tracking-wider text-white/80">
+      <footer className="bg-black text-white/80 py-3.5 border-t border-white/10">
+        <div className="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <span>&copy; 2026 Midnight Surprise. All rights reserved.</span>
+          <div className="flex items-center gap-4 uppercase tracking-wider font-semibold text-[11px] text-white/90">
             <a href="#about" className="hover:text-white transition-colors">About Us</a>
             <a href="#policies" className="hover:text-white transition-colors">Delivery Policy</a>
             <a href="#contact" className="hover:text-white transition-colors">Contact</a>
           </div>
-
-          {/* Bottom Copyright Bar */}
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-white/15 pt-5 text-xs text-white/70">
-            <span>&copy; {new Date().getFullYear()} Midnight Surprise. All rights reserved.</span>
-            <span>Proudly operated by students of Jagannath University</span>
+          <div className="inline-flex items-center gap-2 text-white/90">
+            <img
+              src="/assets/jnu-logo.png"
+              alt="Jagannath University, Dhaka"
+              className="h-6 w-6 rounded-full bg-white p-0.5 object-contain shrink-0"
+            />
+            <span>Proudly operated by students of Jagannath University, Dhaka</span>
           </div>
         </div>
-            <div className="mt-4 pt-4 border-t border-white/10 text-center">
-        <a
-          href="https://g.page/r/CQhbo92B1CizEAI/review"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-[#D81B4A] px-4 py-1.5 text-xs font-semibold text-white transition-colors"
-        >
-          <span className="text-amber-400">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-          <span>Review us on Google</span>
-        </a>
-      </div>
-    </footer>
+      </footer>
 
       <FloatingSupportWidget />
     </>
