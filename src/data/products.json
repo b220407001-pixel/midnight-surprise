@@ -1399,19 +1399,6 @@
     "originalPrice": 100000
   },
   {
-    "id": "ms-005",
-    "slug": "ms-005-300-red-rose-bouquet",
-    "name": "300 Red Rose Bouquet",
-    "price": 16500,
-    "priceText": "৳16,500 (was ৳20,000)",
-    "category": "Flowers",
-    "description": "Grand bouquet arranged with 300 fresh red roses wrapped in elegant presentation paper.",
-    "variations": [],
-    "image": "assets/products/ms-005-300-red-rose-bouquet.webp",
-    "source": "cached-catalog",
-    "originalPrice": 20000
-  },
-  {
     "id": "ms-006",
     "slug": "ms-006-sorry-flower-bouquet",
     "name": "\"Sorry\" Flower Bouquet",
