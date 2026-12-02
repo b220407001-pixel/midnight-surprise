@@ -1,5 +1,19 @@
 [
   {
+    "id": "ms-combo-signature-2200",
+    "slug": "ms-combo-signature-2200",
+    "name": "Midnight Signature Surprise Combo",
+    "price": 2200,
+    "priceText": "৳2,200",
+    "category": "Gifts",
+    "subcategory": "Gift Combos",
+    "tag": "Popular",
+    "description": "Curated Midnight Surprise gift combo crafted for birthdays, anniversaries, and special celebrations.",
+    "variations": [],
+    "image": "assets/products/ms-combo-signature-2200.jpg",
+    "source": "midnight-surprise-manual"
+  },
+  {
     "id": "ms-combo-grand-chocolate-snacks",
     "slug": "ms-combo-grand-chocolate-snacks",
     "name": "Grand Cake, Pringles & Chocolate Hamper",
