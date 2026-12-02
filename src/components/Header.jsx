@@ -75,15 +75,22 @@ export default function Header({
                 <Menu className="h-6 w-6" />
               </button>
               <div
-                className="hidden lg:flex flex-col justify-center h-12 md:h-14 rounded-xl border border-brand/25 bg-brand/5 px-3.5 text-left leading-tight shrink-0 mr-2"
+                className="hidden lg:flex items-center gap-2.5 h-12 md:h-14 rounded-xl border border-brand/25 bg-brand/5 px-3 text-left shrink-0 mr-2"
                 title="Verified by Ministry of Commerce, Government of Bangladesh"
               >
-                <span className="text-[11px] font-bold uppercase tracking-wider text-brand">
-                  Ministry of Commerce
-                </span>
-                <span className="text-sm font-extrabold text-rich tracking-wide mt-0.5">
-                  DBID: 811871874
-                </span>
+                <img
+                  src="assets/brand/bd-gov-seal.svg"
+                  alt="Government of Bangladesh Seal"
+                  className="h-9 w-9 md:h-10 md:w-10 object-contain shrink-0"
+                />
+                <div className="flex flex-col justify-center leading-tight">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand">
+                    Ministry of Commerce
+                  </span>
+                  <span className="text-sm font-extrabold text-rich tracking-wide mt-0.5">
+                    DBID: 811871874
+                  </span>
+                </div>
               </div>
               <a href="#top" className="flex items-center gap-2.5">
                 <img
