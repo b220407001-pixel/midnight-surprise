@@ -34,8 +34,8 @@ export default function GoogleReviews() {
   }, []);
 
   return (
-    <section className="max-w-5xl mx-auto px-4 pt-6 pb-2">
-      <div className="rounded-2xl bg-white p-5 md:p-6 shadow-sm border border-[#F5DCE3]">
+    <section className="max-w-5xl mx-auto px-4 py-2.5">
+      <div className="rounded-2xl bg-white px-4 py-3 shadow-sm border border-[#F5DCE3]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-[#FDF2F5] flex items-center justify-center shrink-0">
