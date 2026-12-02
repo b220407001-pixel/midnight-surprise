@@ -138,12 +138,12 @@ export default function BrandSections() {
             </div>
           </div>
 
-          <div className="overflow-hidden border border-borderLight bg-surfaceSoft">
+          <div className="overflow-hidden rounded-xl border border-borderLight bg-surfaceSoft aspect-[4/3]">
             <img
               src="assets/brand/contact-feature.jpg"
               alt="Midnight Surprise Gift Delivery Arrangement"
               loading="lazy"
-              className="h-full max-h-[240px] rounded-xl w-full object-cover"
+              className="h-full w-full object-cover object-center"
             />
           </div>
         </div>
