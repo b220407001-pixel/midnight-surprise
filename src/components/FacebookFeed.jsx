@@ -168,7 +168,21 @@ export default function FacebookFeed() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <FacebookPageCard />
 
-          {status === 'ready' && posts.slice(0, 3).map((post) => (
+          {(status !== 'ready' || posts.length === 0) && (
+          <div className="sm:col-span-1 lg:col-span-3 rounded-2xl bg-white p-6 md:p-8 shadow-sm border border-[#F5DCE3] flex flex-col justify-center">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#D81B4A] mb-1.5">Customizable Surprise Packages</p>
+            <h3 className="text-xl md:text-2xl font-bold text-neutral-900 mb-3">Fully Customizable Gifts &amp; Personal Shopping</h3>
+            <p className="text-sm text-neutral-600 leading-relaxed mb-4">
+              Every package at Midnight Surprise can be tailored to your preference&mdash;change the design, shape, or color anytime (package item quantities remain fixed). Mix and match items across different packages into one custom combo, send us a reference design from any other shop to recreate, or have our team shop from your preferred store and add those items directly into your surprise combo.
+            </p>
+            <ul className="space-y-1.5 text-sm text-neutral-700">
+              <li>&#10003; Change design, shape &amp; color on any package (fixed quantities)</li>
+              <li>&#10003; Mix &amp; match items from different packages into a custom combo</li>
+              <li>&#10003; Recreate any shop&apos;s design or add items shopped from your favorite store</li>
+            </ul>
+          </div>
+        )}
+        {status === 'ready' && posts.slice(0, 3).map((post) => (
             <FeedCard key={post.id} post={post} />
           ))}
 
