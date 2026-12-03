@@ -15,6 +15,7 @@ const PAYMENT_OPTS = [
     id: 'bKash',
     label: 'bKash',
     emoji: 'bK',
+    logo: 'assets/payments/bkash.png',
     color: 'bg-[#E2136E]',
     type: 'Send Money (Personal)',
     number: '01814790752',
@@ -29,6 +30,7 @@ const PAYMENT_OPTS = [
     id: 'Nagad',
     label: 'Nagad',
     emoji: 'Ng',
+    logo: 'assets/payments/nagad.png',
     color: 'bg-[#F05A28]',
     type: 'Send Money (Personal)',
     number: '01814790752',
@@ -43,6 +45,7 @@ const PAYMENT_OPTS = [
     id: 'Bank',
     label: 'Bank Transfer',
     emoji: 'EBL',
+    logo: 'assets/payments/ebl.png',
     color: 'bg-[#1a3a6b]',
     type: 'Eastern Bank PLC',
     holder: 'Salman Saad',
@@ -58,6 +61,7 @@ const PAYMENT_OPTS = [
     id: 'Abroad',
     label: 'Pay from Abroad',
     emoji: 'INT',
+    logo: 'assets/payments/abroad.png',
     color: 'bg-[#0F766E]',
     type: 'TapTap Send / Remitly / Wise',
     number: '01814790752',
@@ -519,7 +523,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
                     }`}>
                     <input type="radio" name="paymentMethod" value={opt.id}
                       checked={form.paymentMethod === opt.id} onChange={handleChange} className="sr-only" />
-                    <span className={`flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-extrabold tracking-tight text-white ${opt.color}`}>{opt.emoji}</span>
+                    <img src={opt.logo} alt={opt.label} className="h-8 w-8 object-contain rounded-md" />
                     <span className={`text-xs font-bold ${form.paymentMethod === opt.id ? 'text-brand' : 'text-rich'}`}>
                       {opt.label}
                     </span>
