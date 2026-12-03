@@ -15,7 +15,7 @@ const PAYMENT_OPTS = [
     id: 'bKash',
     label: 'bKash',
     emoji: 'bK',
-    logo: 'assets/payments/bkash.png',
+    logo: 'assets/payments/bkash.svg',
     color: 'bg-[#E2136E]',
     type: 'Send Money (Personal)',
     number: '01814790752',
