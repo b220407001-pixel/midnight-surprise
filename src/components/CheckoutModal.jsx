@@ -237,8 +237,14 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
   const isDigitalOnly = items.length > 0 && items.every((i) => i.category === 'Gift Cards');
   const subtotal = items.reduce((sum, item) => sum + (item.price || 0) * item.qty, 0);
   const hasCustomPriceItems = items.some((item) => item.price === null || item.price === undefined);
-  const discountAmount = appliedCoupon === 'FIRST12' ? Math.round(subtotal * 0.12) : 0;
-  const payableSubtotal = Math.max(0, subtotal - discountAmount);
+  const isMidnightSlot = /midnight|12:00\s*am|12:01\s*am/i.test(form.deliverySlot || '');
+  const baseDeliveryCharge = isDigitalOnly ? 0 : (isMidnightSlot ? 400 : 250);
+  const isFlashOfferActive = flashRemainingMs > 0;
+  const effectiveDeliveryCharge = isFlashOfferActive ? 0 : baseDeliveryCharge;
+  const discountRate = appliedCoupon === 'FIRST12' ? 0.12 : (isFlashOfferActive ? 0.05 : 0);
+  const discountLabel = appliedCoupon === 'FIRST12' ? 'FIRST12 - 12%' : (isFlashOfferActive ? '15-Min Flash Offer - 5%' : '');
+  const discountAmount = Math.round(subtotal * discountRate);
+  const payableSubtotal = Math.max(0, subtotal - discountAmount) + effectiveDeliveryCharge;
 
   const handleApplyCoupon = () => {
     const code = couponInput.trim().toUpperCase();
