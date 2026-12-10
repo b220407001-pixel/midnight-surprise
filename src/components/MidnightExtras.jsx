@@ -523,9 +523,9 @@ export default function MidnightExtras() {
                 <p className="text-xs font-semibold uppercase tracking-widest text-amber-300">
                   15-Minute Flash Offer Unlocked!
                 </p>
-                <h3 className="mt-1 text-xl font-extrabold text-white">FREE Delivery + 5% OFF</h3>
+                <h3 className="mt-1 text-xl font-extrabold text-white">FREE Delivery + 2% Extra OFF</h3>
                 <p className="mt-1 text-xs text-white/80">
-                  Order within 15 minutes and both Free Delivery &amp; 5% Discount will be auto-applied at checkout.
+                  Order within 15 minutes and both Free Delivery &amp; 2% Extra Discount will be auto-applied at checkout.
                 </p>
                 <div className="my-3 rounded-xl border border-dashed border-amber-300/60 bg-black/30 py-2.5">
                   <div className="text-[10px] uppercase tracking-widest text-white/70">Offer expires in</div>

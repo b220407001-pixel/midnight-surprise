@@ -241,8 +241,11 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
   const baseDeliveryCharge = isDigitalOnly ? 0 : (isMidnightSlot ? 400 : 250);
   const isFlashOfferActive = flashRemainingMs > 0;
   const effectiveDeliveryCharge = isFlashOfferActive ? 0 : baseDeliveryCharge;
-  const discountRate = appliedCoupon === 'FIRST12' ? 0.12 : (isFlashOfferActive ? 0.05 : 0);
-  const discountLabel = appliedCoupon === 'FIRST12' ? 'FIRST12 - 12%' : (isFlashOfferActive ? '15-Min Flash Offer - 5%' : '');
+  const discountRate = (appliedCoupon === 'FIRST12' ? 0.12 : 0) + (isFlashOfferActive ? 0.02 : 0);
+  const discountLabel = [
+    appliedCoupon === 'FIRST12' ? 'FIRST12 (12%)' : '',
+    isFlashOfferActive ? '15-Min Flash (+2% Extra)' : '',
+  ].filter(Boolean).join(' + ');
   const discountAmount = Math.round(subtotal * discountRate);
   const payableSubtotal = Math.max(0, subtotal - discountAmount) + effectiveDeliveryCharge;
 
@@ -476,7 +479,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
               </div>
               {isFlashOfferActive && (
                 <div className="mt-2 flex items-center justify-between rounded bg-[#e8f5e9] px-2.5 py-1.5 text-[11px] font-bold text-[#2e7d32]">
-                  <span>⚡ 15-Min Offer Active: Free Delivery + 5% Off</span>
+                  <span>⚡ 15-Min Offer Active: Free Delivery + 2% Extra Off</span>
                   <span className="font-mono">{formatCountdown(flashRemainingMs)}</span>
                 </div>
               )}
