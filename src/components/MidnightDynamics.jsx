@@ -210,7 +210,7 @@ export default function MidnightDynamics() {
         }`}
       >
         <div className="mx-auto flex max-w-container flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
-          {timer.isNightVibe && (
+          {timer.isNightVibe ? (
             <span
               className="inline-flex items-center gap-1 rounded-full border border-indigo-300/25 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 px-2.5 py-0.5 shadow-inner"
               title="Midnight Delivery Active"
@@ -226,6 +226,33 @@ export default function MidnightDynamics() {
                 <circle cx="24" cy="7.5" r="0.85" fill="#FDE68A" className="animate-pulse" style={{ animationDelay: '0.4s' }} />
                 <circle cx="21" cy="12" r="0.7" fill="#E0E7FF" className="animate-pulse" style={{ animationDelay: '0.8s' }} />
                 <circle cx="3.2" cy="4.8" r="0.75" fill="#E0E7FF" className="animate-pulse" style={{ animationDelay: '0.6s' }} />
+              </svg>
+            </span>
+          ) : (
+            <span
+              className="inline-flex items-center gap-1 rounded-full border border-amber-300/35 bg-gradient-to-r from-sky-500/30 via-amber-400/25 to-orange-400/30 px-2.5 py-0.5 shadow-inner"
+              title="Same-Day & Midnight Delivery Open"
+              aria-label="Day sky with glowing sun and cloud"
+            >
+              <svg viewBox="0 0 28 16" className="h-3.5 w-6 overflow-visible" fill="none" aria-hidden="true">
+                <circle
+                  cx="10.5"
+                  cy="8"
+                  r="4"
+                  fill="#FDE047"
+                  className="drop-shadow-[0_0_4px_rgba(253,224,71,0.9)]"
+                />
+                <path
+                  d="M10.5 1.5V3M10.5 13V14.5M4 8H5.5M15.5 8H17M5.9 3.4L7 4.5M14 11.5L15.1 12.6M15.1 3.4L14 4.5M7 11.5L5.9 12.6"
+                  stroke="#FEF08A"
+                  strokeWidth="1.1"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M16.5 12.8h6.2a2.1 2.1 0 0 0 .3-4.18 2.8 2.8 0 0 0-5.35-.62 1.85 1.85 0 0 0-1.15 4.8Z"
+                  fill="#FFFFFF"
+                  fillOpacity="0.92"
+                />
               </svg>
             </span>
           )}
