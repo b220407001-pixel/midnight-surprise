@@ -3,6 +3,7 @@ import { ArrowRight, ChevronDown } from 'lucide-react';
 import ProductCard from './ProductCard';
 
 const SHELF_INITIAL = 5;
+const getShelfInitial = (cat) => (cat === 'Gifts' ? 15 : SHELF_INITIAL);
 const SHELF_STEP = 10;
 const GRID_INITIAL = 10;
 const GRID_STEP = 10;
@@ -36,7 +37,7 @@ export default function CatalogShelfGrid({
         {shelfCats.map((cat) => {
           const catItems = products.filter((p) => p.category === cat);
           if (catItems.length === 0) return null;
-          const shown = shelfCounts[cat] || SHELF_INITIAL;
+          const shown = shelfCounts[cat] || getShelfInitial(cat);
           const visibleItems = catItems.slice(0, shown);
           const remaining = catItems.length - visibleItems.length;
 
@@ -55,7 +56,7 @@ export default function CatalogShelfGrid({
                       onClick={() =>
                         setShelfCounts((prev) => ({
                           ...prev,
-                          [cat]: (prev[cat] || SHELF_INITIAL) + SHELF_STEP,
+                          [cat]: (prev[cat] || getShelfInitial(cat)) + SHELF_STEP,
                         }))
                       }
                       className="inline-flex h-6 items-center gap-1 rounded-full border border-gray-300/60 bg-transparent px-2.5 text-[11px] font-semibold uppercase tracking-wide text-gray-400 transition-colors hover:border-gray-400 hover:bg-gray-100/60 hover:text-gray-600"
