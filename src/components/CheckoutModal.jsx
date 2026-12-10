@@ -7,7 +7,7 @@ import {
   buildOrderWhatsAppMessage,
 } from '../utils/whatsapp';
 
-import { getAllCustomizations, clearCustomizations } from '../utils/customAttachments';
+import { compressImageFile, getAllCustomizations, clearCustomizations } from '../utils/customAttachments';
 
 const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL || '';
 
@@ -176,6 +176,30 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
   });
   const [screenshot, setScreenshot] = useState(null); // { base64, mimeType, name, previewUrl }
   const [submitting, setSubmitting] = useState(false);
+  const [showCheckoutCustomize, setShowCheckoutCustomize] = useState(false);
+  const [checkoutCustomTypes, setCheckoutCustomTypes] = useState([]);
+  const [checkoutCustomNote, setCheckoutCustomNote] = useState('');
+  const [checkoutCustomPhotos, setCheckoutCustomPhotos] = useState([]);
+  const [uploadingCustomPhotos, setUploadingCustomPhotos] = useState(false);
+
+  const CHECKOUT_CUSTOM_MODES = [
+    { id: 'personal-photos', title: 'Attach Personal Photos', desc: 'Your own photos for cakes, frames, cards, or hampers.' },
+    { id: 'reference-design', title: 'Custom Design / Pinterest Reference', desc: 'Upload a screenshot of a design you want us to recreate.' },
+    { id: 'mix-match', title: 'Mix & Match from Multiple Packages', desc: 'Upload screenshots of items from different packages to combine.' },
+  ];
+
+  const handleCheckoutPhotoUpload = async (event) => {
+    const files = Array.from(event.target.files || []).slice(0, Math.max(0, 6 - checkoutCustomPhotos.length));
+    if (!files.length) return;
+    setUploadingCustomPhotos(true);
+    try {
+      const processed = await Promise.all(files.map((f) => compressImageFile(f)));
+      setCheckoutCustomPhotos((prev) => [...prev, ...processed].slice(0, 6));
+    } finally {
+      setUploadingCustomPhotos(false);
+      event.target.value = '';
+    }
+  };
   const [error, setError] = useState('');
   const [orderResult, setOrderResult] = useState(null);
   const [couponInput, setCouponInput] = useState('');
@@ -265,8 +289,16 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
       screenshotBase64: screenshot?.base64 || '',
       screenshotMimeType: screenshot?.mimeType || '',
       screenshotName: screenshot?.name || '',
-      customizationNotes: getAllCustomizations().map((c) => [] ).join(' | '),
-      customPhotos: getAllCustomizations().flatMap((c) => (c.photos || []).map((p) => ({ productName: c.productName, name: p.name, mimeType: p.mimeType, base64: p.base64 }))),
+      customizationNotes: [
+        ...getAllCustomizations().map((c) => `[${c.productName}] ${c.types.join(', ')}${c.note ? ' — ' + c.note : ''}`),
+        (checkoutCustomTypes.length || checkoutCustomNote.trim())
+          ? `[Checkout] ${checkoutCustomTypes.join(', ')}${checkoutCustomNote.trim() ? ' — ' + checkoutCustomNote.trim() : ''}`
+          : '',
+      ].filter(Boolean).join(' | '),
+      customPhotos: [
+        ...getAllCustomizations().flatMap((c) => (c.photos || []).map((p) => ({ productName: c.productName, name: p.name, mimeType: p.mimeType, base64: p.base64 }))),
+        ...checkoutCustomPhotos.map((p) => ({ productName: 'Checkout', name: p.name, mimeType: p.mimeType, base64: p.base64 })),
+      ],
       items: items.map((i) => ({ id: i.id, name: i.name, qty: i.qty, price: i.price, category: i.category })),
       subtotal,
       hasCustomPriceItems,
@@ -321,7 +353,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
   const handleResetAndClose = () => {
     setOrderResult(null);
     setError('');
-    setScreenshot(null); setCouponInput(''); setAppliedCoupon(''); setCouponFeedback({ type: '', text: '' });
+    setScreenshot(null); setShowCheckoutCustomize(false); setCheckoutCustomTypes([]); setCheckoutCustomNote(''); setCheckoutCustomPhotos([]); setCouponInput(''); setAppliedCoupon(''); setCouponFeedback({ type: '', text: '' });
     onClose();
   };
 
@@ -516,6 +548,104 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
             </p>
 
             {/* ── Payment Method Selector ── */}
+            {/* Customize Order & Attach Photos */}
+            <div className="rounded-[4px] border border-brand/30 bg-surfaceSoft/60">
+              <button
+                type="button"
+                onClick={() => setShowCheckoutCustomize((open) => !open)}
+                className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs font-bold uppercase tracking-wide text-brand hover:bg-surfaceSoft transition-colors"
+              >
+                <span>
+                  ✨ Customize Order / Attach Photos {(checkoutCustomPhotos.length + getAllCustomizations().reduce((s, c) => s + (c.photos?.length || 0), 0)) > 0 ? `(${checkoutCustomPhotos.length + getAllCustomizations().reduce((s, c) => s + (c.photos?.length || 0), 0)} attached)` : '(Optional)'}
+                </span>
+                <span className="text-sm leading-none">{showCheckoutCustomize ? '▲' : '▼'}</span>
+              </button>
+
+              {showCheckoutCustomize && (
+                <div className="space-y-3 border-t border-brand/20 bg-white p-3.5 text-xs">
+                  <p className="text-[11px] leading-relaxed text-muted">
+                    Attach personal photos, Pinterest/design references, or screenshots to mix &amp; match packages. They are sent automatically with your order.
+                  </p>
+
+                  <div className="space-y-2">
+                    {CHECKOUT_CUSTOM_MODES.map((mode) => {
+                      const active = checkoutCustomTypes.includes(mode.title);
+                      return (
+                        <label
+                          key={mode.id}
+                          className={`flex cursor-pointer items-start gap-2.5 rounded-[4px] border p-2.5 transition-colors ${active ? 'border-brand bg-surfaceSoft' : 'border-borderLight hover:border-brand/50'}`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={active}
+                            onChange={() =>
+                              setCheckoutCustomTypes((prev) =>
+                                active ? prev.filter((t) => t !== mode.title) : [...prev, mode.title]
+                              )
+                            }
+                            className="mt-0.5 h-4 w-4 shrink-0 accent-[#C8102E]"
+                          />
+                          <div>
+                            <span className="block font-bold text-rich">{mode.title}</span>
+                            <span className="mt-0.5 block text-[11px] leading-snug text-muted">{mode.desc}</span>
+                          </div>
+                        </label>
+                      );
+                    })}
+                  </div>
+
+                  <div>
+                    <span className="mb-1.5 block font-semibold text-rich">
+                      Upload Photos / Reference Screenshots (Up to 6 images)
+                    </span>
+                    <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-[4px] border border-dashed border-brand/50 bg-surfaceSoft/50 px-3 py-3 text-center hover:bg-surfaceSoft transition-colors">
+                      <span className="font-semibold text-brand">
+                        {uploadingCustomPhotos ? 'Optimizing photos...' : 'Click to attach photos or screenshots'}
+                      </span>
+                      <span className="text-[10px] text-muted">Personal photos, Pinterest designs, or package screenshots</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        disabled={uploadingCustomPhotos || checkoutCustomPhotos.length >= 6}
+                        onChange={handleCheckoutPhotoUpload}
+                        className="sr-only"
+                      />
+                    </label>
+
+                    {checkoutCustomPhotos.length > 0 && (
+                      <div className="mt-2.5 grid grid-cols-3 gap-2">
+                        {checkoutCustomPhotos.map((photo, idx) => (
+                          <div key={idx} className="relative overflow-hidden rounded-[4px] border border-borderLight bg-surfaceSoft">
+                            <img src={photo.preview} alt={photo.name} className="h-16 w-full object-cover" />
+                            <button
+                              type="button"
+                              onClick={() => setCheckoutCustomPhotos((prev) => prev.filter((_, i) => i !== idx))}
+                              className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/75 text-[10px] font-bold text-white hover:bg-brand"
+                              aria-label="Remove photo"
+                            >
+                              ✕
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <label className="block">
+                    <span className="mb-1 block font-semibold text-rich">Customization Note (Optional)</span>
+                    <textarea
+                      rows={2}
+                      value={checkoutCustomNote}
+                      onChange={(event) => setCheckoutCustomNote(event.target.value)}
+                      placeholder="Describe color changes, items to mix & match, or instructions for your attached photos..."
+                      className="w-full rounded-[4px] border border-borderLight p-2.5 text-xs focus:border-brand focus:outline-none"
+                    />
+                  </label>
+                </div>
+              )}
+            </div>
+
             <div>
               <label className="block text-xs font-bold uppercase text-[#333333] mb-2">Payment Method *</label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
