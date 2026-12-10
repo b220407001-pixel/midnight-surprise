@@ -13,6 +13,21 @@ const PETAL_COLORS = [
   { light: '#F43F5E', mid: '#BE123C', dark: '#881337' },
 ];
 
+const REAL_GIFT_TAGS = [
+  { id: 't1', side: 'left', top: '15%', title: 'Happy Birthday', stamp: 'MIDNIGHT CAKE', paper: '#FFFDF7', ink: '#4A0E1C', ribbon: '#C41E3A', border: '#D4AF37' },
+  { id: 't2', side: 'right', top: '18%', title: 'Happy Anniversary', stamp: 'FLOWERS & LOVE', paper: '#FFF8FA', ink: '#4C142B', ribbon: '#BE185D', border: '#E8A0B0' },
+  { id: 't3', side: 'left', top: '34%', title: "Happy Father's Day", stamp: 'FOR DAD', paper: '#F8FAFC', ink: '#1E293B', ribbon: '#1E3A8A', border: '#94A3B8' },
+  { id: 't4', side: 'right', top: '37%', title: "Happy Mother's Day", stamp: 'WITH GRATITUDE', paper: '#FDF7F4', ink: '#4A1D24', ribbon: '#B45309', border: '#E2B49A' },
+  { id: 't5', side: 'left', top: '53%', title: "Happy Valentine's Day", stamp: 'ROMANCE EDIT', paper: '#FFF5F7', ink: '#6B0F2A', ribbon: '#DC2626', border: '#FDA4AF' },
+  { id: 't6', side: 'right', top: '56%', title: 'Surprise Delivery', stamp: '12:00 AM DHAKA', paper: '#FAF7F0', ink: '#2B1B0E', ribbon: '#B8860B', border: '#D4AF37' },
+  { id: 't7', side: 'left', top: '71%', title: 'Sorry', stamp: 'MAKE IT RIGHT', paper: '#F9F7FD', ink: '#2E1065', ribbon: '#6D28D9', border: '#C4B5FD' },
+  { id: 't8', side: 'right', top: '74%', title: 'Lunch & Dinner', stamp: 'FRESH MEALS', paper: '#FFFBEB', ink: '#451A03', ribbon: '#D97706', border: '#FCD34D' },
+  { id: 't9', side: 'left', top: '86%', title: 'Emergency Medicine', stamp: 'URGENT CARE', paper: '#F2FDF9', ink: '#064E3B', ribbon: '#0F766E', border: '#6EE7B7' },
+  { id: 't10', side: 'right', top: '88%', title: 'Congratulations', stamp: 'CELEBRATE', paper: '#FFFDF7', ink: '#1F2937', ribbon: '#991B1B', border: '#D4AF37' },
+  { id: 't11', side: 'left', top: '24%', title: 'Get Well Soon', stamp: 'WARM WISHES', paper: '#F7FAFC', ink: '#1E3A5F', ribbon: '#0284C7', border: '#93C5FD' },
+  { id: 't12', side: 'right', top: '27%', title: 'Custom Gift Box', stamp: 'TAILORED FOR YOU', paper: '#FDF8F3', ink: '#3B1E08', ribbon: '#9A3412', border: '#E0B482' },
+];
+
 function drawRosePetal(ctx, w, h, palette) {
   const grad = ctx.createRadialGradient(-w * 0.2, -h * 0.2, 1, 0, 0, h * 0.75);
   grad.addColorStop(0, palette.light);
@@ -30,12 +45,10 @@ function drawRosePetal(ctx, w, h, palette) {
 
 export default function FestivePopper() {
   const canvasRef = useRef(null);
-  const [sideActive, setSideActive] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
 
-  // Separate non-overlapping tracks:
-  // Tags ride on the outer edge (10px), Photos ride slightly inward (148px) with staggered delays
-  const sideItems = useMemo(() => {
+  const sidePhotos = useMemo(() => {
     const list = Array.isArray(productsData) ? productsData : (productsData?.products || []);
     const getImg = (p) => p?.image || p?.images?.[0] || '';
     const pick = (regex) => list.find((p) => getImg(p) && regex.test(`${p.name || ''} ${p.category || ''}`));
@@ -58,29 +71,18 @@ export default function FestivePopper() {
       if (photos.length >= 4) break;
     }
 
-    const tags = [
-      { id: 't1', side: 'left', edgePx: '10px', delay: '0s', title: 'Happy Birthday', bg: '#7A0C24', border: '#FDE68A' },
-      { id: 't2', side: 'right', edgePx: '10px', delay: '0.7s', title: 'Happy Anniversary', bg: '#3B186E', border: '#DDD6FE' },
-      { id: 't3', side: 'left', edgePx: '10px', delay: '3.2s', title: 'Sorry', bg: '#17152B', border: '#F4A5B5' },
-      { id: 't4', side: 'right', edgePx: '10px', delay: '3.9s', title: 'Lunch & Dinner', bg: '#78350F', border: '#FDE68A' },
-      { id: 't5', side: 'left', edgePx: '10px', delay: '6.4s', title: 'Emergency Medicine', bg: '#064E3B', border: '#6EE7B7' },
+    const positions = [
+      { side: 'left', top: '43%', rotate: '-4deg' },
+      { side: 'right', top: '46%', rotate: '4deg' },
+      { side: 'left', top: '62%', rotate: '3deg' },
+      { side: 'right', top: '65%', rotate: '-3deg' },
     ];
 
-    const photoCards = photos.map((photo, idx) => ({
-      id: `p${idx}`,
-      kind: 'photo',
-      side: idx % 2 === 0 ? 'left' : 'right',
-      edgePx: '16px',
-      delay: `${1.5 + idx * 1.9}s`,
-      rotate: idx % 2 === 0 ? '-5deg' : '5deg',
-      src: photo.src,
-      alt: photo.alt,
+    return photos.map((photo, idx) => ({
+      ...photo,
+      ...positions[idx],
+      id: `photo-${idx}`,
     }));
-
-    return [
-      ...tags.map((t) => ({ ...t, kind: 'tag' })),
-      ...photoCards,
-    ];
   }, []);
 
   useEffect(() => {
@@ -115,11 +117,11 @@ export default function FestivePopper() {
       const isMobile = w < 640;
 
       setBurstKey((k) => k + 1);
-      setSideActive(true);
+      setVisible(true);
       clearTimeout(hideTimer);
-      hideTimer = setTimeout(() => setSideActive(false), 18000);
+      hideTimer = setTimeout(() => setVisible(false), 14000);
 
-      // 1. Confetti from bottom corners
+      // Confetti burst from bottom corners
       const countPerSide = isMobile ? 28 : 48;
       const origins = [
         { x: w * 0.03, y: h * 0.94, baseAngle: -Math.PI / 3.1 },
@@ -159,7 +161,7 @@ export default function FestivePopper() {
         }
       }
 
-      // 2. Falling Rose Petals across screen
+      // Falling rose petals across screen
       const petalCount = isMobile ? 16 : 28;
       for (let i = 0; i < petalCount; i++) {
         petals.push({
@@ -282,21 +284,14 @@ export default function FestivePopper() {
   return (
     <>
       <style>{`
-        @keyframes msSideSlowFall {
+        @keyframes msTagSettleIn {
           0% {
-            transform: translate3d(0, -90px, 0);
             opacity: 0;
-          }
-          10% {
-            opacity: 1;
-          }
-          82% {
-            opacity: 1;
-            transform: translate3d(0, 62vh, 0);
+            transform: translateY(-10px) scale(0.97);
           }
           100% {
-            transform: translate3d(0, 80vh, 0);
-            opacity: 0;
+            opacity: 1;
+            transform: translateY(0) scale(1);
           }
         }
       `}</style>
@@ -307,54 +302,67 @@ export default function FestivePopper() {
         className="pointer-events-none fixed inset-0 z-40"
       />
 
-      {sideActive && (
+      {visible && (
         <div
           key={burstKey}
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-50 hidden overflow-hidden sm:block"
+          className="pointer-events-none fixed inset-0 z-50 hidden overflow-hidden xl:block"
         >
-          {sideItems.map((item) => {
-            const posStyle = item.kind === 'tag'
-              ? { [item.side]: item.edgePx, zIndex: 52 }
-              : { [item.side]: item.edgePx, zIndex: 50 };
-
-            return (
+          {/* Real Printed Gift-Box Tags positioned along outer left & right margins */}
+          {REAL_GIFT_TAGS.map((tag, idx) => (
+            <div
+              key={tag.id}
+              style={{
+                [tag.side]: '8px',
+                top: tag.top,
+                animation: `msTagSettleIn 0.55s ease-out ${idx * 0.07}s both`,
+              }}
+              className="fixed"
+            >
               <div
-                key={item.id}
                 style={{
-                  ...posStyle,
-                  opacity: 0,
-                  animation: `msSideSlowFall 8.5s linear ${item.delay} forwards`,
+                  backgroundColor: tag.paper,
+                  borderColor: tag.border,
+                  color: tag.ink,
                 }}
-                className="absolute top-0"
+                className="relative w-36 rounded-md border px-2.5 py-1.5 shadow-[0_8px_20px_rgba(0,0,0,0.16)]"
               >
-                {item.kind === 'tag' ? (
-                  <div
-                    style={{
-                      backgroundColor: item.bg,
-                      borderColor: item.border,
-                      color: '#FFFFFF',
-                      opacity: 1,
-                    }}
-                    className="whitespace-nowrap rounded-xl border-2 px-4 py-2 text-xs font-extrabold tracking-wide shadow-[0_12px_28px_rgba(0,0,0,0.35)]"
-                  >
-                    {item.title}
-                  </div>
-                ) : (
-                  <div
-                    style={{ transform: `rotate(${item.rotate})`, opacity: 1 }}
-                    className="w-16 rounded-lg border-2 border-white bg-white p-1 shadow-[0_12px_28px_rgba(0,0,0,0.25)]"
-                  >
-                    <img
-                      src={item.src}
-                      alt={item.alt}
-                      className="h-14 w-full rounded object-cover"
-                    />
-                  </div>
-                )}
+                {/* Top ribbon strip like a real gift tag */}
+                <div
+                  style={{ backgroundColor: tag.ribbon }}
+                  className="mx-auto -mt-2.5 mb-1 h-1.5 w-10 rounded-full"
+                />
+                <div className="truncate text-[8px] font-bold uppercase tracking-[0.14em] opacity-70">
+                  {tag.stamp}
+                </div>
+                <div className="truncate font-serif text-[11px] font-bold leading-tight">
+                  {tag.title}
+                </div>
               </div>
-            );
-          })}
+            </div>
+          ))}
+
+          {/* Real Product Photo Keepsake Cards on outer margins */}
+          {sidePhotos.map((photo, idx) => (
+            <div
+              key={photo.id}
+              style={{
+                [photo.side]: '154px',
+                top: photo.top,
+                transform: `rotate(${photo.rotate})`,
+                animation: `msTagSettleIn 0.65s ease-out ${0.25 + idx * 0.1}s both`,
+              }}
+              className="fixed"
+            >
+              <div className="w-14 rounded bg-white p-1 shadow-[0_8px_22px_rgba(0,0,0,0.2)] ring-1 ring-black/10">
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  className="h-12 w-full rounded-[2px] object-cover"
+                />
+              </div>
+            </div>
+          ))}
         </div>
       )}
     </>
