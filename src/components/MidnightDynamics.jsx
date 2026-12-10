@@ -211,8 +211,22 @@ export default function MidnightDynamics() {
       >
         <div className="mx-auto flex max-w-container flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
           {timer.isNightVibe && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-semibold text-amber-200">
-              Midnight Mode
+            <span
+              className="inline-flex items-center gap-1 rounded-full border border-indigo-300/25 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 px-2.5 py-0.5 shadow-inner"
+              title="Midnight Delivery Active"
+              aria-label="Midnight sky with moon and stars"
+            >
+              <svg viewBox="0 0 28 16" className="h-3.5 w-6 overflow-visible" fill="none" aria-hidden="true">
+                <path
+                  d="M11.5 2.2A5.8 5.8 0 1 0 16.3 11.4 4.6 4.6 0 1 1 11.5 2.2Z"
+                  fill="#FDE68A"
+                  className="drop-shadow-[0_0_4px_rgba(253,230,138,0.85)]"
+                />
+                <circle cx="19.5" cy="4" r="1.1" fill="#FEF3C7" className="animate-pulse" />
+                <circle cx="24" cy="7.5" r="0.85" fill="#FDE68A" className="animate-pulse" style={{ animationDelay: '0.4s' }} />
+                <circle cx="21" cy="12" r="0.7" fill="#E0E7FF" className="animate-pulse" style={{ animationDelay: '0.8s' }} />
+                <circle cx="3.2" cy="4.8" r="0.75" fill="#E0E7FF" className="animate-pulse" style={{ animationDelay: '0.6s' }} />
+              </svg>
             </span>
           )}
           <span>
