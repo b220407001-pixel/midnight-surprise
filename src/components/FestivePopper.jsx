@@ -358,7 +358,7 @@ export default function FestivePopper() {
         <div
           key={burstKey}
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-50 hidden overflow-hidden xl:block"
+          className="pointer-events-none fixed inset-0 z-50 overflow-hidden"
         >
           {sideStream.map((item) => (
             <div
@@ -377,7 +377,7 @@ export default function FestivePopper() {
                     borderColor: item.border,
                     color: item.ink,
                   }}
-                  className="w-32 rounded-md border px-2 py-1.5 shadow-[0_8px_18px_rgba(0,0,0,0.16)]"
+                  className="w-24 sm:w-28 xl:w-32 rounded-md border px-1.5 sm:px-2 py-1 sm:py-1.5 shadow-[0_8px_18px_rgba(0,0,0,0.16)]"
                 >
                   <div
                     style={{ backgroundColor: item.ribbon }}
@@ -393,12 +393,12 @@ export default function FestivePopper() {
               ) : (
                 <div
                   style={{ transform: `rotate(${item.rotate})` }}
-                  className="w-12 rounded bg-white p-0.5 shadow-[0_8px_18px_rgba(0,0,0,0.18)] ring-1 ring-black/10"
+                  className="w-9 sm:w-11 xl:w-12 rounded bg-white p-0.5 shadow-[0_8px_18px_rgba(0,0,0,0.18)] ring-1 ring-black/10"
                 >
                   <img
                     src={item.src}
                     alt={item.alt}
-                    className="h-11 w-full rounded-[2px] object-cover"
+                    className="h-8 sm:h-10 xl:h-11 w-full rounded-[2px] object-cover"
                   />
                 </div>
               )}
