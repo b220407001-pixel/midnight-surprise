@@ -8,6 +8,7 @@ import {
 } from '../utils/whatsapp';
 
 import { compressImageFile, getAllCustomizations, clearCustomizations } from '../utils/customAttachments';
+import { getFlashOfferRemainingMs, formatCountdown } from '../utils/flashOffer';
 
 const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL || '';
 
@@ -205,6 +206,18 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
   const [couponInput, setCouponInput] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState('');
   const [couponFeedback, setCouponFeedback] = useState({ type: '', text: '' });
+  const [flashRemainingMs, setFlashRemainingMs] = useState(() => getFlashOfferRemainingMs());
+
+  useEffect(() => {
+    const sync = () => setFlashRemainingMs(getFlashOfferRemainingMs());
+    sync();
+    const id = setInterval(sync, 1000);
+    window.addEventListener('ms-flash-offer-updated', sync);
+    return () => {
+      clearInterval(id);
+      window.removeEventListener('ms-flash-offer-updated', sync);
+    };
+  }, [isOpen]);
   const fileInputRef = useRef(null);
 
   // useCallback MUST be here — before the early return — or React throws #310
@@ -300,7 +313,9 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
         ...checkoutCustomPhotos.map((p) => ({ productName: 'Checkout', name: p.name, mimeType: p.mimeType, base64: p.base64 })),
       ],
       items: items.map((i) => ({ id: i.id, name: i.name, qty: i.qty, price: i.price, category: i.category })),
-      subtotal,
+      subtotal: payableSubtotal,
+      deliveryCharge: effectiveDeliveryCharge,
+      flashOfferApplied: isFlashOfferActive,
       hasCustomPriceItems,
     };
 
@@ -424,6 +439,41 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
                   </li>
                 ))}
               </ul>
+              <div className="mt-2.5 space-y-1 border-t border-brand/15 pt-2 text-xs">
+                <div className="flex justify-between text-rich">
+                  <span>Items Subtotal</span>
+                  <span>{formatBDT(subtotal)}</span>
+                </div>
+                <div className="flex justify-between text-rich">
+                  <span>Delivery Charge ({isDigitalOnly ? 'Digital' : (isMidnightSlot ? 'Midnight Slot' : 'Regular Slot')})</span>
+                  <span>
+                    {isFlashOfferActive && baseDeliveryCharge > 0 ? (
+                      <>
+                        <span className="mr-1.5 line-through text-muted">{formatBDT(baseDeliveryCharge)}</span>
+                        <span className="font-bold text-[#2e7d32]">FREE</span>
+                      </>
+                    ) : (
+                      isDigitalOnly ? <span className="font-bold text-[#2e7d32]">FREE</span> : formatBDT(effectiveDeliveryCharge)
+                    )}
+                  </span>
+                </div>
+                {discountAmount > 0 && (
+                  <div className="flex justify-between font-semibold text-[#2e7d32]">
+                    <span>Discount ({discountLabel})</span>
+                    <span>-{formatBDT(discountAmount)}</span>
+                  </div>
+                )}
+                <div className="flex justify-between border-t border-brand/15 pt-1.5 text-sm font-bold text-brand">
+                  <span>Total Payable</span>
+                  <span>{formatBDT(payableSubtotal)}</span>
+                </div>
+              </div>
+              {isFlashOfferActive && (
+                <div className="mt-2 flex items-center justify-between rounded bg-[#e8f5e9] px-2.5 py-1.5 text-[11px] font-bold text-[#2e7d32]">
+                  <span>⚡ 15-Min Offer Active: Free Delivery + 5% Off</span>
+                  <span className="font-mono">{formatCountdown(flashRemainingMs)}</span>
+                </div>
+              )}
             </div>
 
             {/* Promo Code */}

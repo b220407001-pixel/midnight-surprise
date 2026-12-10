@@ -1,3 +1,4 @@
+import { startFlashOffer, getFlashOfferRemainingMs, formatCountdown } from '../utils/flashOffer';
 import { useEffect, useMemo, useState } from 'react';
 import productsData from '../data/products.json';
 import foodCourtData from '../data/food-court.json';
@@ -177,6 +178,18 @@ export default function MidnightExtras() {
     setCardCopied(true);
     setTimeout(() => setCardCopied(false), 2000);
   };
+
+  const [flashRemainingMs, setFlashRemainingMs] = useState(() => getFlashOfferRemainingMs());
+
+  useEffect(() => {
+    const sync = () => setFlashRemainingMs(getFlashOfferRemainingMs());
+    const id = setInterval(sync, 1000);
+    window.addEventListener('ms-flash-offer-updated', sync);
+    return () => {
+      clearInterval(id);
+      window.removeEventListener('ms-flash-offer-updated', sync);
+    };
+  }, []);
 
   const handleCopyOffer = () => {
     navigator.clipboard?.writeText('MIDNIGHT10');
@@ -499,7 +512,7 @@ export default function MidnightExtras() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => setOfferRevealed(true)}
+                  onClick={() => { startFlashOffer(); setFlashRemainingMs(getFlashOfferRemainingMs()); setOfferRevealed(true); }}
                   className="mt-4 w-full rounded-xl bg-amber-400 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#1e1228] shadow-lg transition hover:bg-amber-300"
                 >
                   Tap to Reveal
@@ -508,33 +521,30 @@ export default function MidnightExtras() {
             ) : (
               <div className="py-2">
                 <p className="text-xs font-semibold uppercase tracking-widest text-amber-300">
-                  Unlocked!
+                  15-Minute Flash Offer Unlocked!
                 </p>
-                <h3 className="mt-1 text-xl font-extrabold text-white">Free Gift Wrapping</h3>
+                <h3 className="mt-1 text-xl font-extrabold text-white">FREE Delivery + 5% OFF</h3>
                 <p className="mt-1 text-xs text-white/80">
-                  + Priority Midnight Slot on orders above {'\u09F3'}1,500
+                  Order within 15 minutes and both Free Delivery &amp; 5% Discount will be auto-applied at checkout.
                 </p>
-                <div className="my-3 rounded-xl border border-dashed border-amber-300/60 bg-black/30 py-2.5 font-mono text-base font-bold tracking-widest text-amber-200">
-                  MIDNIGHT10
+                <div className="my-3 rounded-xl border border-dashed border-amber-300/60 bg-black/30 py-2.5">
+                  <div className="text-[10px] uppercase tracking-widest text-white/70">Offer expires in</div>
+                  <div className="font-mono text-xl font-extrabold tracking-widest text-amber-300">
+                    {flashRemainingMs > 0 ? formatCountdown(flashRemainingMs) : '00:00'}
+                  </div>
                 </div>
                 <div className="flex gap-2">
                   <button
                     type="button"
-                    onClick={handleCopyOffer}
-                    className="flex-1 rounded-xl bg-white/15 py-2 text-xs font-semibold text-white hover:bg-white/25"
+                    onClick={() => {
+                      startFlashOffer();
+                      setFlashRemainingMs(getFlashOfferRemainingMs());
+                      setOfferOpen(false);
+                    }}
+                    className="flex-1 rounded-xl bg-[#25D366] py-2.5 text-xs font-bold text-white hover:bg-[#1ebe5d]"
                   >
-                    {offerCopied ? 'Copied!' : 'Copy Code'}
+                    Activate &amp; Shop Now
                   </button>
-                  <a
-                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                      'Hi Midnight Surprise! I unlocked code MIDNIGHT10 for my order.'
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 rounded-xl bg-[#25D366] py-2 text-xs font-bold text-white hover:bg-[#1ebe5d]"
-                  >
-                    Apply Now
-                  </a>
                 </div>
               </div>
             )}
