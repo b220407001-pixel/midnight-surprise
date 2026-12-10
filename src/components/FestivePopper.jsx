@@ -13,19 +13,19 @@ const PETAL_COLORS = [
   { light: '#F43F5E', mid: '#BE123C', dark: '#881337' },
 ];
 
-const REAL_GIFT_TAGS = [
-  { id: 't1', side: 'left', top: '15%', title: 'Happy Birthday', stamp: 'MIDNIGHT CAKE', paper: '#FFFDF7', ink: '#4A0E1C', ribbon: '#C41E3A', border: '#D4AF37' },
-  { id: 't2', side: 'right', top: '18%', title: 'Happy Anniversary', stamp: 'FLOWERS & LOVE', paper: '#FFF8FA', ink: '#4C142B', ribbon: '#BE185D', border: '#E8A0B0' },
-  { id: 't3', side: 'left', top: '34%', title: "Happy Father's Day", stamp: 'FOR DAD', paper: '#F8FAFC', ink: '#1E293B', ribbon: '#1E3A8A', border: '#94A3B8' },
-  { id: 't4', side: 'right', top: '37%', title: "Happy Mother's Day", stamp: 'WITH GRATITUDE', paper: '#FDF7F4', ink: '#4A1D24', ribbon: '#B45309', border: '#E2B49A' },
-  { id: 't5', side: 'left', top: '53%', title: "Happy Valentine's Day", stamp: 'ROMANCE EDIT', paper: '#FFF5F7', ink: '#6B0F2A', ribbon: '#DC2626', border: '#FDA4AF' },
-  { id: 't6', side: 'right', top: '56%', title: 'Surprise Delivery', stamp: '12:00 AM DHAKA', paper: '#FAF7F0', ink: '#2B1B0E', ribbon: '#B8860B', border: '#D4AF37' },
-  { id: 't7', side: 'left', top: '71%', title: 'Sorry', stamp: 'MAKE IT RIGHT', paper: '#F9F7FD', ink: '#2E1065', ribbon: '#6D28D9', border: '#C4B5FD' },
-  { id: 't8', side: 'right', top: '74%', title: 'Lunch & Dinner', stamp: 'FRESH MEALS', paper: '#FFFBEB', ink: '#451A03', ribbon: '#D97706', border: '#FCD34D' },
-  { id: 't9', side: 'left', top: '86%', title: 'Emergency Medicine', stamp: 'URGENT CARE', paper: '#F2FDF9', ink: '#064E3B', ribbon: '#0F766E', border: '#6EE7B7' },
-  { id: 't10', side: 'right', top: '88%', title: 'Congratulations', stamp: 'CELEBRATE', paper: '#FFFDF7', ink: '#1F2937', ribbon: '#991B1B', border: '#D4AF37' },
-  { id: 't11', side: 'left', top: '24%', title: 'Get Well Soon', stamp: 'WARM WISHES', paper: '#F7FAFC', ink: '#1E3A5F', ribbon: '#0284C7', border: '#93C5FD' },
-  { id: 't12', side: 'right', top: '27%', title: 'Custom Gift Box', stamp: 'TAILORED FOR YOU', paper: '#FDF8F3', ink: '#3B1E08', ribbon: '#9A3412', border: '#E0B482' },
+const ALL_TAGS = [
+  { title: 'Happy Birthday', stamp: 'MIDNIGHT CAKE', paper: '#FFFDF7', ink: '#4A0E1C', ribbon: '#C41E3A', border: '#D4AF37' },
+  { title: 'Happy Anniversary', stamp: 'FLOWERS & LOVE', paper: '#FFF8FA', ink: '#4C142B', ribbon: '#BE185D', border: '#E8A0B0' },
+  { title: "Happy Father's Day", stamp: 'FOR DAD', paper: '#F8FAFC', ink: '#1E293B', ribbon: '#1E3A8A', border: '#94A3B8' },
+  { title: "Happy Mother's Day", stamp: 'WITH GRATITUDE', paper: '#FDF7F4', ink: '#4A1D24', ribbon: '#B45309', border: '#E2B49A' },
+  { title: "Happy Valentine's Day", stamp: 'ROMANCE EDIT', paper: '#FFF5F7', ink: '#6B0F2A', ribbon: '#DC2626', border: '#FDA4AF' },
+  { title: 'Surprise Delivery', stamp: '12:00 AM DHAKA', paper: '#FAF7F0', ink: '#2B1B0E', ribbon: '#B8860B', border: '#D4AF37' },
+  { title: 'Sorry', stamp: 'MAKE IT RIGHT', paper: '#F9F7FD', ink: '#2E1065', ribbon: '#6D28D9', border: '#C4B5FD' },
+  { title: 'Lunch & Dinner', stamp: 'FRESH MEALS', paper: '#FFFBEB', ink: '#451A03', ribbon: '#D97706', border: '#FCD34D' },
+  { title: 'Emergency Medicine', stamp: 'URGENT CARE', paper: '#F2FDF9', ink: '#064E3B', ribbon: '#0F766E', border: '#6EE7B7' },
+  { title: 'Congratulations', stamp: 'CELEBRATE', paper: '#FFFDF7', ink: '#1F2937', ribbon: '#991B1B', border: '#D4AF37' },
+  { title: 'Get Well Soon', stamp: 'WARM WISHES', paper: '#F7FAFC', ink: '#1E3A5F', ribbon: '#0284C7', border: '#93C5FD' },
+  { title: 'Custom Gift Box', stamp: 'TAILORED FOR YOU', paper: '#FDF8F3', ink: '#3B1E08', ribbon: '#9A3412', border: '#E0B482' },
 ];
 
 function drawRosePetal(ctx, w, h, palette) {
@@ -48,7 +48,8 @@ export default function FestivePopper() {
   const [visible, setVisible] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
 
-  const sidePhotos = useMemo(() => {
+  // Staggered top-to-bottom falling real gift tags & real product photos on outer edges only
+  const sideStream = useMemo(() => {
     const list = Array.isArray(productsData) ? productsData : (productsData?.products || []);
     const getImg = (p) => p?.image || p?.images?.[0] || '';
     const pick = (regex) => list.find((p) => getImg(p) && regex.test(`${p.name || ''} ${p.category || ''}`));
@@ -71,18 +72,62 @@ export default function FestivePopper() {
       if (photos.length >= 4) break;
     }
 
-    const positions = [
-      { side: 'left', top: '43%', rotate: '-4deg' },
-      { side: 'right', top: '46%', rotate: '4deg' },
-      { side: 'left', top: '62%', rotate: '3deg' },
-      { side: 'right', top: '65%', rotate: '-3deg' },
-    ];
+    const leftTags = ALL_TAGS.filter((_, i) => i % 2 === 0);
+    const rightTags = ALL_TAGS.filter((_, i) => i % 2 === 1);
 
-    return photos.map((photo, idx) => ({
-      ...photo,
-      ...positions[idx],
-      id: `photo-${idx}`,
-    }));
+    const items = [];
+
+    // Left margin stream (2.3s apart so tags & photos never collide)
+    leftTags.forEach((tag, idx) => {
+      items.push({
+        kind: 'tag',
+        id: `lt-${idx}`,
+        side: 'left',
+        edgePx: '8px',
+        delay: `${idx * 2.3}s`,
+        duration: '9.5s',
+        ...tag,
+      });
+      if (photos[idx * 2]) {
+        items.push({
+          kind: 'photo',
+          id: `lp-${idx}`,
+          side: 'left',
+          edgePx: '14px',
+          delay: `${idx * 2.3 + 1.15}s`,
+          duration: '9.5s',
+          rotate: idx % 2 === 0 ? '-4deg' : '4deg',
+          ...photos[idx * 2],
+        });
+      }
+    });
+
+    // Right margin stream (offset by 0.9s from left)
+    rightTags.forEach((tag, idx) => {
+      items.push({
+        kind: 'tag',
+        id: `rt-${idx}`,
+        side: 'right',
+        edgePx: '8px',
+        delay: `${0.9 + idx * 2.3}s`,
+        duration: '9.5s',
+        ...tag,
+      });
+      if (photos[idx * 2 + 1]) {
+        items.push({
+          kind: 'photo',
+          id: `rp-${idx}`,
+          side: 'right',
+          edgePx: '14px',
+          delay: `${0.9 + idx * 2.3 + 1.15}s`,
+          duration: '9.5s',
+          rotate: idx % 2 === 0 ? '4deg' : '-4deg',
+          ...photos[idx * 2 + 1],
+        });
+      }
+    });
+
+    return items;
   }, []);
 
   useEffect(() => {
@@ -119,7 +164,7 @@ export default function FestivePopper() {
       setBurstKey((k) => k + 1);
       setVisible(true);
       clearTimeout(hideTimer);
-      hideTimer = setTimeout(() => setVisible(false), 14000);
+      hideTimer = setTimeout(() => setVisible(false), 24000);
 
       // Confetti burst from bottom corners
       const countPerSide = isMobile ? 28 : 48;
@@ -284,14 +329,21 @@ export default function FestivePopper() {
   return (
     <>
       <style>{`
-        @keyframes msTagSettleIn {
+        @keyframes msTagDescend {
           0% {
+            transform: translate3d(0, -80px, 0);
             opacity: 0;
-            transform: translateY(-10px) scale(0.97);
+          }
+          10% {
+            opacity: 1;
+          }
+          85% {
+            opacity: 1;
+            transform: translate3d(0, 74vh, 0);
           }
           100% {
-            opacity: 1;
-            transform: translateY(0) scale(1);
+            transform: translate3d(0, 92vh, 0);
+            opacity: 0;
           }
         }
       `}</style>
@@ -308,59 +360,48 @@ export default function FestivePopper() {
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 z-50 hidden overflow-hidden xl:block"
         >
-          {/* Real Printed Gift-Box Tags positioned along outer left & right margins */}
-          {REAL_GIFT_TAGS.map((tag, idx) => (
+          {sideStream.map((item) => (
             <div
-              key={tag.id}
+              key={item.id}
               style={{
-                [tag.side]: '8px',
-                top: tag.top,
-                animation: `msTagSettleIn 0.55s ease-out ${idx * 0.07}s both`,
+                [item.side]: item.edgePx,
+                opacity: 0,
+                animation: `msTagDescend ${item.duration} linear ${item.delay} forwards`,
               }}
-              className="fixed"
+              className="fixed top-0"
             >
-              <div
-                style={{
-                  backgroundColor: tag.paper,
-                  borderColor: tag.border,
-                  color: tag.ink,
-                }}
-                className="relative w-36 rounded-md border px-2.5 py-1.5 shadow-[0_8px_20px_rgba(0,0,0,0.16)]"
-              >
-                {/* Top ribbon strip like a real gift tag */}
+              {item.kind === 'tag' ? (
                 <div
-                  style={{ backgroundColor: tag.ribbon }}
-                  className="mx-auto -mt-2.5 mb-1 h-1.5 w-10 rounded-full"
-                />
-                <div className="truncate text-[8px] font-bold uppercase tracking-[0.14em] opacity-70">
-                  {tag.stamp}
+                  style={{
+                    backgroundColor: item.paper,
+                    borderColor: item.border,
+                    color: item.ink,
+                  }}
+                  className="w-32 rounded-md border px-2 py-1.5 shadow-[0_8px_18px_rgba(0,0,0,0.16)]"
+                >
+                  <div
+                    style={{ backgroundColor: item.ribbon }}
+                    className="mx-auto -mt-2 mb-1 h-1 w-8 rounded-full"
+                  />
+                  <div className="truncate text-[7.5px] font-bold uppercase tracking-[0.14em] opacity-70">
+                    {item.stamp}
+                  </div>
+                  <div className="truncate font-serif text-[10.5px] font-bold leading-tight">
+                    {item.title}
+                  </div>
                 </div>
-                <div className="truncate font-serif text-[11px] font-bold leading-tight">
-                  {tag.title}
+              ) : (
+                <div
+                  style={{ transform: `rotate(${item.rotate})` }}
+                  className="w-12 rounded bg-white p-0.5 shadow-[0_8px_18px_rgba(0,0,0,0.18)] ring-1 ring-black/10"
+                >
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    className="h-11 w-full rounded-[2px] object-cover"
+                  />
                 </div>
-              </div>
-            </div>
-          ))}
-
-          {/* Real Product Photo Keepsake Cards on outer margins */}
-          {sidePhotos.map((photo, idx) => (
-            <div
-              key={photo.id}
-              style={{
-                [photo.side]: '154px',
-                top: photo.top,
-                transform: `rotate(${photo.rotate})`,
-                animation: `msTagSettleIn 0.65s ease-out ${0.25 + idx * 0.1}s both`,
-              }}
-              className="fixed"
-            >
-              <div className="w-14 rounded bg-white p-1 shadow-[0_8px_22px_rgba(0,0,0,0.2)] ring-1 ring-black/10">
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  className="h-12 w-full rounded-[2px] object-cover"
-                />
-              </div>
+              )}
             </div>
           ))}
         </div>
