@@ -7,6 +7,8 @@ import {
   buildOrderWhatsAppMessage,
 } from '../utils/whatsapp';
 
+import { getAllCustomizations, clearCustomizations } from '../utils/customAttachments';
+
 const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL || '';
 
 // ── Payment method definitions ────────────────────────────────────────────────
@@ -198,7 +200,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
   const isDigitalOnly = items.length > 0 && items.every((i) => i.category === 'Gift Cards');
   const subtotal = items.reduce((sum, item) => sum + (item.price || 0) * item.qty, 0);
   const hasCustomPriceItems = items.some((item) => item.price === null || item.price === undefined);
-  const discountAmount = appliedCoupon === 'FIRST20' ? Math.round(subtotal * 0.2) : 0;
+  const discountAmount = appliedCoupon === 'FIRST12' ? Math.round(subtotal * 0.12) : 0;
   const payableSubtotal = Math.max(0, subtotal - discountAmount);
 
   const handleApplyCoupon = () => {
@@ -207,13 +209,13 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
       setCouponFeedback({ type: 'error', text: 'Please enter a promo code.' });
       return;
     }
-    if (code === 'FIRST20') {
-      setAppliedCoupon('FIRST20');
-      setCouponInput('FIRST20');
-      setCouponFeedback({ type: 'success', text: 'FIRST20 applied: Flat 20% off your first order!' });
+    if (code === 'FIRST12') {
+      setAppliedCoupon('FIRST12');
+      setCouponInput('FIRST12');
+      setCouponFeedback({ type: 'success', text: 'FIRST12 applied: Flat 12% off your first order!' });
     } else {
       setAppliedCoupon('');
-      setCouponFeedback({ type: 'error', text: 'Invalid promo code. Use FIRST20 for 20% off.' });
+      setCouponFeedback({ type: 'error', text: 'Invalid promo code. Use FIRST12 for 12% off.' });
     }
   };
 
@@ -263,6 +265,8 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
       screenshotBase64: screenshot?.base64 || '',
       screenshotMimeType: screenshot?.mimeType || '',
       screenshotName: screenshot?.name || '',
+      customizationNotes: getAllCustomizations().map((c) => [] ).join(' | '),
+      customPhotos: getAllCustomizations().flatMap((c) => (c.photos || []).map((p) => ({ productName: c.productName, name: p.name, mimeType: p.mimeType, base64: p.base64 }))),
       items: items.map((i) => ({ id: i.id, name: i.name, qty: i.qty, price: i.price, category: i.category })),
       subtotal,
       hasCustomPriceItems,
@@ -280,6 +284,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
         });
+        clearCustomizations();
         setOrderResult({ mode: 'sheets', orderId, whatsappUrl });
         onOrderComplete();
       } catch {
@@ -392,14 +397,14 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
             {/* Promo Code */}
             <div className="rounded-lg border border-dashed border-brand/35 bg-[#FFF9FA] p-3.5">
               <label className="flex items-center gap-1.5 text-xs font-bold uppercase text-brand mb-2">
-                <Tag className="h-3.5 w-3.5" /> Promo Code (First Order 20% Off)
+                <Tag className="h-3.5 w-3.5" /> Promo Code (First Order 12% Off)
               </label>
               <div className="flex gap-2">
                 <input
                   type="text"
                   value={couponInput}
                   onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                  placeholder="Enter FIRST20"
+                  placeholder="Enter FIRST12"
                   disabled={Boolean(appliedCoupon)}
                   className="h-9 flex-1 border border-borderLight bg-white px-3 text-sm font-mono uppercase focus:border-brand focus:outline-none disabled:bg-gray-100"
                 />
@@ -433,7 +438,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
                     <span className="line-through">{formatBDT(subtotal)}</span>
                   </div>
                   <div className="flex justify-between font-semibold text-[#2e7d32]">
-                    <span>Discount ({appliedCoupon} - 20%)</span>
+                    <span>Discount ({appliedCoupon} - 12%)</span>
                     <span>-{formatBDT(discountAmount)}</span>
                   </div>
                   <div className="flex justify-between text-sm font-bold text-rich">

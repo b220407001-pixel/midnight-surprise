@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { X, ShoppingBag, MessageCircle, Plus, Minus, Utensils, Share2, Check } from 'lucide-react';
+import { X, ShoppingBag, MessageCircle, Plus, Minus, Utensils, Share2, Check, Sparkles, Upload, Trash2, ChevronDown, ChevronUp } from 'lucide-react';
+import { compressImageFile, saveItemCustomization, getItemCustomization } from '../utils/customAttachments';
 import {
   formatBDT,
   getDiscountPercent,
@@ -27,6 +28,42 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
   const [deliveryTime, setDeliveryTime] = useState('day-evening');
   const [deliveryArea, setDeliveryArea] = useState('');
   const [linkCopied, setLinkCopied] = useState(false);
+  const [showCustomize, setShowCustomize] = useState(false);
+  const [customTypes, setCustomTypes] = useState([]);
+  const [customNote, setCustomNote] = useState('');
+  const [customPhotos, setCustomPhotos] = useState([]);
+  const [uploadingPhotos, setUploadingPhotos] = useState(false);
+
+  const CUSTOMIZE_MODES = [
+    {
+      id: 'personal-photos',
+      title: 'Attach Personal Photos',
+      desc: 'Add your own photos for cakes, photo frames, keepsake cards, or personalized hampers.',
+    },
+    {
+      id: 'reference-design',
+      title: 'Custom Design / Pinterest Reference',
+      desc: 'Found a design on Pinterest or another page? Upload a screenshot and we will recreate it for you.',
+    },
+    {
+      id: 'mix-match',
+      title: 'Mix & Match from Multiple Packages',
+      desc: 'Want specific items from different packages? Upload screenshots of the items to combine into one custom box.',
+    },
+  ];
+
+  const handlePhotoUpload = async (event) => {
+    const files = Array.from(event.target.files || []).slice(0, Math.max(0, 6 - customPhotos.length));
+    if (!files.length) return;
+    setUploadingPhotos(true);
+    try {
+      const processed = await Promise.all(files.map((f) => compressImageFile(f)));
+      setCustomPhotos((prev) => [...prev, ...processed].slice(0, 6));
+    } finally {
+      setUploadingPhotos(false);
+      event.target.value = '';
+    }
+  };
 
   useEffect(() => {
     setQty(1);
@@ -35,6 +72,11 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
     setDeliveryDate(getTodayDate());
     setDeliveryTime('day-evening');
     setDeliveryArea('');
+    const saved = product?.id ? getItemCustomization(product.id) : null;
+    setShowCustomize(Boolean(saved));
+    setCustomTypes(saved?.types || []);
+    setCustomNote(saved?.note || '');
+    setCustomPhotos(saved?.photos || []);
   }, [product?.id]);
 
   if (!product) return null;
@@ -248,6 +290,106 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                 </div>
               </fieldset>)}
 
+              {/* Customize & Attach Photos */}
+              <div className="rounded-[4px] border border-brand/30 bg-surfaceSoft/60">
+                <button
+                  type="button"
+                  onClick={() => setShowCustomize((open) => !open)}
+                  className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs font-bold uppercase tracking-wide text-brand hover:bg-surfaceSoft transition-colors"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Sparkles className="h-4 w-4 shrink-0" />
+                    <span>Customize Package / Attach Photos {customPhotos.length > 0 ? `(${customPhotos.length})` : ''}</span>
+                  </span>
+                  {showCustomize ? <ChevronUp className="h-4 w-4 shrink-0" /> : <ChevronDown className="h-4 w-4 shrink-0" />}
+                </button>
+
+                {showCustomize && (
+                  <div className="space-y-3 border-t border-brand/20 bg-white p-3.5 text-xs">
+                    <p className="text-[11px] leading-relaxed text-muted">
+                      Select how you want to customize this order and attach your photos or reference screenshots. They will be sent automatically with your order after checkout.
+                    </p>
+
+                    <div className="space-y-2">
+                      {CUSTOMIZE_MODES.map((mode) => {
+                        const active = customTypes.includes(mode.title);
+                        return (
+                          <label
+                            key={mode.id}
+                            className={`flex cursor-pointer items-start gap-2.5 rounded-[4px] border p-2.5 transition-colors ${active ? 'border-brand bg-surfaceSoft' : 'border-borderLight hover:border-brand/50'}`}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={active}
+                              onChange={() =>
+                                setCustomTypes((prev) =>
+                                  active ? prev.filter((t) => t !== mode.title) : [...prev, mode.title]
+                                )
+                              }
+                              className="mt-0.5 h-4 w-4 shrink-0 accent-[#C8102E]"
+                            />
+                            <div>
+                              <span className="block font-bold text-rich">{mode.title}</span>
+                              <span className="mt-0.5 block text-[11px] leading-snug text-muted">{mode.desc}</span>
+                            </div>
+                          </label>
+                        );
+                      })}
+                    </div>
+
+                    <div>
+                      <span className="mb-1.5 block font-semibold text-rich">
+                        Upload Photos / Reference Screenshots (Up to 6 images)
+                      </span>
+                      <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-[4px] border border-dashed border-brand/50 bg-surfaceSoft/50 px-3 py-3 text-center hover:bg-surfaceSoft transition-colors">
+                        <Upload className="h-4 w-4 text-brand" />
+                        <span className="font-semibold text-brand">
+                          {uploadingPhotos ? 'Optimizing photos...' : 'Click to attach photos or screenshots'}
+                        </span>
+                        <span className="text-[10px] text-muted">Personal photos, Pinterest designs, or package screenshots</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          multiple
+                          disabled={uploadingPhotos || customPhotos.length >= 6}
+                          onChange={handlePhotoUpload}
+                          className="sr-only"
+                        />
+                      </label>
+
+                      {customPhotos.length > 0 && (
+                        <div className="mt-2.5 grid grid-cols-3 gap-2">
+                          {customPhotos.map((photo, idx) => (
+                            <div key={idx} className="relative overflow-hidden rounded-[4px] border border-borderLight bg-surfaceSoft">
+                              <img src={photo.preview} alt={photo.name} className="h-16 w-full object-cover" />
+                              <button
+                                type="button"
+                                onClick={() => setCustomPhotos((prev) => prev.filter((_, i) => i !== idx))}
+                                className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/75 text-white hover:bg-brand"
+                                aria-label="Remove photo"
+                              >
+                                <Trash2 className="h-3 w-3" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <label className="block">
+                      <span className="mb-1 block font-semibold text-rich">Customization Note (Optional)</span>
+                      <textarea
+                        rows={2}
+                        value={customNote}
+                        onChange={(event) => setCustomNote(event.target.value)}
+                        placeholder="Describe color changes, items to mix & match, or instructions for your attached photos..."
+                        className="w-full rounded-[4px] border border-borderLight p-2.5 text-xs focus:border-brand focus:outline-none"
+                      />
+                    </label>
+                  </div>
+                )}
+              </div>
+
               <div className="sticky bottom-0 z-10 border-t border-neutral-200 bg-white px-4 py-3">
                 <div className="space-y-1.5 rounded-[4px] bg-surfaceSoft p-3 text-xs">
                   <div className="flex justify-between gap-3 text-rich"><span>Product{qty > 1 ? ` × ${qty}` : ''}</span><span>{isCustomPrice ? 'Contact for price' : formatBDT(productSubtotal)}</span></div>
@@ -262,6 +404,13 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                 <button
                   type="button"
                   onClick={() => {
+                    saveItemCustomization(product.id, {
+                      productId: product.id,
+                      productName: product.name,
+                      types: customTypes,
+                      note: customNote.trim(),
+                      photos: customPhotos.map(({ name, mimeType, base64, preview }) => ({ name, mimeType, base64, preview })),
+                    });
                     onAddToCart(product, qty, selectedAddOns);
                     onClose();
                   }}

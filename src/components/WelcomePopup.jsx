@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { ArrowRight, Check, Copy, MessageCircle, Tag, X } from 'lucide-react';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 
 const SESSION_KEY = 'midnight-surprise-welcome-popup-seen';
-const PROMO_CODE = 'FIRST20';
+const PROMO_CODE = 'FIRST12';
 
 export default function WelcomePopup({ productCount = 0 }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -77,7 +77,7 @@ export default function WelcomePopup({ productCount = 0 }) {
           </span>
 
           <h2 id="welcome-popup-title" className="mt-3 text-2xl font-extrabold text-rich">
-            Flat 20% OFF Your First Order
+            Flat 12% OFF Your First Order
           </h2>
           <p className="mt-1.5 text-xs leading-relaxed text-muted">
             Use the code below at checkout. Daily Dhaka delivery 2 PM-10 PM &amp; surprises at the stroke of the midnight hour.
@@ -107,7 +107,7 @@ export default function WelcomePopup({ productCount = 0 }) {
               Shop {productCount ? `${productCount} ` : ''}Gifts <ArrowRight className="h-3.5 w-3.5" />
             </a>
             <a
-              href={buildWhatsAppLink('Hello Midnight Surprise! I want to order with my FIRST20 (20% off) first-order discount.')}
+              href={buildWhatsAppLink('Hello Midnight Surprise! I want to order with my FIRST12 (12% off) first-order discount.')}
               target="_blank"
               rel="noopener noreferrer"
               onClick={closePopup}
