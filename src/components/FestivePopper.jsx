@@ -13,14 +13,6 @@ const PETAL_COLORS = [
   { light: '#F43F5E', mid: '#BE123C', dark: '#881337' },
 ];
 
-const SIDE_TAGS = [
-  { title: 'Happy Birthday', side: 'left', delay: '0s', bg: 'bg-[#881337]/92 border-[#FDE68A]/70 text-white' },
-  { title: 'Happy Anniversary', side: 'right', delay: '0.4s', bg: 'bg-[#4C1D95]/92 border-[#DDD6FE]/70 text-white' },
-  { title: 'Sorry', side: 'left', delay: '1.1s', bg: 'bg-[#1E1B2E]/92 border-[#F4A5B5]/70 text-white' },
-  { title: 'Lunch & Dinner', side: 'right', delay: '1.5s', bg: 'bg-[#78350F]/92 border-[#FDE68A]/70 text-white' },
-  { title: 'Emergency Medicine', side: 'left', delay: '2.2s', bg: 'bg-[#064E3B]/92 border-[#6EE7B7]/70 text-white' },
-];
-
 function drawRosePetal(ctx, w, h, palette) {
   const grad = ctx.createRadialGradient(-w * 0.2, -h * 0.2, 1, 0, 0, h * 0.75);
   grad.addColorStop(0, palette.light);
@@ -41,8 +33,9 @@ export default function FestivePopper() {
   const [sideActive, setSideActive] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
 
-  // Pick 4 real product photos (cake, flower/rose, balloon, gift) from catalog
-  const realSidePhotos = useMemo(() => {
+  // Separate non-overlapping tracks:
+  // Tags ride on the outer edge (10px), Photos ride slightly inward (148px) with staggered delays
+  const sideItems = useMemo(() => {
     const list = Array.isArray(productsData) ? productsData : (productsData?.products || []);
     const getImg = (p) => p?.image || p?.images?.[0] || '';
     const pick = (regex) => list.find((p) => getImg(p) && regex.test(`${p.name || ''} ${p.category || ''}`));
@@ -54,23 +47,40 @@ export default function FestivePopper() {
       pick(/chocolate|hamper|gift/i),
     ].filter(Boolean);
 
-    const unique = [];
+    const photos = [];
     const seen = new Set();
     for (const item of [...picked, ...list]) {
       const img = getImg(item);
       if (img && !seen.has(img)) {
         seen.add(img);
-        unique.push({ src: img, alt: item.name || 'Gift' });
+        photos.push({ src: img, alt: item.name || 'Gift' });
       }
-      if (unique.length >= 4) break;
+      if (photos.length >= 4) break;
     }
 
-    return unique.map((item, idx) => ({
-      ...item,
+    const tags = [
+      { id: 't1', side: 'left', edgePx: '10px', delay: '0s', title: 'Happy Birthday', bg: '#7A0C24', border: '#FDE68A' },
+      { id: 't2', side: 'right', edgePx: '10px', delay: '0.7s', title: 'Happy Anniversary', bg: '#3B186E', border: '#DDD6FE' },
+      { id: 't3', side: 'left', edgePx: '10px', delay: '3.2s', title: 'Sorry', bg: '#17152B', border: '#F4A5B5' },
+      { id: 't4', side: 'right', edgePx: '10px', delay: '3.9s', title: 'Lunch & Dinner', bg: '#78350F', border: '#FDE68A' },
+      { id: 't5', side: 'left', edgePx: '10px', delay: '6.4s', title: 'Emergency Medicine', bg: '#064E3B', border: '#6EE7B7' },
+    ];
+
+    const photoCards = photos.map((photo, idx) => ({
+      id: `p${idx}`,
+      kind: 'photo',
       side: idx % 2 === 0 ? 'left' : 'right',
-      delay: `${0.7 + idx * 0.75}s`,
-      rotate: idx % 2 === 0 ? '-6deg' : '6deg',
+      edgePx: '16px',
+      delay: `${1.5 + idx * 1.9}s`,
+      rotate: idx % 2 === 0 ? '-5deg' : '5deg',
+      src: photo.src,
+      alt: photo.alt,
     }));
+
+    return [
+      ...tags.map((t) => ({ ...t, kind: 'tag' })),
+      ...photoCards,
+    ];
   }, []);
 
   useEffect(() => {
@@ -107,7 +117,7 @@ export default function FestivePopper() {
       setBurstKey((k) => k + 1);
       setSideActive(true);
       clearTimeout(hideTimer);
-      hideTimer = setTimeout(() => setSideActive(false), 7400);
+      hideTimer = setTimeout(() => setSideActive(false), 18000);
 
       // 1. Confetti from bottom corners
       const countPerSide = isMobile ? 28 : 48;
@@ -156,7 +166,7 @@ export default function FestivePopper() {
           x: Math.random() * w,
           y: -20 - Math.random() * 220,
           vx: (Math.random() - 0.5) * 0.6,
-          vy: 1.15 + Math.random() * 0.85,
+          vy: 1.0 + Math.random() * 0.75,
           w: 11 + Math.random() * 7,
           h: 14 + Math.random() * 8,
           palette: PETAL_COLORS[i % PETAL_COLORS.length],
@@ -169,7 +179,7 @@ export default function FestivePopper() {
           swayAmp: 0.8 + Math.random() * 0.7,
           alpha: 0.88,
           life: 0,
-          maxLife: 360 + Math.random() * 140,
+          maxLife: 400 + Math.random() * 140,
         });
       }
 
@@ -272,20 +282,20 @@ export default function FestivePopper() {
   return (
     <>
       <style>{`
-        @keyframes msSideGlide {
+        @keyframes msSideSlowFall {
           0% {
-            transform: translate3d(0, -60px, 0) scale(0.94);
+            transform: translate3d(0, -90px, 0);
             opacity: 0;
           }
-          15% {
-            opacity: 0.96;
+          10% {
+            opacity: 1;
           }
-          75% {
-            opacity: 0.92;
-            transform: translate3d(0, 48vh, 0) scale(1);
+          82% {
+            opacity: 1;
+            transform: translate3d(0, 62vh, 0);
           }
           100% {
-            transform: translate3d(0, 66vh, 0) scale(0.95);
+            transform: translate3d(0, 80vh, 0);
             opacity: 0;
           }
         }
@@ -294,7 +304,7 @@ export default function FestivePopper() {
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-50"
+        className="pointer-events-none fixed inset-0 z-40"
       />
 
       {sideActive && (
@@ -303,42 +313,48 @@ export default function FestivePopper() {
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 z-50 hidden overflow-hidden sm:block"
         >
-          {/* Bold, Larger Side Occasion Tags */}
-          {SIDE_TAGS.map((item) => (
-            <div
-              key={item.title}
-              style={{
-                [item.side]: '14px',
-                animation: `msSideGlide 5.6s ease-out ${item.delay} forwards`,
-              }}
-              className={`absolute top-0 rounded-xl border px-3.5 py-2 text-xs font-extrabold tracking-wide shadow-lg backdrop-blur-md ${item.bg}`}
-            >
-              {item.title}
-            </div>
-          ))}
+          {sideItems.map((item) => {
+            const posStyle = item.kind === 'tag'
+              ? { [item.side]: item.edgePx, zIndex: 52 }
+              : { [item.side]: item.edgePx, zIndex: 50 };
 
-          {/* Real Product Photos (Polaroid Style) on Sides — Zero Cartoons */}
-          {realSidePhotos.map((photo, idx) => (
-            <div
-              key={photo.src + idx}
-              style={{
-                [photo.side]: '16px',
-                animation: `msSideGlide 6.2s ease-out ${photo.delay} forwards`,
-              }}
-              className="absolute top-0"
-            >
+            return (
               <div
-                style={{ transform: `rotate(${photo.rotate})` }}
-                className="w-16 rounded-lg border border-white/80 bg-white p-1 shadow-[0_10px_25px_rgba(0,0,0,0.22)]"
+                key={item.id}
+                style={{
+                  ...posStyle,
+                  opacity: 0,
+                  animation: `msSideSlowFall 8.5s linear ${item.delay} forwards`,
+                }}
+                className="absolute top-0"
               >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  className="h-14 w-full rounded object-cover"
-                />
+                {item.kind === 'tag' ? (
+                  <div
+                    style={{
+                      backgroundColor: item.bg,
+                      borderColor: item.border,
+                      color: '#FFFFFF',
+                      opacity: 1,
+                    }}
+                    className="whitespace-nowrap rounded-xl border-2 px-4 py-2 text-xs font-extrabold tracking-wide shadow-[0_12px_28px_rgba(0,0,0,0.35)]"
+                  >
+                    {item.title}
+                  </div>
+                ) : (
+                  <div
+                    style={{ transform: `rotate(${item.rotate})`, opacity: 1 }}
+                    className="w-16 rounded-lg border-2 border-white bg-white p-1 shadow-[0_12px_28px_rgba(0,0,0,0.25)]"
+                  >
+                    <img
+                      src={item.src}
+                      alt={item.alt}
+                      className="h-14 w-full rounded object-cover"
+                    />
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </>
