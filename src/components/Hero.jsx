@@ -4,7 +4,7 @@ export default function Hero({ productCount = 0 }) {
   return (
     <section id="top">
       <div className="border-b border-borderLight bg-surfaceSoft">
-        <div className="mx-auto flex max-w-container flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-2 text-center text-xs">
+        <div className="mx-auto flex max-w-container flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-1.5 text-center text-xs">
           <Clock className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden="true" />
           <span className="font-medium text-rich/85">
             Daily delivery: 2:00 PM – 10:00 PM (৳250) · Midnight hour surprise delivery (৳400)
@@ -13,8 +13,8 @@ export default function Hero({ productCount = 0 }) {
       </div>
 
       <div className="border-b border-borderLight bg-white">
-        <div className="mx-auto max-w-container px-4 py-10 lg:py-16">
-          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-14">
+        <div className="mx-auto max-w-container px-4 py-6 lg:py-8">
+          <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-2 lg:gap-10">
             <div className="order-2 flex flex-col justify-center md:order-1">
               <div className="flex items-center gap-2.5">
                 <span className="h-px w-6 bg-brand" aria-hidden="true" />
@@ -23,19 +23,19 @@ export default function Hero({ productCount = 0 }) {
                 </span>
               </div>
 
-              <h1 className="mt-4 font-serif text-3xl font-semibold leading-[1.15] tracking-tight text-rich sm:text-4xl lg:text-[2.85rem]">
+              <h1 className="mt-2.5 font-serif text-3xl font-semibold leading-[1.15] tracking-tight text-rich sm:text-4xl lg:text-[2.65rem]">
                 Send Surprise Gifts{' '}
                 <span className="italic text-brand">to Bangladesh.</span>
               </h1>
 
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-muted sm:text-[15px]">
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-[15px]">
                 Artisanal cakes, fresh seasonal flowers, curated hampers, and urgent assistance delivered with care across Bangladesh.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-5 flex flex-wrap items-center gap-3">
                 <a
                   href="#shop"
-                  className="inline-flex h-11 items-center gap-2 rounded-md bg-brand px-6 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-brand-hover"
+                  className="inline-flex h-10 items-center gap-2 rounded-md bg-brand px-5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-brand-hover"
                 >
                   <span>Explore {productCount} Gifts</span>
                   <ArrowRight className="h-4 w-4" />
@@ -47,7 +47,7 @@ export default function Hero({ productCount = 0 }) {
               <img
                 src="assets/brand/cover-banner.jpg"
                 alt="Midnight Surprise gift delivery and celebration banner"
-                className="block h-auto w-full object-cover"
+                className="block max-h-[360px] w-full object-cover"
               />
             </div>
           </div>

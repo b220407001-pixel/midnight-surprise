@@ -33,7 +33,7 @@ export default function CatalogShelfGrid({
   if (isCategoricalHome) {
     const shelfCats = categories.filter((c) => c !== 'All');
     return (
-      <div className="mt-4 space-y-8">
+      <div className="mt-3 space-y-5">
         {shelfCats.map((cat) => {
           const catItems = products.filter((p) => p.category === cat);
           if (catItems.length === 0) return null;
@@ -42,8 +42,8 @@ export default function CatalogShelfGrid({
           const remaining = catItems.length - visibleItems.length;
 
           return (
-            <div key={cat} className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-borderLight pb-2">
+            <div key={cat} className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-borderLight pb-1.5">
                 <div className="flex items-baseline gap-2">
                   <h3 className="font-serif text-lg font-semibold text-rich sm:text-xl">{cat}</h3>
                   <span className="text-xs font-medium text-muted">({catItems.length})</span>
@@ -80,7 +80,7 @@ export default function CatalogShelfGrid({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                 {visibleItems.map((product) => (
                   <ProductCard
                     key={product.id}
@@ -101,8 +101,8 @@ export default function CatalogShelfGrid({
   const remaining = products.length - visibleItems.length;
 
   return (
-    <div className="mt-4">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+    <div className="mt-3">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {visibleItems.map((product) => (
           <ProductCard
             key={product.id}

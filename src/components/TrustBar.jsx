@@ -29,15 +29,15 @@ export default function TrustBar() {
   ];
 
   return (
-    <section className="border-b border-borderLight bg-surfaceSoft/60 py-8 md:py-10">
+    <section className="border-b border-borderLight bg-surfaceSoft/60 py-4 md:py-5">
       <div className="mx-auto max-w-container px-4">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="rounded-md border border-borderLight bg-white p-5 transition-colors hover:border-stone-300"
+                className="rounded-md border border-borderLight bg-white p-3.5 transition-colors hover:border-stone-300"
               >
                 <div className="flex items-center gap-2">
                   <Icon className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
@@ -45,10 +45,10 @@ export default function TrustBar() {
                     {item.label}
                   </p>
                 </div>
-                <h3 className="mt-2 font-serif text-base font-semibold text-rich">
+                <h3 className="mt-1.5 font-serif text-[15px] font-semibold text-rich">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                <p className="mt-1 text-xs leading-snug text-muted">
                   {item.desc}
                 </p>
               </div>

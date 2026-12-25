@@ -140,9 +140,9 @@ export default function FacebookFeed() {
   }, []);
 
   return (
-    <section id="facebook-updates" className="border-t border-borderLight bg-surfaceSoft/50 py-10 md:py-14">
+    <section id="facebook-updates" className="border-t border-borderLight bg-surfaceSoft/50 py-6 md:py-8">
       <div className="mx-auto max-w-container px-4">
-        <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
+        <div className="mb-4 flex flex-col items-start justify-between gap-2.5 sm:flex-row sm:items-end">
           <div>
             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">Follow Along</span>
             <h2 className="mt-1 font-serif text-xl font-semibold text-rich md:text-2xl">Latest from Facebook</h2>

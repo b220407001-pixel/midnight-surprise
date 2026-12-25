@@ -63,7 +63,7 @@ export default function Header({
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-borderLight">
         {/* Main Utility Row */}
         <div>
-          <div className="mx-auto flex h-[68px] md:h-[76px] max-w-container items-center justify-between gap-3 px-4">
+          <div className="mx-auto flex h-[60px] md:h-[68px] max-w-container items-center justify-between gap-3 px-4">
             {/* Left: Mobile Menu + DBID Badge + Location */}
             <div className="flex flex-1 items-center gap-2.5 min-w-0">
               <button
@@ -193,7 +193,7 @@ export default function Header({
                     key={cat}
                     type="button"
                     onClick={() => handleCatClick(cat)}
-                    className={`font-nav whitespace-nowrap border-b-2 px-3 py-2.5 text-[12px] font-semibold uppercase tracking-[0.07em] transition-colors ${
+                    className={`font-nav whitespace-nowrap border-b-2 px-3 py-2 text-[12px] font-semibold uppercase tracking-[0.07em] transition-colors ${
                       isActive
                         ? 'border-brand text-brand'
                         : 'border-transparent text-rich/80 hover:text-brand'
@@ -212,7 +212,7 @@ export default function Header({
                 type="button"
                 onClick={handleFoodCartClick}
                 aria-current={activeView === 'food-cart' ? 'page' : undefined}
-                className={`font-nav whitespace-nowrap border-b-2 px-3 py-2.5 text-[12px] font-semibold uppercase tracking-[0.07em] transition-colors ${
+                className={`font-nav whitespace-nowrap border-b-2 px-3 py-2 text-[12px] font-semibold uppercase tracking-[0.07em] transition-colors ${
                   activeView === 'food-cart'
                     ? 'border-brand text-brand'
                     : 'border-transparent text-rich/80 hover:text-brand'
@@ -224,7 +224,7 @@ export default function Header({
                 type="button"
                 onClick={handleGiftCardsClick}
                 aria-current={activeView === 'gift-cards' ? 'page' : undefined}
-                className={`font-nav whitespace-nowrap border-b-2 px-3 py-2.5 text-[12px] font-semibold uppercase tracking-[0.07em] transition-colors ${
+                className={`font-nav whitespace-nowrap border-b-2 px-3 py-2 text-[12px] font-semibold uppercase tracking-[0.07em] transition-colors ${
                   activeView === 'gift-cards'
                     ? 'border-brand text-brand'
                     : 'border-transparent text-rich/80 hover:text-brand'

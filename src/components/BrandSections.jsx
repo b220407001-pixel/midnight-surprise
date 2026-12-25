@@ -6,9 +6,9 @@ import FloatingSupportWidget from './FloatingSupportWidget';
 export default function BrandSections() {
   return (
     <>
-      <section id="delivery-charges" className="border-t border-borderLight bg-white py-8 md:py-10">
-        <div className="mx-auto max-w-container space-y-5 px-4">
-          <div className="flex flex-col gap-5 rounded-md border border-borderLight bg-surfaceSoft p-6 sm:p-7 md:flex-row md:items-center md:justify-between">
+      <section id="delivery-charges" className="border-t border-borderLight bg-white py-5 md:py-7">
+        <div className="mx-auto max-w-container space-y-4 px-4">
+          <div className="flex flex-col gap-4 rounded-md border border-borderLight bg-surfaceSoft p-5 sm:p-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
               <h3 className="font-serif text-lg font-semibold text-rich">
                 On-Demand &amp; Emergency Delivery Services
@@ -79,45 +79,45 @@ export default function BrandSections() {
       </section>
 
       {/* Dhaka 12:01 AM Delivery, Return & Refund Policy */}
-      <section id="policies" className="border-t border-borderLight bg-surfaceSoft/70 py-10 md:py-14">
+      <section id="policies" className="border-t border-borderLight bg-surfaceSoft/70 py-6 md:py-8">
         <div className="mx-auto max-w-container px-4">
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
               Customer Promise
             </span>
-            <h2 className="mt-2 font-serif text-2xl font-semibold text-rich md:text-3xl">
+            <h2 className="mt-1.5 font-serif text-2xl font-semibold text-rich md:text-3xl">
               Delivery, Return &amp; Refund Policy
             </h2>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-            <div className="rounded-md border border-borderLight bg-white p-6">
+          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="rounded-md border border-borderLight bg-white p-5">
               <Clock className="h-5 w-5 text-brand" />
-              <h3 className="mt-3.5 font-serif text-lg font-semibold text-rich">
+              <h3 className="mt-2.5 font-serif text-lg font-semibold text-rich">
                 Scheduled Delivery Promise
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">
                 Prepayment confirms your order. Tell us your custom gift items or pick a package—we source everything fresh and deliver inside Dhaka during daytime (2:00 PM–9:00 PM, &#2547;250) or at 11:59 PM / 12:01 AM midnight (&#2547;400; min. order &#2547;1,500; custom multi-shop sourcing fee &#2547;400–&#2547;450). We also operate branches in Chattogram, Sylhet &amp; Mymensingh; special cake/flower requests to other districts are fulfilled by covering our team member&apos;s round-trip travel fare. Delivery charge is waived if delayed over 2 hours due to our fault.
               </p>
             </div>
 
-            <div className="rounded-md border border-borderLight bg-white p-6">
+            <div className="rounded-md border border-borderLight bg-white p-5">
               <ShieldCheck className="h-5 w-5 text-brand" />
-              <h3 className="mt-3.5 font-serif text-lg font-semibold text-rich">
+              <h3 className="mt-2.5 font-serif text-lg font-semibold text-rich">
                 Customized Orders
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">
                 Personalized cakes, custom flower arrangements, and tailored gift hampers cannot be
                 cancelled or modified once preparation begins, even in the event of a delay.
               </p>
             </div>
 
-            <div className="rounded-md border border-borderLight bg-white p-6">
+            <div className="rounded-md border border-borderLight bg-white p-5">
               <RefreshCw className="h-5 w-5 text-brand" />
-              <h3 className="mt-3.5 font-serif text-lg font-semibold text-rich">
+              <h3 className="mt-2.5 font-serif text-lg font-semibold text-rich">
                 7-Day Return &amp; Refund
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">
                 Defective, damaged, or wrong non-custom items in original packaging are eligible for
                 return within 7 days. Approved refunds are processed within 7–14 business days
                 (delivery fee refunded if delayed &gt;6 hours due to our fault).
@@ -128,8 +128,8 @@ export default function BrandSections() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="border-t border-borderLight bg-white py-10 md:py-14">
-        <div className="mx-auto grid max-w-container grid-cols-1 items-center gap-10 px-4 md:grid-cols-2">
+      <section id="contact" className="border-t border-borderLight bg-white py-6 md:py-8">
+        <div className="mx-auto grid max-w-container grid-cols-1 items-center gap-7 px-4 md:grid-cols-2">
           <div>
             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
               Get In Touch

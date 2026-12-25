@@ -61,7 +61,7 @@ export default function ProductCard({ product, onSelect, onAddToCart }) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col px-3 pb-3.5 pt-3 text-left">
+      <div className="flex flex-1 flex-col px-2.5 pb-2.5 pt-2.5 text-left">
         <button
           type="button"
           onClick={() => onSelect(product)}
@@ -70,7 +70,7 @@ export default function ProductCard({ product, onSelect, onAddToCart }) {
           {product.name}
         </button>
 
-        <div className="mt-1.5 flex items-baseline justify-between gap-2">
+        <div className="mt-1 flex items-baseline justify-between gap-2">
           {isCustomPrice ? (
             <span className="text-xs font-medium text-brand">Contact for price</span>
           ) : (
@@ -80,7 +80,7 @@ export default function ProductCard({ product, onSelect, onAddToCart }) {
           )}
         </div>
 
-        <div className="mt-auto flex flex-col gap-1.5 pt-3">
+        <div className="mt-auto flex flex-col gap-1.5 pt-2.5">
           <button
             type="button"
             onClick={() => onAddToCart(product)}

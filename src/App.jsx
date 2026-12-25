@@ -304,8 +304,8 @@ export default function App() {
         <FounderSection productCount={productsData.length} />
 
         {/* Shop / Catalog Section */}
-        <section id="shop" className="mx-auto max-w-container px-4 py-8 md:py-12">
-          <div className="mb-6 space-y-4">
+        <section id="shop" className="mx-auto max-w-container px-4 py-5 md:py-7">
+          <div className="mb-4 space-y-2.5">
 
             <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter by budget">
               <div className="flex w-max min-w-full gap-2 pb-1">
@@ -344,7 +344,7 @@ export default function App() {
           </div>
 
           {/* Toolbar */}
-          <div className="flex flex-col gap-4 border-b border-borderLight pb-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-3 border-b border-borderLight pb-3 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="font-serif text-2xl font-semibold text-rich">
                 {activeCategory === 'Gifts' && activeSubcategory !== 'All' ? activeSubcategory : activeCategory === 'All' ? 'All Gift Collections' : activeCategory}
