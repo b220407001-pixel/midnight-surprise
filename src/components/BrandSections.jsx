@@ -1,5 +1,5 @@
 import GoogleReviews from './GoogleReviews';
-import { Clock, ShieldCheck, RefreshCw, MapPin, Phone, MessageCircle, Truck, Moon } from 'lucide-react';
+import { Clock, ShieldCheck, RefreshCw, MapPin, Phone, MessageCircle, PackagePlus, Sparkles, HelpCircle } from 'lucide-react';
 import { FACEBOOK_URL, WHATSAPP_DISPLAY, buildWhatsAppLink } from '../utils/whatsapp';
 import FloatingSupportWidget from './FloatingSupportWidget';
 
@@ -7,7 +7,7 @@ export default function BrandSections() {
   return (
     <>
       <section id="delivery-charges" className="border-t border-borderLight bg-white py-5 md:py-7">
-        <div className="mx-auto max-w-container px-4">
+        <div className="mx-auto max-w-container px-4 space-y-5">
           <div className="flex flex-col gap-5 border border-brand/20 bg-surfaceSoft p-5 sm:p-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
               <h3 className="text-base font-bold text-rich">On-Demand &amp; Emergency Delivery Services</h3>
@@ -26,6 +26,54 @@ export default function BrandSections() {
               <span>Order Custom / Urgent Delivery on WhatsApp</span>
             </a>
           </div>
+
+          {/* Missing details added from Facebook Saved Replies */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="border border-borderLight bg-white p-5">
+              <div className="flex items-center gap-2">
+                <PackagePlus className="h-5 w-5 shrink-0 text-brand" />
+                <h3 className="text-sm font-bold text-[#1e1e1e]">
+                  Personal / Handmade Gift Pickup
+                </h3>
+              </div>
+              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#333333]">
+                Have a handmade or personal gift unavailable in shops? We can pick it up and include
+                it with your surprise delivery (minimum <strong>1 package</strong> from us, location
+                near <strong>Moghbazar / Kataban</strong>, separate pickup charge <strong>&#2547;300</strong>).
+                Non-perishable courier outside Dhaka: <strong>&#2547;150</strong>.
+              </p>
+            </div>
+
+            <div className="border border-borderLight bg-[#FFF5F6] p-5">
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-5 w-5 shrink-0 text-brand" />
+                <h3 className="text-sm font-bold text-[#1e1e1e]">
+                  Personalized Add-Ons &amp; Extras
+                </h3>
+              </div>
+              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#333333]">
+                Photo Frame <strong>&#2547;1,000</strong> • Engraved Diary <strong>&#2547;1,100</strong> •
+                Engraved Wallet <strong>&#2547;1,100</strong> • Mobile Cover <strong>&#2547;600</strong> •
+                Magic Mug <strong>&#2547;550</strong> • Ceramic Mug <strong>&#2547;450</strong> •
+                Keyring <strong>&#2547;300</strong> • Sorry / Birthday Card <strong>&#2547;300</strong> •
+                Islamic Packages from <strong>&#2547;5,000</strong>.
+              </p>
+            </div>
+
+            <div className="border border-borderLight bg-white p-5">
+              <div className="flex items-center gap-2">
+                <HelpCircle className="h-5 w-5 shrink-0 text-brand" />
+                <h3 className="text-sm font-bold text-[#1e1e1e]">
+                  Why is the Midnight Fee &#2547;400–&#2547;450?
+                </h3>
+              </div>
+              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#333333]">
+                At 12:01 AM public transport is unavailable, so we use dedicated Uber/bike rides and
+                extra safety handling for cakes, flowers &amp; gifts. We don&apos;t bulk-stock—every
+                order is sourced fresh from multiple branded shops and hand-delivered safely.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -33,7 +81,7 @@ export default function BrandSections() {
       <section id="policies" className="border-t border-borderLight bg-surfaceSoft py-6 md:py-8">
         <div className="mx-auto max-w-container px-4">
           <div className="text-center max-w-2xl mx-auto">
-              <span className="text-xs font-bold uppercase tracking-widest text-brand">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand">
               Customer Promise
             </span>
             <h2 className="mt-1.5 text-2xl md:text-3xl font-bold text-[#1e1e1e]">
@@ -115,6 +163,14 @@ export default function BrandSections() {
                   </a>
                 </div>
               </div>
+
+              <div className="flex items-start gap-3">
+                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
+                <div>
+                  <strong className="block text-black">Order &amp; Support Hours</strong>
+                  <span>11:00 AM – 11:59 PM daily (12:01 AM Midnight Delivery available)</span>
+                </div>
+              </div>
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -149,8 +205,7 @@ export default function BrandSections() {
         </div>
       </section>
 
-      {/* Black Footer (matching giftrosesbd.com structure) */}
-            <GoogleReviews />
+      <GoogleReviews />
       <footer className="bg-black text-white/80 py-3.5 border-t border-white/10">
         <div className="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3 text-xs">
           <span>&copy; 2026 Midnight Surprise. All rights reserved.</span>
