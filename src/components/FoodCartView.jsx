@@ -140,10 +140,10 @@ export default function FoodCartView({ searchQuery, onSelectProduct, onAddToCart
               key={cat.name}
               type="button"
               onClick={() => handleMainCatClick(cat.name)}
-              className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`shrink-0 whitespace-nowrap rounded-md border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                 active
-                  ? 'bg-brand text-white shadow-sm'
-                  : 'border border-borderLight bg-white text-[#333] hover:border-brand/40 hover:text-brand'
+                  ? 'border-brand bg-brand text-white'
+                  : 'border-borderLight bg-white text-rich hover:border-rich'
               }`}
             >
               {cat.name} <span className={active ? 'opacity-90' : 'text-muted'}>({cat.count})</span>
@@ -154,7 +154,7 @@ export default function FoodCartView({ searchQuery, onSelectProduct, onAddToCart
 
       {/* Sub-Category (Restaurant / Brand) Pills */}
       {subCategories.length > 2 && (
-        <div className="mb-5 flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-borderLight/60 pt-3 pb-1 sm:mb-6 sm:flex-wrap sm:overflow-visible">
+        <div className="mb-5 flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-borderLight pt-3 pb-1 sm:mb-6 sm:flex-wrap sm:overflow-visible">
           <span className="mr-1 text-[11px] font-semibold uppercase tracking-wide text-muted">
             Sub-category:
           </span>
@@ -165,10 +165,10 @@ export default function FoodCartView({ searchQuery, onSelectProduct, onAddToCart
                 key={sub.name}
                 type="button"
                 onClick={() => setSelectedSubCat(sub.name)}
-                className={`shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                className={`shrink-0 whitespace-nowrap rounded border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                   active
-                    ? 'bg-[#1e1e1e] text-white'
-                    : 'bg-surfaceSoft text-[#444] hover:bg-rose-50 hover:text-brand'
+                    ? 'border-rich bg-rich text-white'
+                    : 'border-borderLight bg-surfaceSoft text-rich hover:border-rich/40'
                 }`}
               >
                 {sub.name} ({sub.count})

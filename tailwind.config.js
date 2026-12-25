@@ -7,26 +7,27 @@ export default {
   theme: {
     extend: {
       colors: {
-        // ── NEW brand palette (Crimson Red + Rich Black + White) ──
+        // ── Minimalist Luxury palette (White + Charcoal + Deep Burgundy) ──
         brand: {
-          DEFAULT: '#D81B4A',   // Crimson Red — primary CTA, nav bar, badges
-          hover:   '#B8143D',   // Deeper crimson on hover
-          dark:    '#8F0E2E',   // Extra-deep accent (rarely needed)
+          DEFAULT: '#7F1D32',   // Deep Burgundy — restrained editorial accent
+          hover:   '#651527',   // Deeper burgundy on hover
+          dark:    '#4A0D1B',   // Deepest burgundy accent
         },
-        rich: '#2B2627',         // Rich Black — headings, footer, secondary
-        muted: '#6E6768',        // Muted gray — subtext, placeholders
-        borderLight: '#EAE3DF', // Thin hairline borders
-        surfaceSoft: '#FDF2F5', // Blush-white — card backs, section bg
-        surfaceGray: '#F5F3F0', // Neutral light surface alternative
+        rich: '#1C1917',         // Soft Charcoal — headings, primary ink
+        muted: '#57534E',        // Warm Stone Gray — subtext, placeholders
+        borderLight: '#E7E5E4',  // Crisp 1px hairline border
+        surfaceSoft: '#FAF9F7',  // Warm Alabaster — subtle surface contrast
+        surfaceGray: '#F5F5F4',  // Neutral stone surface
         // keep 'navy' as an alias so old non-updated spots stay safe
         navy: {
-          DEFAULT: '#D81B4A',
-          dark:    '#B8143D',
+          DEFAULT: '#7F1D32',
+          dark:    '#651527',
         },
       },
       fontFamily: {
-        sans: ['"Cabin"', 'Arial', 'Helvetica', 'sans-serif'],
-        nav: ['"Lato"', 'Arial', 'Helvetica', 'sans-serif'],
+        sans: ['"Inter"', '"Hind Siliguri"', 'system-ui', 'sans-serif'],
+        serif: ['"Playfair Display"', '"Hind Siliguri"', 'Georgia', 'serif'],
+        nav: ['"Inter"', '"Hind Siliguri"', 'sans-serif'],
       },
       maxWidth: {
         container: '1520px',

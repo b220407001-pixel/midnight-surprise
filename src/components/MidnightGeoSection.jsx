@@ -53,81 +53,81 @@ export default function MidnightGeoSection() {
   return (
     <section
       id="midnight-guide-faq"
-      className="mx-auto max-w-container border-t border-borderLight/70 px-4 py-6 md:py-8"
+      className="mx-auto max-w-container border-t border-borderLight px-4 py-10 md:py-14"
     >
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Rich Content Guide (#5) */}
-        <article className="lg:col-span-5">
-          <div className="flex items-center justify-between gap-2 mb-1">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-[#D81B4A]">Quick Price Cheat Sheet</p>
-            <span className="text-[11px] font-semibold text-neutral-500">Min. &#2547;1,500 (Dhaka)</span>
+        <article className="rounded-md border border-borderLight bg-white p-5 lg:col-span-5">
+          <div className="mb-1 flex items-center justify-between gap-2">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand">Quick Price Guide</p>
+            <span className="text-[11px] font-medium text-muted">Min. &#2547;1,500 (Dhaka)</span>
           </div>
-          <h2 className="text-lg md:text-xl font-bold text-neutral-900 mb-3">Birthday Gift Price Guide (BD)</h2>
+          <h2 className="mb-3.5 font-serif text-lg font-semibold text-rich md:text-xl">Birthday Gift Price Guide (BD)</h2>
           <div className="grid grid-cols-2 gap-2 text-[11px] leading-tight">
-            <div className="rounded-lg bg-[#FDF2F5] px-2.5 py-2">
-              <div className="font-semibold text-neutral-900">Cakes (500g / 1Kg)</div>
-              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,500 &ndash; &#2547;6,500+</div>
+            <div className="rounded border border-borderLight bg-surfaceSoft px-3 py-2.5">
+              <div className="font-medium text-rich">Cakes (500g / 1Kg)</div>
+              <div className="mt-0.5 font-semibold text-brand">&#2547;1,500 &ndash; &#2547;6,500+</div>
             </div>
-            <div className="rounded-lg bg-[#FDF2F5] px-2.5 py-2">
-              <div className="font-semibold text-neutral-900">Flower Box / Bouquet</div>
-              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,200 &ndash; &#2547;8,500+</div>
+            <div className="rounded border border-borderLight bg-surfaceSoft px-3 py-2.5">
+              <div className="font-medium text-rich">Flower Box / Bouquet</div>
+              <div className="mt-0.5 font-semibold text-brand">&#2547;1,200 &ndash; &#2547;8,500+</div>
             </div>
-            <div className="rounded-lg bg-[#FDF2F5] px-2.5 py-2">
-              <div className="font-semibold text-neutral-900">Chocolate &amp; Hampers</div>
-              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;2,000 &ndash; &#2547;12,000+</div>
+            <div className="rounded border border-borderLight bg-surfaceSoft px-3 py-2.5">
+              <div className="font-medium text-rich">Chocolate &amp; Hampers</div>
+              <div className="mt-0.5 font-semibold text-brand">&#2547;2,000 &ndash; &#2547;12,000+</div>
             </div>
-            <div className="rounded-lg bg-[#FDF2F5] px-2.5 py-2">
-              <div className="font-semibold text-neutral-900">Balloon Bouquet</div>
-              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;2,200 &ndash; &#2547;7,000+</div>
+            <div className="rounded border border-borderLight bg-surfaceSoft px-3 py-2.5">
+              <div className="font-medium text-rich">Balloon Bouquet</div>
+              <div className="mt-0.5 font-semibold text-brand">&#2547;2,200 &ndash; &#2547;7,000+</div>
             </div>
-            <div className="rounded-lg bg-[#FDF2F5] px-2.5 py-2">
-              <div className="font-semibold text-neutral-900">Teddy &amp; Photo Frame</div>
-              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;900 &ndash; &#2547;6,000+</div>
+            <div className="rounded border border-borderLight bg-surfaceSoft px-3 py-2.5">
+              <div className="font-medium text-rich">Teddy &amp; Photo Frame</div>
+              <div className="mt-0.5 font-semibold text-brand">&#2547;900 &ndash; &#2547;6,000+</div>
             </div>
-            <div className="rounded-lg bg-[#FDF2F5] px-2.5 py-2">
-              <div className="font-semibold text-neutral-900">Watch &amp; Perfume</div>
-              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,600 &ndash; &#2547;13,000</div>
+            <div className="rounded border border-borderLight bg-surfaceSoft px-3 py-2.5">
+              <div className="font-medium text-rich">Watch &amp; Perfume</div>
+              <div className="mt-0.5 font-semibold text-brand">&#2547;1,600 &ndash; &#2547;13,000</div>
             </div>
-            <div className="rounded-lg bg-[#FDF2F5] px-2.5 py-2">
-              <div className="font-semibold text-neutral-900">Wallet, Shirt &amp; Nivea</div>
-              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,200 &ndash; &#2547;6,000</div>
+            <div className="rounded border border-borderLight bg-surfaceSoft px-3 py-2.5">
+              <div className="font-medium text-rich">Wallet, Shirt &amp; Nivea</div>
+              <div className="mt-0.5 font-semibold text-brand">&#2547;1,200 &ndash; &#2547;6,000</div>
             </div>
-            <div className="rounded-lg bg-[#FDF2F5] px-2.5 py-2">
-              <div className="font-semibold text-neutral-900">Digital Gift Cards</div>
-              <div className="text-[#D81B4A] font-bold mt-0.5">&#2547;1,570 &ndash; &#2547;10,990</div>
+            <div className="rounded border border-borderLight bg-surfaceSoft px-3 py-2.5">
+              <div className="font-medium text-rich">Digital Gift Cards</div>
+              <div className="mt-0.5 font-semibold text-brand">&#2547;1,570 &ndash; &#2547;10,990</div>
             </div>
           </div>
-          <div className="mt-3 pt-2.5 border-t border-neutral-100 flex flex-wrap gap-1.5 text-[11px] font-semibold">
-            <a href="/birthday-gifts-dhaka/" className="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 hover:bg-[#D81B4A] hover:text-white transition-colors">Birthday Gifts Dhaka</a>
-            <a href="/midnight-delivery-dhaka/" className="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 hover:bg-[#D81B4A] hover:text-white transition-colors">12 AM Delivery</a>
-            <a href="/send-gifts-from-abroad/" className="px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 hover:bg-[#D81B4A] hover:text-white transition-colors">From Abroad</a>
+          <div className="mt-3.5 flex flex-wrap gap-1.5 border-t border-borderLight pt-3 text-[11px] font-medium">
+            <a href="/birthday-gifts-dhaka/" className="rounded border border-borderLight bg-surfaceSoft px-2.5 py-1 text-rich transition-colors hover:border-brand hover:bg-brand hover:text-white">Birthday Gifts Dhaka</a>
+            <a href="/midnight-delivery-dhaka/" className="rounded border border-borderLight bg-surfaceSoft px-2.5 py-1 text-rich transition-colors hover:border-brand hover:bg-brand hover:text-white">12 AM Delivery</a>
+            <a href="/send-gifts-from-abroad/" className="rounded border border-borderLight bg-surfaceSoft px-2.5 py-1 text-rich transition-colors hover:border-brand hover:bg-brand hover:text-white">From Abroad</a>
           </div>
         </article>
 
         {/* Interactive FAQ Accordion (#2) */}
         <div className="lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-xl md:text-2xl font-bold text-[#1e1e1e]">
+            <h2 className="font-serif text-xl font-semibold text-rich md:text-2xl">
               Frequently Asked Questions
             </h2>
-            <div className="inline-flex rounded-full border border-borderLight bg-neutral-100 p-1 text-xs font-semibold">
+            <div className="inline-flex rounded-md border border-borderLight bg-surfaceSoft p-0.5 text-xs font-medium">
               <button
                 type="button"
                 onClick={() => { setFaqTab('dhaka'); setOpenIdx(null); }}
-                className={`rounded-full px-3 py-1.5 transition ${faqTab === 'dhaka' ? 'bg-white text-[#1e1e1e] shadow-sm' : 'text-neutral-600 hover:text-neutral-900'}`}
+                className={`rounded px-3 py-1.5 transition ${faqTab === 'dhaka' ? 'bg-white text-rich shadow-xs' : 'text-muted hover:text-rich'}`}
               >
                 Dhaka Delivery
               </button>
               <button
                 type="button"
                 onClick={() => { setFaqTab('overseas'); setOpenIdx(null); }}
-                className={`rounded-full px-3 py-1.5 transition ${faqTab === 'overseas' ? 'bg-white text-[#1e1e1e] shadow-sm' : 'text-neutral-600 hover:text-neutral-900'}`}
+                className={`rounded px-3 py-1.5 transition ${faqTab === 'overseas' ? 'bg-white text-rich shadow-xs' : 'text-muted hover:text-rich'}`}
               >
                 From Overseas
               </button>
             </div>
           </div>
-          <div className="mt-4 divide-y divide-borderLight/70 rounded-2xl border border-borderLight bg-white">
+          <div className="mt-4 divide-y divide-borderLight rounded-md border border-borderLight bg-white">
             {(faqTab === 'dhaka' ? FAQS : OVERSEAS_FAQS).map((item, idx) => {
               const isOpen = openIdx === idx;
               return (
@@ -135,15 +135,15 @@ export default function MidnightGeoSection() {
                   <button
                     type="button"
                     onClick={() => setOpenIdx(isOpen ? -1 : idx)}
-                    className="flex w-full items-center justify-between gap-3 text-left text-sm font-semibold text-[#1e1e1e]"
+                    className="flex w-full items-center justify-between gap-3 text-left text-sm font-semibold text-rich"
                   >
                     <span>{item.q}</span>
-                    <span className="shrink-0 text-base text-[#c2185b]">
+                    <span className="shrink-0 text-base text-brand">
                       {isOpen ? '\u2212' : '+'}
                     </span>
                   </button>
                   {isOpen && (
-                    <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#555]">
+                    <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
                       {item.a}
                     </p>
                   )}

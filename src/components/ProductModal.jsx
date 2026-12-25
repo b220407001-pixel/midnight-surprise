@@ -209,7 +209,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                           onChange={() => setSelectedAddonIds((current) => (
                             checked ? current.filter((id) => id !== addon.id) : [...current, addon.id]
                           ))}
-                          className="h-4 w-4 accent-[#C8102E]"
+                          className="h-4 w-4 accent-[#7F1D32]"
                         />
                         <span className="flex-1 font-medium text-rich">{addon.name}</span>
                         <span className="shrink-0 font-bold text-brand">+{formatBDT(addon.price)}</span>
@@ -279,7 +279,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                             value={option.id}
                             checked={checked}
                             onChange={() => setDeliveryTime(option.id)}
-                            className="h-4 w-4 accent-[#C8102E]"
+                            className="h-4 w-4 accent-[#7F1D32]"
                           />
                           <span className="flex-1 font-medium text-rich">{option.label}</span>
                           <span className="shrink-0 font-bold text-brand">{formatBDT(option.charge)}</span>
@@ -326,7 +326,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                                   active ? prev.filter((t) => t !== mode.title) : [...prev, mode.title]
                                 )
                               }
-                              className="mt-0.5 h-4 w-4 shrink-0 accent-[#C8102E]"
+                              className="mt-0.5 h-4 w-4 shrink-0 accent-[#7F1D32]"
                             />
                             <div>
                               <span className="block font-bold text-rich">{mode.title}</span>
@@ -414,7 +414,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                     onAddToCart(product, qty, selectedAddOns);
                     onClose();
                   }}
-                  className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-brand text-sm font-bold uppercase tracking-wide text-white hover:bg-rich transition-colors"
+                  className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-md bg-brand text-sm font-semibold uppercase tracking-wider text-white hover:bg-brand-hover transition-colors"
                 >
                   <ShoppingBag className="h-4 w-4" />
                   <span>{isCustomPrice ? 'Add to Order Request' : 'Add to Cart'}</span>
@@ -438,9 +438,9 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                   })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-[4px] border border-brand bg-white text-xs font-bold uppercase tracking-wide text-brand hover:bg-brand hover:text-white transition-colors"
+                  className="mt-2.5 flex h-10 w-full items-center justify-center gap-2 rounded-md border border-borderLight bg-white text-xs font-semibold uppercase tracking-wider text-rich hover:border-rich transition-colors"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <MessageCircle className="h-4 w-4 text-brand" />
                   <span>Order Directly via WhatsApp</span>
                 </a>
               </div>

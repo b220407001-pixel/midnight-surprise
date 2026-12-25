@@ -1,51 +1,59 @@
+import { MapPin, Clock, Globe, Camera } from 'lucide-react';
+
 export default function TrustBar() {
   const items = [
     {
-      label: 'NATIONWIDE SERVICE',
+      icon: MapPin,
+      label: 'Nationwide Service',
       title: 'Serving Bangladesh Since 2020',
       desc: 'Direct branches in Dhaka, Chattogram & Sylhet plus nationwide delivery.',
-      accent: 'border-t-red-600 bg-white'
     },
     {
-      label: 'MIDNIGHT & URGENT',
+      icon: Clock,
+      label: 'Midnight & Urgent',
       title: 'Midnight Hour & Same-Day',
       desc: 'Guaranteed midnight surprises, daily 2 PM – 10 PM slots & urgent assistance.',
-      accent: 'border-t-neutral-900 bg-white'
     },
     {
-      label: 'ORDER FROM ABROAD',
+      icon: Globe,
+      label: 'Order From Abroad',
       title: 'USA, UK, Canada & Global',
       desc: 'Easy bKash, bank & overseas payment options with WhatsApp support.',
-      accent: 'border-t-red-600 bg-white'
     },
     {
-      label: '100% PEACE OF MIND',
+      icon: Camera,
+      label: '100% Peace of Mind',
       title: 'Photo Before Delivery',
       desc: 'We share real photos of your gift or delivery on WhatsApp before dispatch.',
-      accent: 'border-t-neutral-900 bg-white'
-    }
+    },
   ];
 
   return (
-    <section className="border-y border-neutral-100 bg-neutral-50/80 py-6">
-      <div className="mx-auto max-w-7xl px-4">
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((item) => (
-            <div
-              key={item.title}
-              className={`rounded-2xl border border-neutral-200/80 border-t-4 ${item.accent} p-4 shadow-sm transition hover:shadow-md`}
-            >
-              <p className="text-[11px] font-bold uppercase tracking-wider text-red-600">
-                {item.label}
-              </p>
-              <h3 className="mt-1 text-sm font-bold text-neutral-900 sm:text-base">
-                {item.title}
-              </h3>
-              <p className="mt-1 text-xs leading-relaxed text-neutral-600">
-                {item.desc}
-              </p>
-            </div>
-          ))}
+    <section className="border-b border-borderLight bg-surfaceSoft/60 py-8 md:py-10">
+      <div className="mx-auto max-w-container px-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="rounded-md border border-borderLight bg-white p-5 transition-colors hover:border-stone-300"
+              >
+                <div className="flex items-center gap-2">
+                  <Icon className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+                    {item.label}
+                  </p>
+                </div>
+                <h3 className="mt-2 font-serif text-base font-semibold text-rich">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                  {item.desc}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

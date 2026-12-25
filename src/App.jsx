@@ -304,8 +304,8 @@ export default function App() {
         <FounderSection productCount={productsData.length} />
 
         {/* Shop / Catalog Section */}
-        <section id="shop" className="mx-auto max-w-container px-4 py-5 md:py-7">
-          <div className="mb-5 space-y-4">
+        <section id="shop" className="mx-auto max-w-container px-4 py-8 md:py-12">
+          <div className="mb-6 space-y-4">
 
             <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter by budget">
               <div className="flex w-max min-w-full gap-2 pb-1">
@@ -315,7 +315,7 @@ export default function App() {
                     type="button"
                     onClick={() => setActiveBudget(budget)}
                     aria-pressed={activeBudget === budget}
-                    className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${activeBudget === budget ? 'border-brand bg-surfaceSoft text-brand' : 'border-borderLight bg-white text-rich hover:border-brand hover:text-brand'}`}
+                    className={`shrink-0 rounded-md border px-3.5 py-1.5 text-xs font-medium transition-colors ${activeBudget === budget ? 'border-brand bg-brand text-white' : 'border-borderLight bg-white text-rich hover:border-rich'}`}
                   >
                     {budget}
                   </button>
@@ -324,7 +324,7 @@ export default function App() {
             </div>
             {activeCategory === 'Gifts' && (
               <div className="flex flex-wrap items-center gap-2" aria-label="Filter Gifts by subcategory">
-                <span className="text-xs font-semibold uppercase tracking-wide text-muted">Gift subcategory</span>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">Collection</span>
                 {[
                   { label: 'All Gifts', value: 'All' },
                   { label: 'Unilever Gift Hampers', value: 'Unilever Gift Hampers' },
@@ -334,7 +334,7 @@ export default function App() {
                     type="button"
                     onClick={() => setActiveSubcategory(value)}
                     aria-pressed={activeSubcategory === value}
-                    className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${activeSubcategory === value ? 'border-brand bg-surfaceSoft text-brand' : 'border-borderLight bg-white text-rich hover:border-brand hover:text-brand'}`}
+                    className={`rounded-md border px-3.5 py-1.5 text-xs font-medium transition-colors ${activeSubcategory === value ? 'border-brand bg-brand text-white' : 'border-borderLight bg-white text-rich hover:border-rich'}`}
                   >
                     {label}
                   </button>
@@ -346,7 +346,7 @@ export default function App() {
           {/* Toolbar */}
           <div className="flex flex-col gap-4 border-b border-borderLight pb-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <h2 className="text-2xl font-bold text-[#1e1e1e]">
+              <h2 className="font-serif text-2xl font-semibold text-rich">
                 {activeCategory === 'Gifts' && activeSubcategory !== 'All' ? activeSubcategory : activeCategory === 'All' ? 'All Gift Collections' : activeCategory}
               </h2>
               <p className="text-xs text-muted mt-0.5">
@@ -362,10 +362,10 @@ export default function App() {
                       key={cat}
                       type="button"
                       onClick={() => handleCategorySelect(cat)}
-                      className={`rounded-[4px] px-2.5 py-1 text-xs font-bold uppercase ${
+                      className={`rounded-md border px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ${
                       activeCategory === cat
-                        ? 'bg-brand text-white'
-                        : 'bg-surfaceSoft text-black'
+                        ? 'border-brand bg-brand text-white'
+                        : 'border-borderLight bg-surfaceSoft text-rich'
                     }`}
                   >
                     {cat}
@@ -373,12 +373,15 @@ export default function App() {
                 ))}
               </div>
 
-              <label className="relative inline-flex h-9 cursor-pointer items-center gap-2 rounded-full bg-white shadow-sm px-3.5 text-xs font-bold text-brand transition-colors hover:border-brand hover:bg-[#FFECEF]"><span>Choose a Date</span><input type="date" aria-label="Choose a delivery date" min={new Date().toISOString().split("T")[0]} onChange={(e) => { try { window.localStorage.setItem("preferred-delivery-date", e.target.value); } catch {} }} className="w-[105px] cursor-pointer bg-transparent text-[11px] font-semibold text-rich focus:outline-none" /></label>
+              <label className="relative inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-borderLight bg-white px-3 text-xs font-medium text-rich transition-colors hover:border-rich">
+                <span className="text-muted">Delivery date:</span>
+                <input type="date" aria-label="Choose a delivery date" min={new Date().toISOString().split("T")[0]} onChange={(e) => { try { window.localStorage.setItem("preferred-delivery-date", e.target.value); } catch {} }} className="w-[108px] cursor-pointer bg-transparent text-[11px] font-semibold text-rich focus:outline-none" />
+              </label>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
                 aria-label="Sort products"
-                className="h-9 border border-borderLight bg-white px-3 text-xs font-semibold text-rich focus:border-brand focus:outline-none"
+                className="h-9 rounded-md border border-borderLight bg-white px-3 text-xs font-medium text-rich focus:border-rich focus:outline-none"
               >
                 <option value="featured">Sort: Featured</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -387,16 +390,16 @@ export default function App() {
             </div>
           </div>
 
-          {/* 3-Column Responsive Product Grid (matching giftrosesbd.com 12px gap) */}
+          {/* Product Grid */}
           {filteredProducts.length === 0 ? (
             <div className="py-16 text-center">
-              <p className="text-base font-semibold text-[#333333]">
+              <p className="text-base font-medium text-rich">
                 No gifts matched your search.
               </p>
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-4 rounded-[4px] bg-brand px-5 py-2 text-xs font-bold uppercase text-white hover:bg-rich"
+                className="mt-4 rounded-md bg-brand px-5 py-2 text-xs font-semibold uppercase tracking-wider text-white hover:bg-brand-hover"
               >
                 Clear Filters
               </button>

@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
-import { ArrowRight, Check, Copy, MessageCircle, Tag, X } from 'lucide-react';
+import { ArrowRight, Check, Copy, MessageCircle, X } from 'lucide-react';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 
 const SESSION_KEY = 'midnight-surprise-welcome-popup-seen';
@@ -12,10 +12,10 @@ export default function WelcomePopup({ productCount = 0 }) {
   useEffect(() => {
     try {
       if (window.sessionStorage.getItem(SESSION_KEY)) return;
-      const timer = window.setTimeout(() => setIsOpen(true), 700);
+      const timer = window.setTimeout(() => setIsOpen(true), 8000);
       return () => window.clearTimeout(timer);
     } catch {
-      const timer = window.setTimeout(() => setIsOpen(true), 700);
+      const timer = window.setTimeout(() => setIsOpen(true), 8000);
       return () => window.clearTimeout(timer);
     }
   }, []);
@@ -40,61 +40,61 @@ export default function WelcomePopup({ productCount = 0 }) {
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-rich/60 px-4 py-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-rich/55 px-4 py-4 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="welcome-popup-title"
     >
-      <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-brand/20 bg-white shadow-2xl">
+      <div className="relative w-full max-w-md overflow-hidden rounded-lg border border-borderLight bg-white shadow-2xl">
         <button
           type="button"
           onClick={closePopup}
           aria-label="Close welcome message"
-          className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white transition-colors hover:bg-white hover:text-brand"
+          className="absolute right-3.5 top-3.5 z-10 flex h-8 w-8 items-center justify-center rounded-full text-muted transition-colors hover:bg-surfaceSoft hover:text-rich"
         >
           <X className="h-4 w-4" />
         </button>
 
-        <div className="bg-gradient-to-r from-[#8f1029] to-brand px-6 py-5 text-white">
+        <div className="border-b border-borderLight bg-surfaceSoft px-6 py-4">
           <div className="flex items-center gap-3">
             <img
               src="assets/brand/logo.jpg"
               alt="Midnight Surprise logo"
-              className="h-11 w-11 rounded-full border-2 border-white/80 bg-white object-cover"
+              className="h-10 w-10 rounded-full border border-borderLight bg-white object-cover"
             />
             <div>
-              <p className="text-base font-bold leading-tight">Midnight Surprise</p>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/85">
-                First Order Welcome Offer
+              <p className="font-serif text-base font-semibold leading-tight text-rich">Midnight Surprise</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+                First Order Welcome Privilege
               </p>
             </div>
           </div>
         </div>
 
-        <div className="bg-[#FFF9FA] px-6 py-5 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand">
-            <Tag className="h-3.5 w-3.5" /> Limited Welcome Discount
+        <div className="bg-white px-6 py-6 text-center">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand">
+            Welcome Offer
           </span>
 
-          <h2 id="welcome-popup-title" className="mt-3 text-2xl font-extrabold text-rich">
-            Flat 12% OFF Your First Order
+          <h2 id="welcome-popup-title" className="mt-2 font-serif text-2xl font-semibold text-rich">
+            12% Off Your First Order
           </h2>
-          <p className="mt-1.5 text-xs leading-relaxed text-muted">
-            Use the code below at checkout. Daily Dhaka delivery 2 PM-10 PM &amp; surprises at the stroke of the midnight hour.
+          <p className="mt-2 text-xs leading-relaxed text-muted">
+            Apply the code below at checkout. Daily Dhaka delivery 2 PM – 10 PM &amp; scheduled midnight surprises.
           </p>
 
-          <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border-2 border-dashed border-brand/40 bg-white px-4 py-3">
+          <div className="mt-5 flex items-center justify-between gap-2 rounded-md border border-borderLight bg-surfaceSoft px-4 py-3">
             <div className="text-left">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-muted">Promo Code</p>
-              <p className="font-mono text-lg font-extrabold tracking-widest text-brand">{PROMO_CODE}</p>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">Promo Code</p>
+              <p className="font-mono text-base font-bold tracking-widest text-rich">{PROMO_CODE}</p>
             </div>
             <button
               type="button"
               onClick={copyCode}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand px-3.5 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-brand-hover"
+              className="inline-flex h-8 items-center gap-1.5 rounded border border-rich/20 bg-white px-3 text-xs font-semibold uppercase tracking-wider text-rich transition-colors hover:border-brand hover:bg-brand hover:text-white"
             >
               {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? 'Copied!' : 'Copy Code'}
+              {copied ? 'Copied' : 'Copy'}
             </button>
           </div>
 
@@ -102,7 +102,7 @@ export default function WelcomePopup({ productCount = 0 }) {
             <a
               href="#shop"
               onClick={closePopup}
-              className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-[4px] bg-brand px-4 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-brand-hover"
+              className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-md bg-brand px-4 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand-hover"
             >
               Shop {productCount ? `${productCount} ` : ''}Gifts <ArrowRight className="h-3.5 w-3.5" />
             </a>
@@ -111,16 +111,16 @@ export default function WelcomePopup({ productCount = 0 }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={closePopup}
-              className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-[4px] border border-rich bg-white px-4 text-xs font-bold uppercase tracking-wide text-rich transition-colors hover:bg-rich hover:text-white"
+              className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-md border border-borderLight bg-white px-4 text-xs font-semibold uppercase tracking-wider text-rich transition-colors hover:border-rich"
             >
-              <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
+              <MessageCircle className="h-3.5 w-3.5 text-brand" /> WhatsApp
             </a>
           </div>
 
           <button
             type="button"
             onClick={closePopup}
-            className="mt-3 text-xs font-semibold text-muted underline underline-offset-2 hover:text-brand"
+            className="mt-3.5 text-xs font-medium text-muted underline underline-offset-4 hover:text-rich"
           >
             Continue browsing
           </button>

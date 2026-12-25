@@ -15,7 +15,7 @@ const CARD_THEMES = {
   rose: {
     label: 'Romantic Rose',
     bg: 'bg-gradient-to-br from-[#fff0f3] via-[#ffe3e9] to-[#ffd6e0] text-[#4a1026] border-rose-300',
-    accent: 'text-[#c2185b]',
+    accent: 'text-brand',
   },
   cream: {
     label: 'Classic Cream',
@@ -209,19 +209,19 @@ export default function MidnightExtras() {
             left: `${Math.max(8, searchRect.left)}px`,
             width: `${Math.min(searchRect.width, window.innerWidth - 16)}px`,
           }}
-          className="z-50 max-h-80 overflow-y-auto rounded-2xl border border-rose-100 bg-white p-2 shadow-2xl"
+          className="z-50 max-h-80 overflow-y-auto rounded-lg border border-borderLight bg-white p-2 shadow-xl"
         >
-          <div className="mb-1 flex items-center justify-between px-2 py-1 text-[11px] font-semibold text-gray-400">
+          <div className="mb-1 flex items-center justify-between px-2 py-1 text-[11px] font-medium text-muted">
             <span>Instant Matches ({searchMatches.length})</span>
             <button
               type="button"
               onClick={() => setSearchOpen(false)}
-              className="text-gray-400 hover:text-gray-700"
+              className="text-muted hover:text-rich"
             >
               Close &times;
             </button>
           </div>
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-borderLight">
             {searchMatches.map((item) => {
               const name = item.name || item.title;
               const price = item.price;
@@ -231,19 +231,19 @@ export default function MidnightExtras() {
               return (
                 <div
                   key={`${item.id}-${name}`}
-                  className="flex items-center gap-2.5 rounded-xl p-2 hover:bg-rose-50/60"
+                  className="flex items-center gap-2.5 rounded-md p-2 hover:bg-surfaceSoft"
                 >
                   <img
                     src={item.image || item.img}
                     alt={name}
-                    className="h-11 w-11 shrink-0 rounded-lg border border-gray-100 bg-white object-contain"
+                    className="h-11 w-11 shrink-0 rounded border border-borderLight bg-white object-contain"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-semibold text-[#1e1e1e]">{name}</p>
-                    <p className="text-[11px] font-bold text-[#c2185b]">
+                    <p className="truncate text-xs font-medium text-rich">{name}</p>
+                    <p className="text-[11px] font-semibold text-brand">
                       {'\u09F3'}{Number(price || 0).toLocaleString()}
                       {item.category ? (
-                        <span className="ml-1.5 font-normal text-gray-400">&bull; {item.category}</span>
+                        <span className="ml-1.5 font-normal text-muted">&bull; {item.category}</span>
                       ) : null}
                     </p>
                   </div>
@@ -251,7 +251,7 @@ export default function MidnightExtras() {
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="shrink-0 rounded-lg bg-[#25D366] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#1ebe5d]"
+                    className="shrink-0 rounded bg-rich px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-brand"
                   >
                     Order
                   </a>
@@ -267,18 +267,18 @@ export default function MidnightExtras() {
         <button
           type="button"
           onClick={() => setWishlistOpen(true)}
-          className="flex items-center gap-1.5 rounded-full border border-rose-200 bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#c2185b] shadow-md backdrop-blur transition  hover:bg-rose-50"
+          className="flex items-center gap-1.5 rounded-md border border-borderLight bg-white/95 px-3 py-1.5 text-xs font-medium text-rich shadow-md backdrop-blur transition hover:border-rich"
         >
-          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="1.8"><path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
           <span>Saved ({wishlist.length})</span>
         </button>
 
         <button
           type="button"
           onClick={() => setCardOpen(true)}
-          className="flex items-center gap-1.5 rounded-full border border-amber-200 bg-white/95 px-3 py-1.5 text-xs font-semibold text-[#1e1e1e] shadow-md backdrop-blur transition  hover:bg-amber-50"
+          className="flex items-center gap-1.5 rounded-md border border-borderLight bg-white/95 px-3 py-1.5 text-xs font-medium text-rich shadow-md backdrop-blur transition hover:border-rich"
         >
-          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-brand" fill="none" stroke="currentColor" strokeWidth="1.8"><path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
           <span>Gift Card</span>
         </button>
       </div>
@@ -288,10 +288,10 @@ export default function MidnightExtras() {
         type="button"
         onClick={() => setOfferOpen(true)}
         aria-label="Reveal Midnight Surprise Offer"
-        className="fixed bottom-20 left-3 z-40 flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#880e4f] to-[#c2185b] px-3 py-2 text-xs font-bold text-white shadow-lg transition "
+        className="fixed bottom-20 left-3 z-40 flex items-center gap-1.5 rounded-md bg-brand px-3 py-2 text-xs font-semibold text-white shadow-lg transition hover:bg-brand-hover"
       >
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>
-        <span className="hidden sm:inline">Tap for Offer</span>
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8"><path strokeLinecap="round" strokeLinejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>
+        <span className="hidden sm:inline">Special Offer</span>
       </button>
 
       {/* Wishlist Drawer Modal */}
@@ -343,7 +343,7 @@ export default function MidnightExtras() {
                         <p className="line-clamp-2 text-xs font-semibold text-[#1e1e1e]">
                           {item.name}
                         </p>
-                        <p className="mt-0.5 text-xs font-bold text-[#c2185b]">
+                        <p className="mt-0.5 text-xs font-semibold text-brand">
                           {'\u09F3'}{Number(item.price || 0).toLocaleString()}
                         </p>
                         <div className="mt-1.5 flex items-center gap-2">
@@ -351,7 +351,7 @@ export default function MidnightExtras() {
                             href={waUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="rounded-md bg-[#25D366] px-2.5 py-1 text-[10px] font-bold text-white hover:bg-[#1ebe5d]"
+                            className="rounded bg-rich px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-brand"
                           >
                             Order
                           </a>
@@ -380,7 +380,7 @@ export default function MidnightExtras() {
           onClick={() => setCardOpen(false)}
         >
           <div
-            className="flex max-h-[90dvh] w-full max-w-md flex-col overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl"
+            className="flex max-h-[90dvh] w-full max-w-md flex-col overflow-y-auto rounded-lg border border-borderLight bg-white p-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between">
@@ -416,7 +416,7 @@ export default function MidnightExtras() {
             </div>
 
             {/* Live Card Preview */}
-            <div className={`mb-3 rounded-2xl border p-5 text-center shadow-inner ${theme.bg}`}>
+            <div className={`mb-3 rounded-lg border p-5 text-center shadow-inner ${theme.bg}`}>
               <p className={`text-[10px] font-bold uppercase tracking-[0.2em] ${theme.accent}`}>
                 Midnight Surprise
               </p>
@@ -488,7 +488,7 @@ export default function MidnightExtras() {
           onClick={() => setOfferOpen(false)}
         >
           <div
-            className="w-full max-w-xs rounded-2xl bg-gradient-to-b from-[#1e1228] to-[#361028] p-5 text-center text-white shadow-2xl border border-amber-300/30"
+            className="w-full max-w-xs rounded-lg border border-white/15 bg-rich p-6 text-center text-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex justify-end">

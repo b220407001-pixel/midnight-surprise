@@ -72,34 +72,34 @@ export default function DeliveryLocationSelector() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-surfaceSoft px-3 py-1.5 text-xs font-semibold text-rich transition-colors hover:border-brand/50 hover:bg-[#FFECEF]"
+        className="inline-flex items-center gap-2 rounded-md border border-borderLight bg-surfaceSoft px-3 py-1.5 text-xs font-medium text-rich transition-colors hover:border-rich"
         aria-label="Choose delivery location"
       >
         <BangladeshFlag />
         <span className="max-w-[135px] truncate sm:max-w-none">
-          <span className="hidden lg:inline text-muted font-medium">Deliver to </span>
-          <span className="text-brand font-bold">{current.label}</span>
+          <span className="hidden lg:inline text-muted">Deliver to </span>
+          <span className="font-semibold text-rich">{current.label}</span>
         </span>
-        <Pencil className="h-3 w-3 shrink-0 text-brand/80" />
+        <Pencil className="h-3 w-3 shrink-0 text-muted" />
       </button>
 
       {open && (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/55 px-4 py-6 backdrop-blur-[2px]"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-rich/55 px-4 py-6 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="delivery-location-title"
           onClick={() => setOpen(false)}
         >
           <div
-            className="relative w-full max-w-md rounded-2xl border border-brand/15 bg-white p-6 shadow-2xl"
+            className="relative w-full max-w-md rounded-lg border border-borderLight bg-white p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close delivery location selector"
-              className="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full text-muted transition-colors hover:bg-surfaceSoft hover:text-brand"
+              className="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full text-muted transition-colors hover:bg-surfaceSoft hover:text-rich"
             >
               <X className="h-4 w-4" />
             </button>
@@ -109,11 +109,11 @@ export default function DeliveryLocationSelector() {
                 <img
                   src="assets/brand/logo.jpg"
                   alt="Midnight Surprise"
-                  className="h-8 w-8 rounded-full border border-brand/20 object-cover"
+                  className="h-8 w-8 rounded-full border border-borderLight object-cover"
                 />
-                <span className="text-sm font-bold tracking-tight text-brand">Midnight Surprise</span>
+                <span className="font-serif text-sm font-semibold tracking-tight text-rich">Midnight Surprise</span>
               </div>
-              <h2 id="delivery-location-title" className="mt-3 text-xl font-extrabold text-rich">
+              <h2 id="delivery-location-title" className="mt-3 font-serif text-xl font-semibold text-rich">
                 Where should we deliver?
               </h2>
             </div>
@@ -127,25 +127,25 @@ export default function DeliveryLocationSelector() {
                     key={loc.id}
                     type="button"
                     onClick={() => handleSelect(loc.id)}
-                    className={`flex w-full items-center gap-3.5 rounded-xl border-2 p-4 text-left transition-all ${
+                    className={`flex w-full items-center gap-3.5 rounded-md border p-4 text-left transition-all ${
                       active
-                        ? 'border-brand bg-[#FFF6F7] shadow-sm'
-                        : 'border-borderLight bg-white hover:border-brand/40 hover:bg-surfaceSoft/50'
+                        ? 'border-brand bg-surfaceSoft'
+                        : 'border-borderLight bg-white hover:border-rich/40'
                     }`}
                   >
                     <span
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
                         active ? 'bg-brand text-white' : 'bg-surfaceSoft text-brand'
                       }`}
                     >
-                      <Icon className="h-5 w-5" />
+                      <Icon className="h-4 w-4" />
                     </span>
 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-bold text-rich">{loc.label}</span>
+                        <span className="text-sm font-semibold text-rich">{loc.label}</span>
                         {loc.badge && (
-                          <span className="rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                          <span className="rounded bg-rich px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
                             {loc.badge}
                           </span>
                         )}

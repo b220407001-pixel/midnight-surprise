@@ -7,87 +7,39 @@ html {
 }
 
 body {
-  font-family: "Lato", "Hind Siliguri", sans-serif;
-  color: #000000;
+  font-family: "Inter", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  color: #1C1917;
   background-color: #ffffff;
 }
 
 h1,
 h2,
-h3,
-h4 {
-  font-family: "Cabin", "Hind Siliguri", sans-serif;
+h3 {
+  font-family: "Playfair Display", "Hind Siliguri", Georgia, serif;
+  letter-spacing: -0.015em;
 }
 
-/* Relaxing & healing subtle ambient color shapes (Midnight Surprise balance) */
+h4 {
+  font-family: "Inter", "Hind Siliguri", system-ui, sans-serif;
+}
+
+/* Clean, grounded luxury surface */
 main {
   position: relative;
-  background-color: #fdfbf8;
-  background-image:
-    radial-gradient(820px 560px at 6% 3%, rgba(253, 212, 186, 0.58), transparent 68%),
-    radial-gradient(760px 520px at 94% 6%, rgba(244, 194, 212, 0.50), transparent 68%),
-    radial-gradient(860px 600px at 8% 22%, rgba(182, 222, 201, 0.58), transparent 70%),
-    radial-gradient(780px 540px at 92% 33%, rgba(212, 204, 242, 0.52), transparent 70%),
-    radial-gradient(880px 620px at 10% 52%, rgba(252, 224, 190, 0.54), transparent 70%),
-    radial-gradient(840px 580px at 90% 68%, rgba(182, 222, 201, 0.56), transparent 70%),
-    radial-gradient(780px 540px at 16% 85%, rgba(244, 198, 214, 0.48), transparent 68%);
+  background-color: #ffffff;
 }
 
-main section.bg-white {
-  background-color: transparent !important;
-}
-
-/* Soft boutique palette accents (Velvet Rose + Eucalyptus Sage + Champagne Gold) */
 footer.bg-black {
-  background-color: #231f20 !important;
+  background-color: #1C1917 !important;
 }
 
-#abroad-faq {
-  background-color: rgba(237, 244, 240, 0.65) !important;
-}
-
-#abroad-faq .bg-red-50 {
-  background-color: #e4efe9 !important;
-  color: #3f6655 !important;
-}
-
-#policies {
-  background-color: rgba(234, 245, 252, 0.65) !important;
-}
-
-#policies .text-brand {
-  color: #2d769b !important;
-}
-
-#facebook-updates {
-  background-color: rgba(250, 244, 241, 0.75) !important;
-}
-
-/* Airy borderless luxury feel — soft elevation instead of wireframe borders */
-main section,
-main > div,
-main .border-b.border-borderLight,
-main .border-t.border-borderLight {
-  border-color: transparent !important;
-}
-
+/* Subtle neutral elevation on product/editorial cards */
 main article {
-  border-color: transparent !important;
-  box-shadow: 0 2px 14px rgba(43, 38, 39, 0.055);
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.04);
 }
 
 main article:hover {
-  box-shadow: 0 10px 26px rgba(216, 27, 74, 0.12);
-}
-
-#shop button.border-borderLight,
-#abroad-faq .border-neutral-200,
-#policies .border-borderLight,
-#facebook-updates .border-borderLight,
-#about .border-neutral-200,
-#about .border-borderLight {
-  border-color: rgba(43, 38, 39, 0.05) !important;
-  box-shadow: 0 2px 10px rgba(43, 38, 39, 0.045);
+  box-shadow: 0 8px 24px rgba(28, 25, 23, 0.07);
 }
 
 /* mobile-ux-polish */
@@ -111,23 +63,22 @@ button, a, [role="button"] {
   }
 }
 
-
 /* midnight-dynamics-anim */
 @keyframes msCartBounce {
   0%, 100% { transform: scale(1); }
-  35% { transform: scale(1.22); }
-  65% { transform: scale(0.92); }
+  35% { transform: scale(1.08); }
+  65% { transform: scale(0.97); }
 }
 .ms-cart-bounce {
-  animation: msCartBounce 0.42s ease;
+  animation: msCartBounce 0.35s ease;
 }
 
 @keyframes msSlideUp {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .ms-slide-up {
-  animation: msSlideUp 0.28s ease-out;
+  animation: msSlideUp 0.25s ease-out;
 }
 
 @keyframes msTwinkle {
@@ -139,9 +90,9 @@ button, a, [role="button"] {
 }
 
 @keyframes msWaPulse {
-  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
-  70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.35); }
+  70% { box-shadow: 0 0 0 10px rgba(21, 128, 61, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
 }
 .ms-wa-pulse {
   animation: none;

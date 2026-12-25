@@ -34,11 +34,11 @@ export default function GoogleReviews() {
   }, []);
 
   return (
-    <section className="max-w-5xl mx-auto px-4 py-2.5">
-      <div className="rounded-2xl bg-white px-4 py-3 shadow-sm border border-[#F5DCE3]">
+    <section className="mx-auto max-w-5xl px-4 py-6">
+      <div className="rounded-md border border-borderLight bg-surfaceSoft/70 px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-full bg-[#FDF2F5] flex items-center justify-center shrink-0">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-borderLight bg-white">
               <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
                 <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
                 <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.8-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/>
@@ -47,8 +47,8 @@ export default function GoogleReviews() {
               </svg>
             </div>
             <div>
-              <h2 className="text-base md:text-lg font-bold text-neutral-900">Google Customer Reviews</h2>
-              <p className="text-xs text-neutral-500">
+              <h2 className="font-serif text-base font-semibold text-rich md:text-lg">Google Customer Reviews</h2>
+              <p className="text-xs text-muted">
                 {hasRealReviews
                   ? 'Verified reviews from Midnight Surprise customers on Google'
                   : 'Verified on Google · Ordered from us? Be among the first to leave a Google review'}
@@ -60,9 +60,9 @@ export default function GoogleReviews() {
             href={REVIEW_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#D81B4A] hover:bg-[#b8153d] px-4 py-2 text-xs font-bold text-white transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-md border border-rich/20 bg-white px-4 py-2 text-xs font-semibold text-rich transition-colors hover:border-brand hover:bg-brand hover:text-white"
           >
-            <span className="text-amber-300">&#9733;</span>
+            <span className="text-amber-500">&#9733;</span>
             <span>Write a Google Review</span>
           </a>
         </div>
@@ -71,7 +71,7 @@ export default function GoogleReviews() {
           ref={widgetRef}
           id={WIDGET_ID}
           data-featurable-async=""
-          className={hasRealReviews ? 'mt-4 pt-4 border-t border-neutral-100' : 'hidden'}
+          className={hasRealReviews ? 'mt-4 border-t border-borderLight pt-4' : 'hidden'}
         />
       </div>
     </section>

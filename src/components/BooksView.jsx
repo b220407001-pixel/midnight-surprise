@@ -38,15 +38,15 @@ export default function BooksView({
   }, [products, langTab, searchQuery]);
 
   return (
-    <section className="mx-auto max-w-container px-4 py-6 md:py-8">
-      <div className="mb-6 rounded-2xl bg-gradient-to-r from-[#5a0b2c] via-[#7c103c] to-[#9c1248] p-5 text-white shadow-sm sm:p-6">
+    <section className="mx-auto max-w-container px-4 py-8 md:py-10">
+      <div className="mb-6 rounded-lg border border-borderLight bg-rich p-6 text-white sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider">
+            <span className="inline-block text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70">
               Curated Book Collection
             </span>
-            <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Books</h1>
-            <p className="mt-1 text-xs text-white/85 sm:text-sm">
+            <h1 className="mt-1.5 font-serif text-2xl font-semibold sm:text-3xl">Books</h1>
+            <p className="mt-1.5 text-xs text-white/80 sm:text-sm">
               Top English bestsellers &amp; Humayun Ahmed Bengali classics — delivered across Dhaka.
             </p>
           </div>
@@ -54,7 +54,7 @@ export default function BooksView({
             <button
               type="button"
               onClick={onBackToCatalog}
-              className="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition hover:bg-white/20"
+              className="rounded-md border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition hover:bg-white/20"
             >
               &larr; Back to All Gifts
             </button>
@@ -62,7 +62,7 @@ export default function BooksView({
         </div>
       </div>
 
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-borderLight pb-3">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-borderLight pb-3">
         <div className="flex flex-wrap items-center gap-2">
           {[
             { id: 'all', label: `All Books (${counts.all})` },
@@ -73,10 +73,10 @@ export default function BooksView({
               key={tab.id}
               type="button"
               onClick={() => setLangTab(tab.id)}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+              className={`rounded-md border px-4 py-1.5 text-xs font-semibold transition ${
                 langTab === tab.id
-                  ? 'bg-brand text-white'
-                  : 'border border-borderLight bg-white text-rich hover:border-brand hover:text-brand'
+                  ? 'border-brand bg-brand text-white'
+                  : 'border-borderLight bg-white text-rich hover:border-rich'
               }`}
             >
               {tab.label}

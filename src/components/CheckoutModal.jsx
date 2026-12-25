@@ -423,7 +423,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
                   href="https://g.page/r/CQhbo92B1CizEAI/review"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-neutral-600 hover:text-[#D81B4A] transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-neutral-600 hover:text-brand transition-colors"
                 >
                   <span className="text-amber-500">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
                   <span className="underline underline-offset-4">Review us on Google</span>
@@ -486,7 +486,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
             </div>
 
             {/* Promo Code */}
-            <div className="rounded-lg border border-dashed border-brand/35 bg-[#FFF9FA] p-3.5">
+            <div className="rounded-md border border-borderLight bg-surfaceSoft p-3.5">
               <label className="flex items-center gap-1.5 text-xs font-bold uppercase text-brand mb-2">
                 <Tag className="h-3.5 w-3.5" /> Promo Code (First Order 12% Off)
               </label>
@@ -632,7 +632,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
                       return (
                         <label
                           key={mode.id}
-                          className={`flex cursor-pointer items-start gap-2.5 rounded-[4px] border p-2.5 transition-colors ${active ? 'border-brand bg-surfaceSoft' : 'border-borderLight hover:border-brand/50'}`}
+                          className={`flex cursor-pointer items-start gap-2.5 rounded-[4px] border p-2.5 transition-colors ${active ? 'border-brand bg-surfaceSoft' : 'border-borderLight hover:border-rich/40'}`}
                         >
                           <input
                             type="checkbox"
@@ -642,7 +642,7 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
                                 active ? prev.filter((t) => t !== mode.title) : [...prev, mode.title]
                               )
                             }
-                            className="mt-0.5 h-4 w-4 shrink-0 accent-[#C8102E]"
+                            className="mt-0.5 h-4 w-4 shrink-0 accent-[#7F1D32]"
                           />
                           <div>
                             <span className="block font-bold text-rich">{mode.title}</span>
@@ -710,10 +710,10 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {PAYMENT_OPTS.map((opt) => (
                   <label key={opt.id}
-                    className={`flex flex-col items-center justify-center gap-1 cursor-pointer border-2 rounded-lg py-3 px-2 text-center transition-all ${
+                    className={`flex flex-col items-center justify-center gap-1 cursor-pointer border rounded-md py-3 px-2 text-center transition-all ${
                       form.paymentMethod === opt.id
-                        ? 'border-brand bg-[#FFF5F6]'
-                        : 'border-borderLight bg-white hover:border-brand/50'
+                        ? 'border-brand bg-surfaceSoft'
+                        : 'border-borderLight bg-white hover:border-rich/40'
                     }`}>
                     <input type="radio" name="paymentMethod" value={opt.id}
                       checked={form.paymentMethod === opt.id} onChange={handleChange} className="sr-only" />
@@ -752,8 +752,8 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
 
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className={`relative flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed p-5 transition-colors ${
-                  screenshot ? 'border-brand bg-[#FFF5F6]' : 'border-borderLight bg-[#FAFAFA] hover:border-brand/50'
+                className={`relative flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed p-5 transition-colors ${
+                  screenshot ? 'border-brand bg-surfaceSoft' : 'border-borderLight bg-[#FAFAFA] hover:border-rich/40'
                 }`}
               >
                 {screenshot ? (
@@ -777,12 +777,12 @@ export default function CheckoutModal({ isOpen, onClose, items: rawItems, onOrde
             {/* ── Action Buttons ── */}
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <button type="submit" disabled={submitting}
-                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[4px] bg-brand text-sm font-bold uppercase tracking-wide text-white hover:bg-brand-hover disabled:opacity-60 transition-colors">
+                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-md bg-brand text-sm font-semibold uppercase tracking-wider text-white hover:bg-brand-hover disabled:opacity-60 transition-colors">
                 <Send className="h-4 w-4" />
                 <span>{submitting ? 'Submitting Order…' : 'Place Order & Send Proof'}</span>
               </button>
               <button type="button" onClick={handleDirectWhatsApp}
-                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[4px] bg-[#25D366] text-sm font-bold uppercase tracking-wide text-white hover:opacity-90 transition-opacity">
+                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-md bg-rich text-sm font-semibold uppercase tracking-wider text-white hover:bg-rich/90 transition-opacity">
                 <MessageCircle className="h-4 w-4" />
                 <span>Order via WhatsApp</span>
               </button>

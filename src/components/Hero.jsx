@@ -1,48 +1,53 @@
-import { Clock, MessageCircle, Sparkles, ArrowRight, Truck } from 'lucide-react';
-import { buildWhatsAppLink } from '../utils/whatsapp';
+import { Clock, ArrowRight } from 'lucide-react';
 
 export default function Hero({ productCount = 0 }) {
   return (
     <section id="top">
-      <div className="border-b border-brand/10 bg-surfaceSoft">
-        <div className="mx-auto flex max-w-container flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-2.5 text-center text-xs sm:text-sm">
-          <Clock className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
-          <span className="font-bold text-brand">Daily delivery: 2:00 PM – 10:00 PM (৳250) · Surprise delivery at the stroke of the midnight hour (৳400).</span>
+      <div className="border-b border-borderLight bg-surfaceSoft">
+        <div className="mx-auto flex max-w-container flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-2 text-center text-xs">
+          <Clock className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden="true" />
+          <span className="font-medium text-rich/85">
+            Daily delivery: 2:00 PM – 10:00 PM (৳250) · Midnight hour surprise delivery (৳400)
+          </span>
         </div>
       </div>
 
-      <div className="border-b border-borderLight bg-transparent">
-        <div className="mx-auto max-w-container px-4 py-8 lg:py-12">
-          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-12">
+      <div className="border-b border-borderLight bg-white">
+        <div className="mx-auto max-w-container px-4 py-10 lg:py-16">
+          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-14">
             <div className="order-2 flex flex-col justify-center md:order-1">
-              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
-                <Truck className="h-3.5 w-3.5" />
-                TRUSTED SINCE 2020 · ORDER FROM ABROAD
-              </span>
+              <div className="flex items-center gap-2.5">
+                <span className="h-px w-6 bg-brand" aria-hidden="true" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+                  Trusted Since 2020 · Order From Abroad
+                </span>
+              </div>
 
-              <h1 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-rich sm:text-4xl md:text-[2.5rem]">
+              <h1 className="mt-4 font-serif text-3xl font-semibold leading-[1.15] tracking-tight text-rich sm:text-4xl lg:text-[2.85rem]">
                 Send Surprise Gifts{' '}
-                <span className="text-brand">to Bangladesh.</span>
+                <span className="italic text-brand">to Bangladesh.</span>
               </h1>
 
               <p className="mt-4 max-w-md text-sm leading-relaxed text-muted sm:text-[15px]">
-                Cakes, fresh flowers, thoughtful hampers, and urgent assistance delivered to the people who matter most across Bangladesh.
+                Artisanal cakes, fresh seasonal flowers, curated hampers, and urgent assistance delivered with care across Bangladesh.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a href="#shop" className="inline-flex h-11 items-center gap-2 rounded-[4px] bg-brand px-6 text-sm font-bold uppercase tracking-wide text-white shadow-sm transition-colors hover:bg-brand-hover">
-                <span>Shop All {productCount} Gifts</span>
+                <a
+                  href="#shop"
+                  className="inline-flex h-11 items-center gap-2 rounded-md bg-brand px-6 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-brand-hover"
+                >
+                  <span>Explore {productCount} Gifts</span>
                   <ArrowRight className="h-4 w-4" />
                 </a>
-                
               </div>
             </div>
 
-            <div className="order-1 overflow-hidden rounded-2xl border border-rose-100 shadow-md md:order-2">
+            <div className="order-1 overflow-hidden rounded-lg border border-borderLight bg-surfaceSoft shadow-sm md:order-2">
               <img
                 src="assets/brand/cover-banner.jpg"
                 alt="Midnight Surprise gift delivery and celebration banner"
-                className="block h-auto w-full"
+                className="block h-auto w-full object-cover"
               />
             </div>
           </div>

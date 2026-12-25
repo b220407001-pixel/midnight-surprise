@@ -60,9 +60,9 @@ export default function Header({
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white shadow-sm">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-borderLight">
         {/* Main Utility Row */}
-        <div className="border-b border-borderLight">
+        <div>
           <div className="mx-auto flex h-[68px] md:h-[76px] max-w-container items-center justify-between gap-3 px-4">
             {/* Left: Mobile Menu + DBID Badge + Location */}
             <div className="flex flex-1 items-center gap-2.5 min-w-0">
@@ -75,19 +75,19 @@ export default function Header({
                 <Menu className="h-6 w-6" />
               </button>
               <div
-                className="hidden lg:flex items-center gap-2.5 h-12 md:h-14 rounded-xl border border-brand/25 bg-brand/5 px-3 text-left shrink-0"
+                className="hidden lg:flex items-center gap-2.5 h-11 md:h-12 rounded-md border border-borderLight bg-surfaceSoft px-2.5 text-left shrink-0"
                 title="Verified by Ministry of Commerce, Government of Bangladesh"
               >
                 <img
                   src="assets/brand/bd-gov-seal.svg"
                   alt="Government of Bangladesh Seal"
-                  className="h-9 w-9 md:h-10 md:w-10 object-contain shrink-0"
+                  className="h-8 w-8 object-contain shrink-0"
                 />
                 <div className="flex flex-col justify-center leading-tight">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-muted">
                     Ministry of Commerce
                   </span>
-                  <span className="text-sm font-extrabold text-rich tracking-wide mt-0.5">
+                  <span className="text-xs font-bold text-rich tracking-wide mt-0.5">
                     DBID: 811871874
                   </span>
                 </div>
@@ -98,25 +98,27 @@ export default function Header({
             </div>
 
             {/* Center: Brand Logo & Name */}
-            <a href="#top" className="flex items-center gap-2.5 shrink-0">
+            <a href="#top" className="flex items-center gap-3 shrink-0">
               <img
                 src="assets/brand/logo.jpg"
                 alt="Midnight Surprise Logo"
-                className="h-12 w-12 md:h-14 md:w-14 rounded-full object-cover border border-brand/20 shadow-sm"
+                className="h-11 w-11 md:h-12 md:w-12 rounded-full object-cover border border-borderLight"
               />
               <div className="leading-tight">
-                <span className="block text-lg md:text-2xl font-extrabold tracking-tight text-rich">
+                <span className="block font-serif text-lg md:text-2xl font-semibold tracking-tight text-rich">
                   Midnight Surprise
                 </span>
-                <span className="hidden sm:block text-[11px] md:text-xs font-medium tracking-wide text-brand/85">We deliver pure happiness</span>
+                <span className="hidden sm:block text-[10px] md:text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
+                  Curated Gifting &amp; Midnight Delivery
+                </span>
               </div>
             </a>
 
             {/* Right: Search, WhatsApp & Cart */}
-            <div className="flex flex-1 items-center justify-end gap-2.5 min-w-0">
+            <div className="flex flex-1 items-center justify-end gap-3 min-w-0">
               <form
                 onSubmit={handleSearchSubmit}
-                className="hidden md:flex flex-1 max-w-[220px] xl:max-w-[260px]"
+                className="hidden md:flex flex-1 max-w-[220px] xl:max-w-[250px]"
               >
                 <div className="relative flex w-full items-center">
                   <input
@@ -124,12 +126,12 @@ export default function Header({
                     value={searchQuery}
                     onChange={(e) => onSearchChange(e.target.value)}
                     placeholder="Search gifts..."
-                    className="h-10 w-full rounded-[35px] border-2 border-brand pl-4 pr-11 text-sm text-rich placeholder:text-muted focus:outline-none focus:border-brand-hover"
+                    className="h-9 w-full rounded-md border border-borderLight bg-surfaceSoft/70 pl-3.5 pr-9 text-sm text-rich placeholder:text-muted focus:border-rich focus:bg-white focus:outline-none transition-colors"
                   />
                   <button
                     type="submit"
                     aria-label="Search products"
-                    className="absolute right-1 flex h-8 w-8 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-hover transition-colors"
+                    className="absolute right-1 flex h-7 w-7 items-center justify-center rounded text-muted hover:text-brand transition-colors"
                   >
                     <Search className="h-4 w-4" />
                   </button>
@@ -139,20 +141,20 @@ export default function Header({
                 href={buildWhatsAppLink('Hello Midnight Surprise! I would like to place an order.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden lg:flex items-center gap-1.5 text-xs font-semibold text-brand hover:text-rich transition-colors"
+                className="hidden lg:flex items-center gap-1.5 text-xs font-medium text-rich hover:text-brand transition-colors"
               >
-                <PhoneCall className="h-4 w-4" />
+                <PhoneCall className="h-3.5 w-3.5 text-brand" />
                 <span>{WHATSAPP_DISPLAY}</span>
               </a>
               <button
                 type="button"
                 onClick={onOpenCart}
-                className="relative flex items-center gap-1.5 rounded-[4px] border border-borderLight px-3 py-1.5 text-sm font-semibold text-rich hover:border-brand hover:text-brand transition-colors"
+                className="relative flex items-center gap-2 rounded-md border border-borderLight bg-white px-3 py-1.5 text-sm font-medium text-rich hover:border-rich transition-colors"
                 aria-label="Open cart"
               >
-                <ShoppingBag className="h-5 w-5" />
+                <ShoppingBag className="h-4 w-4" />
                 <span className="hidden sm:inline">Cart</span>
-                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-brand px-1.5 text-[11px] font-bold text-white">
+                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-brand px-1.5 text-[11px] font-semibold text-white">
                   {cartCount}
                 </span>
               </button>
@@ -167,12 +169,12 @@ export default function Header({
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search gifts, bouquets, combos..."
-                className="h-9 w-full rounded-[35px] border-2 border-brand pl-3.5 pr-10 text-sm text-rich placeholder:text-muted focus:outline-none"
+                className="h-9 w-full rounded-md border border-borderLight bg-surfaceSoft/70 pl-3.5 pr-9 text-sm text-rich placeholder:text-muted focus:border-rich focus:bg-white focus:outline-none"
               />
               <button
                 type="submit"
                 aria-label="Search products"
-                className="absolute right-1 flex h-7 w-7 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-hover transition-colors"
+                className="absolute right-1 flex h-7 w-7 items-center justify-center rounded text-muted hover:text-brand transition-colors"
               >
                 <Search className="h-3.5 w-3.5" />
               </button>
@@ -180,26 +182,26 @@ export default function Header({
           </div>
         </div>
 
-        {/* Desktop Secondary Crimson Navigation Bar */}
-        <nav className="hidden md:block bg-brand text-white">
+        {/* Desktop Secondary Clean Editorial Navigation Bar */}
+        <nav className="hidden md:block border-t border-borderLight/80 bg-white">
           <div className="mx-auto flex max-w-container items-center justify-between px-4">
-            <div className="flex items-center">
+            <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
                 {CATEGORIES.map((cat) => {
-                const isActive = activeCategory === cat;
+                const isActive = activeView === 'catalog' && activeCategory === cat;
                 return (
                   <button
                     key={cat}
                     type="button"
                     onClick={() => handleCatClick(cat)}
-                    className={`font-nav px-3.5 py-2.5 text-[13px] font-bold uppercase tracking-wide transition-colors ${
+                    className={`font-nav whitespace-nowrap border-b-2 px-3 py-2.5 text-[12px] font-semibold uppercase tracking-[0.07em] transition-colors ${
                       isActive
-                        ? 'bg-black text-white'
-                        : 'text-white/90 hover:bg-black/40 hover:text-white'
+                        ? 'border-brand text-brand'
+                        : 'border-transparent text-rich/80 hover:text-brand'
                     }`}
                   >
                     {cat}
                     {categoryCounts && categoryCounts[cat] !== undefined && (
-                      <span className="ml-1 text-[11px] font-normal text-white/70">
+                      <span className="ml-1 text-[11px] font-normal text-muted">
                         ({categoryCounts[cat]})
                       </span>
                     )}
@@ -210,15 +212,26 @@ export default function Header({
                 type="button"
                 onClick={handleFoodCartClick}
                 aria-current={activeView === 'food-cart' ? 'page' : undefined}
-                className={`font-nav px-3.5 py-2.5 text-[13px] font-bold uppercase tracking-wide transition-colors ${
+                className={`font-nav whitespace-nowrap border-b-2 px-3 py-2.5 text-[12px] font-semibold uppercase tracking-[0.07em] transition-colors ${
                   activeView === 'food-cart'
-                    ? 'bg-black text-white'
-                    : 'text-white/90 hover:bg-black/40 hover:text-white'
+                    ? 'border-brand text-brand'
+                    : 'border-transparent text-rich/80 hover:text-brand'
                 }`}
               >
                 Food Cart
               </button>
-              <button type="button" onClick={handleGiftCardsClick} aria-current={activeView === 'gift-cards' ? 'page' : undefined} className={`font-nav px-3.5 py-2.5 text-[13px] font-bold uppercase tracking-wide transition-colors ${activeView === 'gift-cards' ? 'bg-black text-white' : 'text-white/90 hover:bg-black/40 hover:text-white'}`}>Gift Cards</button>
+              <button
+                type="button"
+                onClick={handleGiftCardsClick}
+                aria-current={activeView === 'gift-cards' ? 'page' : undefined}
+                className={`font-nav whitespace-nowrap border-b-2 px-3 py-2.5 text-[12px] font-semibold uppercase tracking-[0.07em] transition-colors ${
+                  activeView === 'gift-cards'
+                    ? 'border-brand text-brand'
+                    : 'border-transparent text-rich/80 hover:text-brand'
+                }`}
+              >
+                Gift Cards
+              </button>
             </div>
           </div>
         </nav>
