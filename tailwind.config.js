@@ -25,9 +25,9 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Inter"', '"Hind Siliguri"', 'system-ui', 'sans-serif'],
-        serif: ['"Playfair Display"', '"Hind Siliguri"', 'Georgia', 'serif'],
-        nav: ['"Inter"', '"Hind Siliguri"', 'sans-serif'],
+        sans: ['"Inter"', '"Kalpurush"', 'system-ui', 'sans-serif'],
+        serif: ['"Playfair Display"', '"Kalpurush"', 'Georgia', 'serif'],
+        nav: ['"Inter"', '"Kalpurush"', 'sans-serif'],
       },
       maxWidth: {
         container: '1520px',

@@ -2,12 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "Kalpurush";
+  src: url("/fonts/kalpurush.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0980-09FF, U+200C-200D, U+25CC;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: "Inter", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  font-family: "Inter", "Kalpurush", system-ui, -apple-system, sans-serif;
   color: #1C1917;
   background-color: #ffffff;
 }
@@ -15,12 +24,12 @@ body {
 h1,
 h2,
 h3 {
-  font-family: "Playfair Display", "Hind Siliguri", Georgia, serif;
+  font-family: "Playfair Display", "Kalpurush", Georgia, serif;
   letter-spacing: -0.015em;
 }
 
 h4 {
-  font-family: "Inter", "Hind Siliguri", system-ui, sans-serif;
+  font-family: "Inter", "Kalpurush", system-ui, sans-serif;
 }
 
 /* Clean, grounded luxury surface */
