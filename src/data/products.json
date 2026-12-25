@@ -99,16 +99,16 @@
   },
   {
     "id": "ms-114",
-    "slug": "ms-114-sunflower-dark-chocolate-bouquet",
-    "name": "Sunflower & Dark Chocolate Bouquet",
-    "price": 7000,
-    "priceText": "৳7,000",
-    "category": "Flowers",
-    "subcategory": "Flower & Chocolate Bouquets",
+    "slug": "ms-114-5-feet-dark-chocolate-brown-teddy-bear",
+    "name": "5 Feet Dark Chocolate Brown Plush Teddy Bear",
+    "price": 6000,
+    "priceText": "৳6,000",
+    "category": "Gifts",
+    "subcategory": "Teddy Bears",
     "tag": "",
-    "description": "Fresh radiant sunflowers arranged with Cadbury Silk, KitKat, and dark chocolate bars in vintage kraft wrap.",
+    "description": "A giant 5-feet dark chocolate brown plush teddy bear finished with a satin neck bow.",
     "variations": [],
-    "image": "assets/products/ms-114-sunflower-dark-chocolate-bouquet.webp",
+    "image": "assets/products/ms-114-5-feet-dark-chocolate-brown-teddy-bear.webp",
     "source": "giftrosesbd-merge"
   },
   {
@@ -151,20 +151,6 @@
     "description": "A royal-blue ribboned cylinder box brimming with Dairy Milk, KitKat, Snickers, Lays, Sun Chips, and fresh red roses.",
     "variations": [],
     "image": "assets/products/ms-117-royal-blue-chocolate-snacks-cylinder-box.webp",
-    "source": "giftrosesbd-merge"
-  },
-  {
-    "id": "ms-118",
-    "slug": "ms-118-cosmetics-chocolate-luxury-bouquet",
-    "name": "Cosmetics & Chocolate Luxury Bouquet",
-    "price": 12000,
-    "priceText": "৳12,000",
-    "category": "Gifts",
-    "subcategory": "Luxury Gift Boxes",
-    "tag": "",
-    "description": "A pastel pink grand bouquet combining makeup palettes, skincare essentials, lipsticks, and assorted chocolates.",
-    "variations": [],
-    "image": "assets/products/ms-118-cosmetics-chocolate-luxury-bouquet.webp",
     "source": "giftrosesbd-merge"
   },
   {
